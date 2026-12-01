@@ -1,0 +1,48 @@
+name: Sirus index pilot
+on:
+  workflow_dispatch:
+    inputs:
+      permission_confirmed:
+        description: "API operator permission and rate limits confirmed"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: sirus-index-persistent
+  cancel-in-progress: false
+jobs:
+  index:
+    if: inputs.permission_confirmed && github.ref == 'refs/heads/feature/sirus-api-sync'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/sirus-api-sync
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s Development -p test_sirus_index.py -v
+      - name: Fetch bounded pilot
+        run: |
+          mkdir -p DataCache
+          python Development/run_index.py --authorized --db DataCache/sirus-index.sqlite --kind objects --category=-4 --pages 2 --delay 10
+      - name: Persist checkpoint
+        if: always()
+        run: |
+          if [ -f DataCache/sirus-index.sqlite ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -f DataCache/sirus-index.sqlite
+            if ! git diff --cached --quiet; then
+              git commit -m "Save pilot index checkpoint"
+              git push origin HEAD:feature/sirus-api-sync
+            fi
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sirus-index-checkpoint
+          path: DataCache/sirus-index.sqlite
+          if-no-files-found: warn
