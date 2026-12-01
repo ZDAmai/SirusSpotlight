@@ -103,6 +103,33 @@ check(SP.window and SP.minimapButton and SP.hud,"initialization")
 check(not SP.window:IsShown(),"hidden on startup")
 check(SP.window.width==1160 and SP.window.height==740 and #SP.window.rows==9,"persistent multi-pane ledger layout")
 check(SP.window.hudButton.template=="UIPanelButtonTemplate" and SP.hud.width==232,"native controls and compact tracker")
+if arg and arg[1]=="pilot" then
+    check(SP.version:find("-pilot",1,true)~=nil,"test version label")
+    check(#SP.items==153 and SP.knownCount==92,"pilot catalog counts")
+    local ore=SP.itemsByID[2770]
+    check(ore and #ore.sources==38,"ore has 38 mapped sources")
+    local vein
+    for _,src in ipairs(ore.sources) do
+        if src.objectID==103713 then vein=src;break end
+    end
+    check(vein and vein.chance==100 and #vein.zones[1].points==3,"verified ore pin coordinates")
+    local bar=SP.itemsByID[2840]
+    local recipe
+    for _,src in ipairs(bar.sources) do if src.kind=="craft" then recipe=src;break end end
+    check(recipe and recipe.recipeID==2657 and SP:CanPlanRecipe(recipe),"copper recipe")
+    check(recipe.reagents[1].id==2770 and recipe.reagents[1].count==1 and recipe.yield==1,"confirmed reagent quantity and yield")
+    SP:NavigateTo(13505)
+    local sword,boss=SP:GetSelectedSource()
+    check(sword and sword.id==13505 and boss.npcID==10440 and boss.chance==1,"sword source selection")
+    check(boss.interior.floor==2 and SP:FormatDetails(sword,boss):find("этаж 2",1,true),"instance floor detail")
+    check(boss.zones[1].instance and not boss.zones[1].points,"no fake outdoor boss coordinate")
+    SP:NavigateTo(155919)
+    local mount,school=SP:GetSelectedSource()
+    check(mount and mount.spellID==307396 and school.chance==.2 and school.kind=="fishing","fishing mount")
+    check(#school.zones[1].points>0,"curated fishing points preserved")
+    print("PILOT: "..n.." runtime checks passed")
+    return
+end
 check(#SP.items==152 and SP.knownCount==91,"verified seed counts")
 local weaponGroups=SP:GetBrowseChildren("weapons",nil)
 local hasOne,hasTwo=false,false

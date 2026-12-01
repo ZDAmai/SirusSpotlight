@@ -33,3 +33,17 @@ jobs:
           name: sirus-catalog-preview
           path: pilot-preview/
           if-no-files-found: error
+      - name: Test stable runtime
+        run: lua5.1 Development/test_spotlight.lua
+      - name: Package manually installable game test
+        run: |
+          python Development/package_pilot.py --catalog pilot-preview/Catalog_x3.lua --output-dir pilot-install
+          test -d pilot-install/SirusSpotlight
+          cp Development/test_spotlight.lua pilot-install/SirusSpotlight/test_spotlight.lua
+          (cd pilot-install/SirusSpotlight && lua5.1 test_spotlight.lua pilot)
+          rm pilot-install/SirusSpotlight/test_spotlight.lua
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SirusSpotlight-game-test
+          path: pilot-install/
+          if-no-files-found: error
