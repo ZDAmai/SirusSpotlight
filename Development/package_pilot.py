@@ -15,7 +15,7 @@ def prepare(catalog, output):
     if not version:
         raise ValueError("Missing version")
     version=version.group(1)
-    pilot=version+"-pilot2"
+    pilot=version+"-pilot3"
     coverage=json.loads((catalog.parent/"coverage.json").read_text(encoding="utf-8"))
     # This is explicitly a manually installed test build. Do not have the
     # launcher silently replace it with main while the user is testing.
@@ -48,7 +48,10 @@ def prepare(catalog, output):
         f"Откройте /spotlight. Внизу должна быть версия {pilot}.\n"
         f"База неполная: {coverage['items']} предметов, {coverage['withSources']} со способами получения, {coverage['sourceRecords']} записей источников.\n"
         f"Только карточки: {coverage['indexedOnly']}; отдельно на проверке: {coverage['technicalReview']}.\n"
-        "Проверьте ID 2770, 2840, 13505, 155919, 13335, 774, 157648: источники, рецепт, карту, шанс, поиск.\n"
+        "Новый компактный каталог: нажмите на строку предмета для карточки; Каталог возвращает список.\n"
+        "Кнопка «Внешний вид» вызывает примерочную для экипировки; модель спутника доступна только при известных ID.\n"
+        "«Отслеживать» добавляет задачу в квестовый трекер. Трекер можно перетащить за заголовок.\n"
+        "Проверьте ID 3191, 2770, 2840, 13505, 155919, 13335, 774, 157648: источники, рецепт, карту, шанс, поиск.\n"
         "Лаунчер не должен автоматически обновлять эту сборку из main: ссылка\n"
         "обновления удалена. Если он всё же обновляет установку, временно\n"
         "отключите автообновление этого аддона. Для возврата замените папку\n"

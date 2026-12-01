@@ -72,7 +72,7 @@ class ExpandTests(unittest.TestCase):
                 self.assertEqual((out/name).read_bytes(),(self.output/name).read_bytes())
             addon=prepare(out/'Catalog_x3.lua',out/'install')
             toc=(addon/'SirusSpotlight.toc').read_text(encoding='utf-8')
-            self.assertIn('-pilot2',toc)
+            self.assertIn('-pilot3',toc)
             self.assertNotIn('X-Sirus-Update',toc)
             self.assertIn('863 предметов', (addon/'PILOT_README.txt').read_text(encoding='utf-8'))
 

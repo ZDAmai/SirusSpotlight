@@ -1,3 +1,9 @@
+0.9.2-pilot3 (UI test)
+- Compact catalog and item card, single source route with picker.
+- Native equipment dressing room; optional embedded preview.
+- Quest-style multi-goal tracker, automatically opened by tracking.
+- Expanded x3 pilot catalog preserved.
+
 SIRUS SPOTLIGHT — CHANGELOG
 
 0.9.2 Alpha

@@ -55,10 +55,10 @@ function SP:InitDB()
     if type(self.db.hudPoint)~="table" then self.db.hudPoint=nil end
     if self.db.hudVisible==nil then self.db.hudVisible=false end
     if type(self.db.navExpanded)~="table" then self.db.navExpanded={equipment=true} end
-    if type(self.db.hudLayoutVersion)~="number" or self.db.hudLayoutVersion<3 then
+    if type(self.db.hudLayoutVersion)~="number" or self.db.hudLayoutVersion<4 then
         self.db.hudPoint=nil
-        self.db.hudExpanded=false
-        self.db.hudLayoutVersion=3
+        self.db.hudExpanded=true
+        self.db.hudLayoutVersion=4
     end
     if self.db.hudHideCompleted==nil then self.db.hudHideCompleted=true end
     self:InitGoals(); self:InitArrowSettings()
@@ -278,6 +278,7 @@ function SP:SelectItem(id,remember)
         local h=self.state.history; h[#h+1]=self.state.selected; if #h>50 then table.remove(h,1) end
     end
     if self.state.selected~=id then
+        if self.window then self.window.previewOpenState=false;self.window.navOpen=false end
         self.state.detailsExpanded=false
         self.state.materialsExpanded=false
         self.state.sourceOffset=nil
@@ -346,7 +347,7 @@ SlashCmdList.SIRUSSPOTLIGHT=function(msg)
     local c=SP:Normalize(msg)
     if c=="reset" then
         SP.db.minimapAngle=215; SP.db.windowPoint=nil; SP.db.hudPoint=nil
-        SP:PositionMinimapButton(); SP.window:ClearAllPoints(); SP.window:SetPoint("CENTER",UIParent,"CENTER",0,0)
+        SP:PositionMinimapButton(); SP.window:ClearAllPoints(); SP.window:SetPoint("RIGHT",UIParent,"RIGHT",-40,0)
         SP:PositionHUD(); SP:Print("Положение сброшено.")
     elseif c=="hud" then SP:ToggleHUD()
     elseif c=="map" then

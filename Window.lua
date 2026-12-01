@@ -58,7 +58,7 @@ end
 local function changed(resetSelection)
     SP:HideMenu();if SP.picker then SP.picker:Hide()end;SP.state.offset=0
     if resetSelection then
-        SP.state.selected=nil;SP.state.sourceIndex=1;SP.state.reagentPage=1
+        SP.state.view="list";SP.window.previewOpenState=false;SP.state.selected=nil;SP.state.sourceIndex=1;SP.state.reagentPage=1
         SP.state.detailsExpanded=false;SP.state.materialsExpanded=false
     end
     SP:Refresh()
@@ -73,7 +73,7 @@ function SP:OpenMenu(owner,options,selected,onPick,width,alignRight)
     local menu=self.menu
     if not menu then
         menu=CreateFrame("Frame",nil,self.window);self.menu=menu
-        menu:SetFrameStrata("DIALOG");menu:SetFrameLevel(self.window:GetFrameLevel()+30);menu:EnableMouse(true)
+        menu:SetClampedToScreen(true);menu:SetFrameStrata("DIALOG");menu:SetFrameLevel(self.window:GetFrameLevel()+30);menu:EnableMouse(true)
         menu:SetBackdrop({bgFile="Interface\\Tooltips\\UI-Tooltip-Background",edgeFile="Interface\\Tooltips\\UI-Tooltip-Border",tile=true,tileSize=16,edgeSize=12,insets={left=3,right=3,top=3,bottom=3}})
         menu:SetBackdropColor(.02,.02,.02,.96);menu:SetBackdropBorderColor(.45,.45,.45,.9);menu.rows={}
     end
@@ -168,7 +168,7 @@ function SP:SelectBrowseNode(e)
     local st=self.state
     st.category=e.root;st.subcategory=e.branch;st.leaf=e.leaf
     st.query="";st.quality=nil;st.sourceKind="all";st.usable=false;st.offset=0;st.selected=nil
-    st.view="list";st.history={};st.sourceIndex=1
+    st.view="list";st.history={};st.sourceIndex=1;self.window.navOpen=false;self.window.previewOpenState=false
     self.updatingSearch=true;self.window.search:SetText("");self.updatingSearch=false
     self:HideMenu();if self.picker then self.picker:Hide()end
     self:Refresh()
@@ -211,7 +211,7 @@ function SP:RefreshTree()
             local activeNode=e.root==st.category and e.branch==st.subcategory and e.leaf==st.leaf
             local prefix=e.depth==0 and (e.expanded and "- " or e.count>0 and "+ " or "  ") or e.depth==1 and (e.expanded and "- " or "  ") or "  "
             if e.root=="all" or e.root=="goals" then prefix="" end
-            b.label:ClearAllPoints();b.label:SetPoint("LEFT",8+e.depth*12,0);b.label:SetWidth(142-e.depth*12)
+            b.label:ClearAllPoints();b.label:SetPoint("LEFT",8+e.depth*12,0);b.label:SetWidth(238-e.depth*12)
             b.label:SetText(prefix..e.label);tint(b.label,activeNode and LED.gold or C.text)
             b.meta:SetText(tostring(e.count));rowActive(b,activeNode,i%2==0);b:Show()
             if e.depth==0 then w.homeButtons[e.root]=b end
@@ -232,7 +232,7 @@ function SP:GetPreviewLink(it)
     if not ok or not name or type(link)~="string" then return nil,"pending" end
     if type(IsDressableItem)=="function" then
         local good,allowed=pcall(IsDressableItem,link)
-        if good and not allowed then return nil,"notwearable" end
+        if good and not allowed and not visibleEquip[loc] then return nil,"notwearable" end
         if good and allowed then return link end
     end
     if visibleEquip[loc] then return link end
@@ -253,7 +253,7 @@ function SP:RefreshPreview(force)
     w.previewLink=link;enable(w.previewNative,link~=nil and type(DressUpItemLink)=="function")
     if link and m and type(m.SetUnit)=="function" and type(m.TryOn)=="function" then
         local ok=pcall(function()
-            m:SetUnit("player")
+            m:Show();m:SetUnit("player")
             if m.SetCamera then pcall(m.SetCamera,m,0)end
             if m.Undress then m:Undress()end
             m:TryOn(link)
@@ -261,10 +261,11 @@ function SP:RefreshPreview(force)
         end)
         if ok then
             m:Show();w.previewState="wearable";show(w.previewIcon,false)
-            w.previewText:SetText("Примерка на персонаже")
+            w.previewText:SetText("Встроенная примерка. Если модель не меняется, открой штатную примерочную.")
             enable(w.previewLeft,type(m.SetFacing)=="function");enable(w.previewRight,type(m.SetFacing)=="function")
             return
         end
+        m:Hide()
     end
     if (it.category=="mounts" or it.category=="pets") and w.companionModel then
         local cm=w.companionModel
@@ -293,6 +294,17 @@ function SP:RefreshPreview(force)
         link and "Встроенная модель недоступна. Попробуй примерочную." or
         "Внешний вид недоступен. Показана иконка предмета.")
 end
+function SP:OpenItemPreview(embedded)
+    local w=self.window
+    local it=self:GetSelectedSource()
+    if not it then return end
+    local link=self:GetPreviewLink(it)
+    if not embedded and link and type(DressUpItemLink)=="function" then
+        local ok=pcall(DressUpItemLink,link)
+        if ok then return end
+    end
+    w.previewOpenState=true;self:Refresh();self:RefreshPreview(true)
+end
 function SP:RotatePreview(delta)
     local w=self.window
     local m=w.previewState=="wearable" and w.previewModel or w.previewState=="companion" and w.companionModel
@@ -309,190 +321,162 @@ function SP:SortLedger(field)
 end
 function SP:CreateWindow()
     if self.window then return end
-    local W,H=1160,740
+    local W,H=316,448
     local w=CreateFrame("Frame","SirusSpotlightWindow",UIParent);self.window=w
     w:SetWidth(W);w:SetHeight(H);w:SetFrameStrata("DIALOG");w:SetClampedToScreen(true);w:EnableMouse(true)
-    w:SetBackdrop({bgFile="Interface\\Tooltips\\UI-Tooltip-Background",edgeFile="Interface\\Tooltips\\UI-Tooltip-Border",tile=true,tileSize=16,edgeSize=18,insets={left=5,right=5,top=5,bottom=5}})
-    w:SetBackdropColor(unpack(LED.background));w:SetBackdropBorderColor(unpack(LED.border))
+    w:SetBackdrop({bgFile="Interface\\Tooltips\\UI-Tooltip-Background",edgeFile="Interface\\Tooltips\\UI-Tooltip-Border",tile=true,tileSize=16,edgeSize=14,insets={left=4,right=4,top=4,bottom=4}})
+    w:SetBackdropColor(.045,.037,.028,.97);w:SetBackdropBorderColor(unpack(LED.border))
     local function fit()w:SetScale(math.min(1,math.max(.1,(UIParent:GetWidth()-24)/W),math.max(.1,(UIParent:GetHeight()-24)/H)))end
     fit()
-    local header=panel(w,W-22,34,LED.row);header:SetPoint("TOPLEFT",11,-10);drag(w,header,"windowPoint")
-    label(header,"Sirus Spotlight  |  Каталог добычи",12,-8,520,22,"GameFontNormalLarge",LED.gold)
-    nativeBtn(header,"Закрыть",88,24,function()w:Hide()end):SetPoint("RIGHT",-6,0)
-    w.hudButton=nativeBtn(header,"Трекер",88,24,function()SP:ToggleHUD()end);w.hudButton:SetPoint("RIGHT",-190,0)
-    w.arrowButton=nativeBtn(header,"Стрелка",88,24,function()SP:ToggleArrowSettings()end);w.arrowButton:SetPoint("RIGHT",-98,0)
-    w.worldLabel=label(w,"",18,-713,560,16,"GameFontNormalSmall",C.muted)
-    w.footer=txt(w,"","GameFontNormalSmall",C.muted);w.footer:SetPoint("BOTTOMRIGHT",-18,12)
-
-    -- Persistent navigation tree: one click filters the list; branches expand in place.
-    local nav=inset(w,206,651,18,-51)
-    label(nav,"КАТЕГОРИИ",10,-9,180,18,"GameFontNormal",LED.gold)
-    w.navRows={}
-    for i=1,20 do
-        local b=quietRow(nav,194,29,function(self)if self.entry then SP:SelectBrowseNode(self.entry)end end)
-        b:SetPoint("TOPLEFT",6,-34-(i-1)*29)
-        b.meta=txt(b,"","GameFontNormalSmall",C.muted);b.meta:SetPoint("RIGHT",-6,0);b.meta:SetWidth(31);b.meta:SetJustifyH("RIGHT")
-        b:EnableMouseWheel(true);b:SetScript("OnMouseWheel",function(_,d)SP.state.navOffset=(SP.state.navOffset or 0)-d;SP:RefreshTree()end)
-        w.navRows[i]=b
-    end
-    w.navPrev=nativeBtn(nav,"<",35,22,function()SP.state.navOffset=(SP.state.navOffset or 0)-#w.navRows;SP:RefreshTree()end);w.navPrev:SetPoint("BOTTOMLEFT",7,7)
-    w.navNext=nativeBtn(nav,">",35,22,function()SP.state.navOffset=(SP.state.navOffset or 0)+#w.navRows;SP:RefreshTree()end);w.navNext:SetPoint("BOTTOMRIGHT",-7,7)
-    w.navPage=txt(nav,"","GameFontNormalSmall",C.muted);w.navPage:SetPoint("BOTTOM",0,12)
-
-    -- Search, filters and auction-like table.
-    local search=CreateFrame("EditBox","SirusSpotlightSearch",w,"InputBoxTemplate");w.search=search
-    search:SetWidth(300);search:SetHeight(26);search:SetPoint("TOPLEFT",239,-56);search:SetAutoFocus(false);search:SetMaxLetters(80)
-    w.hint=txt(w,"Название, ID, босс, локация","GameFontDisableSmall",C.muted);w.hint:SetPoint("LEFT",search,"LEFT",5,0)
+    local header=panel(w,W-12,28,LED.row);header:SetPoint("TOPLEFT",6,-6);drag(w,header,"windowPoint")
+    label(header,"Sirus Spotlight",8,-7,155,20,"GameFontNormal",LED.gold)
+    w.hudButton=nativeBtn(header,"Цели",51,22,function()SP:ToggleHUD()end);w.hudButton:SetPoint("RIGHT",-74,0)
+    w.arrowButton=nativeBtn(header,"Стрелка",51,22,function()SP:ToggleArrowSettings()end);w.arrowButton:SetPoint("RIGHT",-23,0)
+    nativeBtn(header,"X",22,22,function()w:Hide()end):SetPoint("RIGHT",-1,0)
+    w.worldLabel=label(w,"",10,-430,140,12,"GameFontNormalSmall",C.muted)
+    w.footer=txt(w,"","GameFontNormalSmall",C.muted);w.footer:SetPoint("BOTTOMRIGHT",-10,7)
+    local list=inset(w,304,390,6,-36);w.listPane=list
+    local nav=inset(w,304,390,6,-36);w.navPane=nav
+    local acquire=inset(w,304,390,6,-36);w.acquire=acquire;w.detailPane=acquire
+    -- List page: search, category picker and compact filters.
+    local search=CreateFrame("EditBox","SirusSpotlightSearch",list,"InputBoxTemplate");w.search=search
+    search:SetWidth(251);search:SetHeight(25);search:SetPoint("TOPLEFT",11,-7);search:SetAutoFocus(false);search:SetMaxLetters(80)
+    w.hint=txt(list,"Поиск предметов, ID, места","GameFontDisableSmall",C.muted);w.hint:SetPoint("LEFT",search,"LEFT",5,0)
     search:SetScript("OnEditFocusGained",function()w.hint:Hide()end)
     search:SetScript("OnEditFocusLost",function(self)show(w.hint,self:GetText()=="")end)
     search:SetScript("OnEscapePressed",function(self)self:ClearFocus()end)
     search:SetScript("OnEnterPressed",function(self)self:ClearFocus()end)
     search:SetScript("OnTextChanged",function(self)
         if SP.updatingSearch then return end
-        SP.state.query=self:GetText() or "";SP.state.history={};changed(true)
-        if SP.state.query~="" then w.hint:Hide()end
+        SP.state.query=self:GetText() or "";SP.state.history={};SP.state.view="list";changed(true)
     end)
-    w.clearSearch=nativeBtn(w,"Сброс",65,25,function()
-        local st=SP.state;st.query="";st.quality=nil;st.sourceKind="all";st.usable=false
+    w.clearSearch=nativeBtn(list,"X",26,23,function()
+        local st=SP.state;st.query="";st.quality=nil;st.sourceKind="all";st.usable=false;st.view="list"
         SP.updatingSearch=true;search:SetText("");SP.updatingSearch=false;changed(true)
-    end);w.clearSearch:SetPoint("TOPLEFT",548,-56)
-    w.quality=nativeBtn(w,"Редкость",124,25,function()
+    end);w.clearSearch:SetPoint("TOPRIGHT",-8,-8)
+    w.categoryButton=nativeBtn(list,"Категории",208,23,function()w.navOpen=true;SP:HideMenu();SP:Refresh()end);w.categoryButton:SetPoint("TOPLEFT",7,-36)
+    w.goalsButton=nativeBtn(list,"Мои цели",80,23,function()SP:SelectBrowseNode({root="goals"})end);w.goalsButton:SetPoint("TOPRIGHT",-7,-36)
+    w.categoryTitle=label(list,"",0,0,1,1);w.categoryTitle:Hide()
+    w.quality=nativeBtn(list,"Качество",73,21,function()
         local options={{id="all",label="Все качества"}}
         for q=0,7 do options[#options+1]={id=q,label=SP.quality[q][4],color=SP.quality[q]}end
         SP:OpenMenu(w.quality,options,SP.state.quality==nil and "all" or SP.state.quality,function(v)SP.state.quality=v~="all" and v or nil;changed(true)end,150)
-    end);w.quality:SetPoint("TOPLEFT",619,-56)
-    w.sourceFilter=nativeBtn(w,"Источник",145,25,function()
-        SP:OpenMenu(w.sourceFilter,SP.sourceKinds,SP.state.sourceKind or "all",function(v)SP.state.sourceKind=v;changed(true)end,178,true)
-    end);w.sourceFilter:SetPoint("TOPLEFT",749,-56)
-    w.sort=nativeBtn(w,"Имя",112,25,function()
+    end);w.quality:SetPoint("TOPLEFT",7,-62)
+    w.sourceFilter=nativeBtn(list,"Источник",73,21,function()
+        SP:OpenMenu(w.sourceFilter,SP.sourceKinds,SP.state.sourceKind or "all",function(v)SP.state.sourceKind=v;changed(true)end,175)
+    end);w.sourceFilter:SetPoint("LEFT",w.quality,"RIGHT",0,0)
+    w.sort=nativeBtn(list,"Сортировка",73,21,function()
         SP:OpenMenu(w.sort,{{id="name",label="По имени"},{id="level",label="По уровню"},{id="quality",label="По редкости"},{id="ilvl",label="По iLvl"}},SP.state.sort,function(v)SP.state.sort=v;SP.state.descending=nil;SP.state.offset=0;SP:Refresh()end,140,true)
-    end);w.sort:SetPoint("TOPLEFT",900,-56)
-    w.usable=nativeBtn(w,"Мой уровень",126,25,function()SP.state.usable=not SP.state.usable;changed(true)end);w.usable:SetPoint("TOPLEFT",1018,-56)
-    local list=inset(w,584,353,234,-87)
-    w.categoryTitle=label(list,"Все предметы",10,-8,400,19,"GameFontNormal",LED.gold)
-    w.resultLabel=txt(list,"","GameFontNormalSmall",C.muted);w.resultLabel:SetPoint("TOPRIGHT",-9,-10)
-    local heading=panel(list,568,22,LED.row);heading:SetPoint("TOPLEFT",8,-29)
+    end);w.sort:SetPoint("LEFT",w.sourceFilter,"RIGHT",0,0)
+    w.usable=nativeBtn(list,"Мой ур.",73,21,function()SP.state.usable=not SP.state.usable;changed(true)end);w.usable:SetPoint("LEFT",w.sort,"RIGHT",0,0)
+    w.resultLabel=txt(list,"","GameFontNormalSmall",C.muted);w.resultLabel:SetPoint("TOPLEFT",10,-88)
     w.columns={}
-    for _,def in ipairs({{"name","Предмет",3,326},{"level","Ур.",330,49},{"ilvl","iLvl",379,50}})do
-        local key,title=def[1],def[2]
-        local b=quietRow(heading,def[4],21,function()SP:SortLedger(key)end);b:SetPoint("TOPLEFT",def[3],0)
-        b.label:SetText(title);b.baseTitle=title;w.columns[key]=b
-        tint(b.label,LED.gold)
-    end
-    label(heading,"Получение",433,-4,126,17,nil,LED.gold)
     w.rows={}
-    for i=1,9 do
-        local b=quietRow(list,568,28,function(self)
+    for i=1,8 do
+        local b=quietRow(list,290,31,function(self)
             if not self.item then return end
             if type(IsShiftKeyDown)=="function" and IsShiftKeyDown() and type(ChatEdit_InsertLink)=="function" and type(GetItemInfo)=="function" then
                 local _,link=GetItemInfo(self.item.id);if link then ChatEdit_InsertLink(link);return end
             end
             SP:HideMenu();SP:SelectItem(self.item.id,true)
-            if type(IsControlKeyDown)=="function" and IsControlKeyDown() and SP.window.previewLink and type(DressUpItemLink)=="function" then pcall(DressUpItemLink,SP.window.previewLink)end
+            if type(IsControlKeyDown)=="function" and IsControlKeyDown() then SP:OpenItemPreview()end
         end)
-        b:SetPoint("TOPLEFT",8,-53-(i-1)*29);attachIcon(b,24)
-        b.label:ClearAllPoints();b.label:SetPoint("LEFT",35,0);b.label:SetWidth(294);b.label:SetHeight(24);b.label:SetJustifyV("MIDDLE")
-        b.level=label(b,"",335,-7,44,18);b.ilvl=label(b,"",383,-7,44,18)
-        b.meta=label(b,"",433,-7,128,18);b.meta:SetJustifyH("LEFT")
+        b:SetPoint("TOPLEFT",7,-104-(i-1)*31);attachIcon(b,24)
+        b.label:ClearAllPoints();b.label:SetPoint("TOPLEFT",34,-3);b.label:SetWidth(220);b.label:SetHeight(15)
+        b.level=label(b,"",254,-3,31,15);b.level:SetJustifyH("RIGHT")
+        b.ilvl=label(b,"",0,0,1,1);b.ilvl:Hide()
+        b.meta=label(b,"",34,-17,246,13,nil,C.muted)
         b:SetScript("OnEnter",function(self)color(self.bg,LED.hover);if self.item then hoverItem(self,self.item.id)end end)
         b:EnableMouseWheel(true);b:SetScript("OnMouseWheel",function(_,d)SP.state.offset=SP.state.offset-d;SP:Refresh()end)
         w.rows[i]=b
     end
-    w.empty=label(list,"Ничего не найдено.",18,-90,548,50,"GameFontNormal",C.muted)
-    w.prev=nativeBtn(list,"<",38,22,function()SP.state.offset=SP.state.offset-#w.rows;SP:Refresh()end);w.prev:SetPoint("BOTTOMLEFT",8,8)
-    w.nextb=nativeBtn(list,">",38,22,function()SP.state.offset=SP.state.offset+#w.rows;SP:Refresh()end);w.nextb:SetPoint("BOTTOMRIGHT",-8,8)
-    w.page=txt(list,"","GameFontNormalSmall",C.muted);w.page:SetPoint("BOTTOM",0,13)
-    w.backButton=nativeBtn(list,"Назад к предмету",134,22,function()
-        local id=table.remove(SP.state.history)
-        if id and SP.itemsByID[id] then SP:NavigateTo(id,false)end
-    end);w.backButton:SetPoint("BOTTOMLEFT",50,8)
+    w.empty=label(list,"Ничего не найдено.",12,-125,280,50,"GameFontNormal",C.muted)
+    w.prev=nativeBtn(list,"<",38,22,function()SP.state.offset=SP.state.offset-#w.rows;SP:Refresh()end);w.prev:SetPoint("BOTTOMLEFT",7,7)
+    w.nextb=nativeBtn(list,">",38,22,function()SP.state.offset=SP.state.offset+#w.rows;SP:Refresh()end);w.nextb:SetPoint("BOTTOMRIGHT",-7,7)
+    w.page=txt(list,"","GameFontNormalSmall",C.muted);w.page:SetPoint("BOTTOM",0,12)
 
-    -- Dedicated preview; never fake a creature appearance from an item/spell ID.
-    local preview=inset(w,316,353,828,-87)
-    label(preview,"ПРЕДПРОСМОТР",10,-8,290,18,"GameFontNormal",LED.gold)
-    w.itemIcon=preview:CreateTexture(nil,"ARTWORK");w.itemIcon:SetWidth(36);w.itemIcon:SetHeight(36);w.itemIcon:SetPoint("TOPLEFT",10,-33)
-    w.itemName=label(preview,"Выбери предмет",54,-33,250,34,"GameFontNormal")
-    w.itemMeta=label(preview,"",10,-75,296,30,nil,C.muted)
-    local stage=inset(preview,294,181,11,-108)
-    w.previewIcon=stage:CreateTexture(nil,"ARTWORK");w.previewIcon:SetWidth(78);w.previewIcon:SetHeight(78);w.previewIcon:SetPoint("CENTER")
+    -- Category tree is only displayed on demand; no permanent third pane.
+    label(nav,"Категории",12,-8,190,20,"GameFontNormal",LED.gold)
+    nativeBtn(nav,"Назад",70,22,function()w.navOpen=false;SP:Refresh()end):SetPoint("TOPRIGHT",-7,-5)
+    w.navRows={}
+    for i=1,14 do
+        local b=quietRow(nav,290,23,function(self)if self.entry then SP:SelectBrowseNode(self.entry)end end)
+        b:SetPoint("TOPLEFT",7,-33-(i-1)*23)
+        b.meta=txt(b,"","GameFontNormalSmall",C.muted);b.meta:SetPoint("RIGHT",-6,0);b.meta:SetWidth(40);b.meta:SetJustifyH("RIGHT")
+        b:EnableMouseWheel(true);b:SetScript("OnMouseWheel",function(_,d)SP.state.navOffset=(SP.state.navOffset or 0)-d;SP:RefreshTree()end)
+        w.navRows[i]=b
+    end
+    w.navPrev=nativeBtn(nav,"<",35,22,function()SP.state.navOffset=(SP.state.navOffset or 0)-#w.navRows;SP:RefreshTree()end);w.navPrev:SetPoint("BOTTOMLEFT",7,7)
+    w.navNext=nativeBtn(nav,">",35,22,function()SP.state.navOffset=(SP.state.navOffset or 0)+#w.navRows;SP:RefreshTree()end);w.navNext:SetPoint("BOTTOMRIGHT",-7,7)
+    w.navPage=txt(nav,"","GameFontNormalSmall",C.muted);w.navPage:SetPoint("BOTTOM",0,12)
+    -- Item card: primary route and essential actions.
+    w.backButton=nativeBtn(acquire,"< Назад",92,22,function()
+        local id=table.remove(SP.state.history)
+        if id and SP.itemsByID[id] then SP:NavigateTo(id,false)
+        else SP.state.view="list";SP:Refresh()end
+    end);w.backButton:SetPoint("TOPLEFT",7,-6)
+    w.catalogBack=nativeBtn(acquire,"Каталог",75,22,function()SP.state.view="list";SP:Refresh()end);w.catalogBack:SetPoint("LEFT",w.backButton,"RIGHT",4,0)
+    w.previewOpen=nativeBtn(acquire,"Внешний вид",112,22,function(_,button)SP:OpenItemPreview(button=="RightButton")end);w.previewOpen:RegisterForClicks("LeftButtonUp","RightButtonUp");w.previewOpen:SetPoint("TOPRIGHT",-7,-6)
+    w.itemIcon=acquire:CreateTexture(nil,"ARTWORK");w.itemIcon:SetWidth(36);w.itemIcon:SetHeight(36);w.itemIcon:SetPoint("TOPLEFT",10,-35)
+    w.itemName=label(acquire,"",51,-35,243,29,"GameFontNormal")
+    w.itemMeta=label(acquire,"",10,-76,285,26,nil,C.muted)
+    label(acquire,"КАК ПОЛУЧИТЬ",10,-107,175,18,"GameFontNormal",LED.gold)
+    w.srcPicker=nativeBtn(acquire,"Источники",110,22,function()SP:OpenSourcePicker()end);w.srcPicker:SetPoint("TOPRIGHT",-7,-103)
+    w.acquireEmpty=label(acquire,"",10,-133,282,133,"GameFontNormal",C.muted)
+    w.sourceSummary=label(acquire,"",10,-132,284,34,"GameFontNormal",LED.gold)
+    w.srcPrev=nativeBtn(acquire,"<",25,21,function()SP:CycleSource(-1)end);w.srcPrev:SetPoint("TOPLEFT",7,-168)
+    w.srcNext=nativeBtn(acquire,">",25,21,function()SP:CycleSource(1)end);w.srcNext:SetPoint("LEFT",w.srcPrev,"RIGHT",32,0)
+    w.sourceLabel=txt(acquire,"","GameFontNormalSmall",C.muted);w.sourceLabel:SetPoint("TOPLEFT",34,-174)
+    w.mapButton=nativeBtn(acquire,"Карта",81,21,function()SP:ShowMapMenu(w.mapButton)end);w.mapButton:SetPoint("TOPRIGHT",-7,-168)
+    w.farmButton=nativeBtn(acquire,"Все места",112,21,function()SP:OpenFarmPicker()end);w.farmButton:SetPoint("RIGHT",w.mapButton,"LEFT",-3,0)
+    w.detailsToggle=nativeBtn(acquire,"Подробнее",105,21,function()SP.state.detailsExpanded=not SP.state.detailsExpanded;SP.state.materialsExpanded=false;SP:Refresh()end);w.detailsToggle:SetPoint("TOPLEFT",7,-193)
+    w.materialToggle=nativeBtn(acquire,"Материалы",105,21,function()SP.state.materialsExpanded=true;SP.state.detailsExpanded=false;SP:Refresh()end);w.materialToggle:SetPoint("LEFT",w.detailsToggle,"RIGHT",3,0)
+    w.reagentPage=nativeBtn(acquire,">",60,21,function()SP.state.reagentPage=(SP.state.reagentPage or 1)+1;SP:Refresh()end);w.reagentPage:SetPoint("TOPRIGHT",-7,-193)
+    local scroll=CreateFrame("ScrollFrame","SirusSpotlightDetailsScroll",acquire,"UIPanelScrollFrameTemplate")
+    scroll:SetPoint("TOPLEFT",10,-218);scroll:SetWidth(265);scroll:SetHeight(99)
+    local child=CreateFrame("Frame",nil,scroll);child:SetWidth(258);child:SetHeight(99);scroll:SetScrollChild(child)
+    w.detailBody=label(child,"",0,0,258,nil,"GameFontNormalSmall",C.text);w.detailChild=child;w.detailScroll=scroll
+    w.reagents={}
+    for i=1,4 do
+        local b=quietRow(acquire,288,23,function(self)if self.reagent then SP:NavigateTo(self.reagent.id,true)end end)
+        b:SetPoint("TOPLEFT",8,-218-(i-1)*24);attachIcon(b,18)
+        b.label:ClearAllPoints();b.label:SetPoint("LEFT",28,0);b.label:SetWidth(172);b.label:SetHeight(20)
+        b.number=txt(b,"","GameFontNormalSmall",C.muted);b.number:SetPoint("RIGHT",-5,0)
+        b:SetScript("OnEnter",function(self)color(self.bg,LED.hover);if self.reagent then hoverItem(self,self.reagent.id)end end)
+        w.reagents[i]=b
+    end
+    w.progress=label(acquire,"",10,-321,285,24,nil,C.muted)
+    w.track=nativeBtn(acquire,"Отслеживать",145,24,function()
+        local id=SP.state.selected;if not id then return end
+        if SP:GetGoal(id)then SP:RemoveGoal(id)else SP:SetGoal(id,1);local _,src=SP:GetSelectedSource();SP:ChooseGoalSource(id,src);SP.db.hudVisible=true end;SP:Refresh()
+    end);w.track:SetPoint("TOPLEFT",7,-346)
+    w.minus=nativeBtn(acquire,"-",25,24,function()local id=SP.state.selected;local g=SP:GetGoal(id);if g then SP:SetGoal(id,g.quantity-1);SP:Refresh()end end);w.minus:SetPoint("LEFT",w.track,"RIGHT",2,0)
+    w.plus=nativeBtn(acquire,"+",25,24,function()local id=SP.state.selected;local g=SP:GetGoal(id);if g then SP:SetGoal(id,g.quantity+1);SP:Refresh()end end);w.plus:SetPoint("LEFT",w.minus,"RIGHT",1,0)
+    w.done=nativeBtn(acquire,"Готово",88,24,function()SP:MarkDone(SP.state.selected);SP:Refresh()end);w.done:SetPoint("TOPRIGHT",-7,-346)
+    w.attemptMinus=nativeBtn(acquire,"- попытка",95,18,function()local it,src=SP:GetSelectedSource();if it then SP:ChangeAttempts(it.id,src,-1);SP:Refresh()end end);w.attemptMinus:SetPoint("BOTTOMRIGHT",-107,2)
+    w.attemptPlus=nativeBtn(acquire,"+ попытка",95,18,function()local it,src=SP:GetSelectedSource();if it then SP:ChangeAttempts(it.id,src,1);SP:Refresh()end end);w.attemptPlus:SetPoint("BOTTOMRIGHT",-7,2)
+    -- Optional model panel instead of dedicating half the catalogue to a model.
+    local preview=inset(w,304,390,6,-36);w.previewPane=preview
+    label(preview,"ВНЕШНИЙ ВИД",12,-10,180,18,"GameFontNormal",LED.gold)
+    nativeBtn(preview,"Назад",75,23,function()w.previewOpenState=false;SP:Refresh()end):SetPoint("TOPRIGHT",-7,-5)
+    local stage=inset(preview,282,278,11,-36)
+    w.previewIcon=stage:CreateTexture(nil,"ARTWORK");w.previewIcon:SetWidth(64);w.previewIcon:SetHeight(64);w.previewIcon:SetPoint("CENTER")
     local function makeModel(kind)
         local ok,m=pcall(CreateFrame,kind,nil,stage)
         if not ok or not m then return nil end
         m:SetPoint("TOPLEFT",4,-4);m:SetPoint("BOTTOMRIGHT",-4,4);m:Hide();return m
     end
     w.previewModel=makeModel("DressUpModel");w.companionModel=makeModel("PlayerModel")
-    w.previewText=label(preview,"",11,-292,295,31,nil,C.muted)
-    w.previewLeft=nativeBtn(preview,"<",30,22,function()SP:RotatePreview(-math.pi/6)end);w.previewLeft:SetPoint("BOTTOMLEFT",10,8)
-    w.previewRight=nativeBtn(preview,">",30,22,function()SP:RotatePreview(math.pi/6)end);w.previewRight:SetPoint("LEFT",w.previewLeft,"RIGHT",3,0)
-    w.previewReload=nativeBtn(preview,"Обновить",80,22,function()SP:RefreshPreview(true)end);w.previewReload:SetPoint("LEFT",w.previewRight,"RIGHT",5,0)
-    w.previewNative=nativeBtn(preview,"Примерочная",118,22,function()if w.previewLink and type(DressUpItemLink)=="function" then pcall(DressUpItemLink,w.previewLink)end end);w.previewNative:SetPoint("LEFT",w.previewReload,"RIGHT",5,0)
-
-    -- All actual acquisition paths visible in a single lower pane.
-    local acquire=inset(w,910,252,234,-450);w.acquire=acquire
-    label(acquire,"КАК ПОЛУЧИТЬ",10,-9,200,20,"GameFontNormal",LED.gold)
-    w.acquireEmpty=label(acquire,"Выбери предмет, чтобы увидеть его источники.",10,-42,885,75,"GameFontNormal",C.muted)
-    w.groupButtons={}
-    for i,def in ipairs({{"craft","Скрафтить"},{"loot","Добыть / выбить"},{"other","Другие способы"}})do
-        local key,title=def[1],def[2]
-        local b=nativeBtn(acquire,title,142,24,function()
-            local it=SP:GetSelectedSource();local a=SP:AcquisitionGroups(it)[key]
-            if #a>0 then SP:PickAcquisition(a[1].index)end
-        end)
-        b:SetPoint("TOPLEFT",10+(i-1)*147,-31);b.baseTitle=title;w.groupButtons[key]=b
-    end
-    w.srcPicker=nativeBtn(acquire,"Все источники",127,24,function()SP:OpenSourcePicker()end);w.srcPicker:SetPoint("TOPLEFT",453,-31)
-    w.farmButton=nativeBtn(acquire,"Все места",112,24,function()SP:OpenFarmPicker()end);w.farmButton:SetPoint("TOPRIGHT",-10,-31)
-    w.mapButton=nativeBtn(acquire,"Карта",93,24,function()SP:ShowMapMenu(w.mapButton)end);w.mapButton:SetPoint("RIGHT",w.farmButton,"LEFT",-5,0)
-    w.sourceRows={}
-    for i=1,4 do
-        local b=quietRow(acquire,360,29,function(self)if self.entry then SP:PickAcquisition(self.entry.index)end end)
-        b:SetPoint("TOPLEFT",10,-62-(i-1)*30);b.label:SetWidth(343);b.label:SetHeight(15)
-        b.sub=label(b,"",8,-17,343,15,nil,C.muted)
-        b:SetScript("OnEnter",function(self)
-            color(self.bg,LED.hover)
-            if self.entry then GameTooltip:SetOwner(self,"ANCHOR_RIGHT");GameTooltip:SetText(SP:SourceSummary(self.entry.src));GameTooltip:AddLine(self.entry.src.location or self.entry.src.profession or "",1,1,1,true);GameTooltip:Show()end
-        end)
-        b:EnableMouseWheel(true);b:SetScript("OnMouseWheel",function(_,d)SP.state.sourceOffset=(SP.state.sourceOffset or 0)-d;SP:RefreshSources(true)end)
-        w.sourceRows[i]=b
-    end
-    w.srcPrev=nativeBtn(acquire,"<",35,20,function()SP.state.sourceOffset=(SP.state.sourceOffset or 0)-4;SP:RefreshSources(true)end);w.srcPrev:SetPoint("TOPLEFT",10,-184)
-    w.srcNext=nativeBtn(acquire,">",35,20,function()SP.state.sourceOffset=(SP.state.sourceOffset or 0)+4;SP:RefreshSources(true)end);w.srcNext:SetPoint("TOPLEFT",335,-184)
-    w.sourceLabel=txt(acquire,"","GameFontNormalSmall",C.muted);w.sourceLabel:SetPoint("TOPLEFT",52,-188)
-    w.sourceSummary=label(acquire,"",380,-62,506,30,"GameFontNormal",LED.gold)
-    w.detailsToggle=nativeBtn(acquire,"Сведения",91,21,function()SP.state.detailsExpanded=true;SP.state.materialsExpanded=false;SP:Refresh()end);w.detailsToggle:SetPoint("TOPLEFT",380,-95)
-    w.materialToggle=nativeBtn(acquire,"Материалы",120,21,function()SP.state.materialsExpanded=true;SP.state.detailsExpanded=false;SP:Refresh()end);w.materialToggle:SetPoint("LEFT",w.detailsToggle,"RIGHT",5,0)
-    local scroll=CreateFrame("ScrollFrame","SirusSpotlightDetailsScroll",acquire,"UIPanelScrollFrameTemplate")
-    scroll:SetPoint("TOPLEFT",380,-121);scroll:SetWidth(501);scroll:SetHeight(83)
-    local child=CreateFrame("Frame",nil,scroll);child:SetWidth(482);child:SetHeight(83);scroll:SetScrollChild(child)
-    w.detailBody=label(child,"",0,0,478,nil,"GameFontNormalSmall",C.text)
-    local ok,boss=pcall(CreateFrame,"PlayerModel",nil,child)
-    if ok and boss then w.bossModel=boss;boss:SetWidth(80);boss:SetHeight(80);boss:SetPoint("TOPRIGHT");boss:Hide()end
-    w.detailChild=child;w.detailScroll=scroll
-    w.reagents={}
-    for i=1,4 do
-        local b=quietRow(acquire,495,20,function(self)if self.reagent then SP:NavigateTo(self.reagent.id,true)end end)
-        b:SetPoint("TOPLEFT",380,-120-(i-1)*21);attachIcon(b,17)
-        b.label:ClearAllPoints();b.label:SetPoint("LEFT",28,0);b.label:SetWidth(305);b.label:SetHeight(18)
-        b.number=txt(b,"","GameFontNormalSmall",C.muted);b.number:SetPoint("RIGHT",-8,0)
-        b:SetScript("OnEnter",function(self)color(self.bg,LED.hover);if self.reagent then hoverItem(self,self.reagent.id)end end)
-        w.reagents[i]=b
-    end
-    w.reagentPage=nativeBtn(acquire,">",45,21,function()SP.state.reagentPage=(SP.state.reagentPage or 1)+1;SP:Refresh()end);w.reagentPage:SetPoint("TOPRIGHT",-10,-95)
-    w.progress=label(acquire,"",10,-218,442,22,nil,C.muted)
-    w.track=nativeBtn(acquire,"Отслеживать",108,25,function()
-        local id=SP.state.selected;if not id then return end
-        if SP:GetGoal(id)then SP:RemoveGoal(id)else SP:SetGoal(id,1);local _,src=SP:GetSelectedSource();SP:ChooseGoalSource(id,src)end;SP:Refresh()
-    end);w.track:SetPoint("BOTTOMLEFT",452,7)
-    w.minus=nativeBtn(acquire,"-",25,25,function()local id=SP.state.selected;local g=SP:GetGoal(id);if g then SP:SetGoal(id,g.quantity-1);SP:Refresh()end end);w.minus:SetPoint("LEFT",w.track,"RIGHT",4,0)
-    w.plus=nativeBtn(acquire,"+",25,25,function()local id=SP.state.selected;local g=SP:GetGoal(id);if g then SP:SetGoal(id,g.quantity+1);SP:Refresh()end end);w.plus:SetPoint("LEFT",w.minus,"RIGHT",2,0)
-    w.attemptMinus=nativeBtn(acquire,"- попытка",83,25,function()local it,src=SP:GetSelectedSource();if it then SP:ChangeAttempts(it.id,src,-1);SP:Refresh()end end);w.attemptMinus:SetPoint("LEFT",w.plus,"RIGHT",4,0)
-    w.attemptPlus=nativeBtn(acquire,"+ попытка",83,25,function()local it,src=SP:GetSelectedSource();if it then SP:ChangeAttempts(it.id,src,1);SP:Refresh()end end);w.attemptPlus:SetPoint("LEFT",w.attemptMinus,"RIGHT",3,0)
-    w.done=nativeBtn(acquire,"Готово",76,25,function()SP:MarkDone(SP.state.selected);SP:Refresh()end);w.done:SetPoint("LEFT",w.attemptPlus,"RIGHT",3,0)
+    w.previewText=label(preview,"",10,-319,282,35,nil,C.muted)
+    w.previewLeft=nativeBtn(preview,"<",28,22,function()SP:RotatePreview(-math.pi/6)end);w.previewLeft:SetPoint("BOTTOMLEFT",7,7)
+    w.previewRight=nativeBtn(preview,">",28,22,function()SP:RotatePreview(math.pi/6)end);w.previewRight:SetPoint("LEFT",w.previewLeft,"RIGHT",2,0)
+    w.previewReload=nativeBtn(preview,"Обновить",80,22,function()SP:RefreshPreview(true)end);w.previewReload:SetPoint("LEFT",w.previewRight,"RIGHT",4,0)
+    w.previewNative=nativeBtn(preview,"Примерочная",116,22,function()if w.previewLink and type(DressUpItemLink)=="function" then pcall(DressUpItemLink,w.previewLink)end end);w.previewNative:SetPoint("BOTTOMRIGHT",-7,7)
     self.state.view="list"
-    place(w,self.db.windowPoint,"CENTER")
+    place(w,self.db.windowPoint,"RIGHT",-40,0)
     tinsert(UISpecialFrames,"SirusSpotlightWindow")
     w:SetScript("OnShow",function()fit();SP:RefreshPreview(true)end)
-    w:SetScript("OnHide",function()search:ClearFocus();GameTooltip:Hide();SP:HideMenu();if SP.picker then SP.picker:Hide()end end)
+    w:SetScript("OnHide",function()search:ClearFocus();GameTooltip:Hide();SP:HideMenu();if SP.picker then SP.picker:Hide()end;w.navOpen=false;w.previewOpenState=false end)
     w:Hide()
 end
 
@@ -608,88 +592,66 @@ function SP:FormatDetails(it,src)
     return table.concat(lines,"\n")
 end
 
-function SP:RefreshSources(keepOffset)
+function SP:QuickSourceDetails(it,src)
+    if not src then return "Способ получения пока неизвестен." end
+    local lines={}
+    local kind=src.kind
+    local route=self.sourceName[kind] or "Другой способ"
+    lines[#lines+1]="Способ: "..route
+    if src.location then lines[#lines+1]="Где: "..src.location
+    elseif src.profession then lines[#lines+1]="Профессия: "..src.profession
+    else
+        local zones=self:GetSourceZones(src)
+        if #zones>0 then lines[#lines+1]="Где: "..zones[1].name..(#zones>1 and (" и ещё "..(#zones-1)) or "") else lines[#lines+1]="Где: место не подтверждено" end
+    end
+    if src.difficulty then lines[#lines+1]="Режим: "..src.difficulty end
+    if src.chance~=nil then lines[#lines+1]="Шанс: "..self:ChanceText(src)
+    elseif lootKinds[kind] then lines[#lines+1]="Шанс: не указан" end
+    if src.cost then lines[#lines+1]="Цена: "..tostring(src.cost) end
+    if src.skill then lines[#lines+1]="Навык: "..src.skill end
+    if src.recipeIncomplete then lines[#lines+1]="Рецепт неполный" end
+    local availability=self:SourceAvailability(src)
+    if availability then lines[#lines+1]=availability end
+    return table.concat(lines,"\n")
+end
+
+function SP:RefreshSources()
     local w,st=self.window,self.state
     local it,src=self:GetSelectedSource()
-    local groups=self:AcquisitionGroups(it)
-    local selectedGroup=self:AcquisitionGroup(src)
-    local entries=groups[selectedGroup] or {}
-    local x=10
-    for _,key in ipairs({"craft","loot","other"})do
-        local b=w.groupButtons[key];local n=#groups[key]
-        if n>0 then
-            b:ClearAllPoints();b:SetPoint("TOPLEFT",x,-31);x=x+147
-            b.label:SetText(b.baseTitle.." ("..n..")");nativeActive(b,key==selectedGroup);b:Show()
-        else b:Hide()end
-    end
-    show(w.srcPicker,src~=nil);enable(w.srcPicker,src~=nil)
+    local total=it and #it.sources or 0
+    show(w.srcPicker,total>1);w.srcPicker.label:SetText("Источники ("..total..")");enable(w.srcPicker,total>1)
+    show(w.srcPrev,total>1);show(w.srcNext,total>1);show(w.sourceLabel,total>1)
+    w.sourceLabel:SetText(tostring(st.sourceIndex or 1).."/"..total)
+    enable(w.srcPrev,total>1);enable(w.srcNext,total>1)
     local count=self:CountFarmZones(it)
-    show(w.farmButton,count>0);w.farmButton.label:SetText("Все места ("..count..")")
-    local zones=self:GetSourceZones(src);show(w.mapButton,src~=nil);enable(w.mapButton,#zones>0)
+    show(w.farmButton,count>1);w.farmButton.label:SetText("Места ("..count..")")
+    local zones=self:GetSourceZones(src)
+    show(w.mapButton,#zones>0);enable(w.mapButton,#zones>0)
     w.mapButton.label:SetText(#zones>1 and ("Карта "..#zones) or "Карта")
     show(w.acquireEmpty,not src)
-    local emptyText=it and "Способы получения пока не подтверждены. Это не означает, что предмет нельзя получить." or "Выбери предмет, чтобы увидеть его источники."
+    local emptyText=it and "Способ получения пока неизвестен.\n\nМы не добавляем неподтверждённые места и шансы." or "Выбери предмет."
+    if it and it.indexHint then emptyText=emptyText.."\n"..it.indexHint end
     if it and it.notes then emptyText=emptyText.."\n"..it.notes end
-    if it and it.observedAt then emptyText=emptyText.."\nДата проверки сайта: "..it.observedAt end
     w.acquireEmpty:SetText(emptyText)
-    local maxOffset=math.max(0,#entries-#w.sourceRows)
-    local offset=math.max(0,math.min(st.sourceOffset or 0,maxOffset))
-    if not keepOffset then
-        for i,e in ipairs(entries)do if e.index==st.sourceIndex then
-            if i<=offset or i>offset+#w.sourceRows then offset=math.min(maxOffset,i-1)end
-        end end
-    end
-    st.sourceOffset=offset
-    for i,b in ipairs(w.sourceRows)do
-        local e=entries[offset+i];b.entry=e
-        if e then
-            b.label:SetText(self:SourceSummary(e.src))
-            local availability=self:SourceAvailability(e.src)
-            b.sub:SetText(availability or e.src.location or e.src.profession or self.sourceName[e.src.kind] or "")
-            tint(b.sub,availability and e.src.availability~="confirmed" and C.warning or C.muted)
-            rowActive(b,e.index==st.sourceIndex,i%2==0);b:Show()
-        else b:Hide()end
-    end
-    show(w.srcPrev,#entries>4);show(w.srcNext,#entries>4);show(w.sourceLabel,#entries>0)
-    enable(w.srcPrev,offset>0);enable(w.srcNext,offset+4<#entries)
-    w.sourceLabel:SetText(#entries>0 and (offset+1).."–"..math.min(offset+4,#entries).." / "..#entries or "")
     show(w.sourceSummary,src~=nil);show(w.detailsToggle,src~=nil)
     local regs=src and src.reagents or {}
     local hasRegs=#regs>0
     show(w.materialToggle,hasRegs)
-    -- Materials are presented immediately for an actual craft route, without another navigation step.
     local materials=hasRegs and (st.materialsExpanded or not st.detailsExpanded)
-    nativeActive(w.materialToggle,materials);nativeActive(w.detailsToggle,src~=nil and not materials)
+    nativeActive(w.materialToggle,materials);nativeActive(w.detailsToggle,src~=nil and not materials and st.detailsExpanded)
+    w.detailsToggle.label:SetText(st.detailsExpanded and not materials and "Кратко" or "Подробнее")
     show(w.detailScroll,src~=nil and not materials)
     if src then
-        local summary=self:SourceSummary(src)
-        if src.recipeIncomplete then summary=summary.." | рецепт неполный" end
-        w.sourceSummary:SetText(summary)
+        local title=self:SourceSummary(src)
+        w.sourceSummary:SetText(title)
         tint(w.sourceSummary,self:SourceStatusPrefix(src)~="" and C.warning or LED.gold)
-        local body=self:FormatDetails(it,src)
-        local modelID=src.displayID or src.npcID
-        local boss=w.bossModel
-        local modelShown=false
-        if boss then
-            if not materials and modelID then
-                if w.lastBossSource~=src then
-                    boss:Hide();if boss.ClearModel then pcall(boss.ClearModel,boss)end
-                    local ok=false
-                    if src.displayID and type(boss.SetDisplayInfo)=="function" then ok=pcall(boss.SetDisplayInfo,boss,src.displayID)
-                    elseif src.npcID and type(boss.SetCreature)=="function" then ok=pcall(boss.SetCreature,boss,src.npcID)end
-                    w.lastBossSource=src;w.bossOK=ok
-                end
-                modelShown=w.bossOK
-            end
-            show(boss,modelShown)
-        end
-        w.detailBody:SetWidth(modelShown and 389 or 478)
-        if w.lastDetails~=body or w.lastModelShown~=modelShown then
-            w.detailBody:SetText(body);w.detailChild:SetHeight(math.max(83,w.detailBody:GetStringHeight()+4))
+        local body=st.detailsExpanded and self:FormatDetails(it,src) or self:QuickSourceDetails(it,src)
+        if w.lastDetails~=body then
+            w.detailBody:SetText(body);w.detailChild:SetHeight(math.max(99,w.detailBody:GetStringHeight()+4))
             if w.detailScroll.UpdateScrollChildRect then w.detailScroll:UpdateScrollChildRect()end
-            w.detailScroll:SetVerticalScroll(0);w.lastDetails=body;w.lastModelShown=modelShown
+            w.detailScroll:SetVerticalScroll(0);w.lastDetails=body
         end
-    elseif w.bossModel then w.bossModel:Hide()end
+    end
     local g=it and self:GetGoal(it.id)
     local qty=g and g.quantity or 1;local owned=it and self:Owned(it.id) or 0
     local planKnown=self:CanPlanRecipe(src)
@@ -716,9 +678,9 @@ function SP:RefreshSources(keepOffset)
     if it then
         if g then
             local have,want,done,learned=self:GoalProgress(it.id)
-            progress="В сумках / коллекции: "..have.." / "..want..(learned and " | Изучено" or done and " | Готово" or "")
+            progress="Цель: "..have.." / "..want..(learned and " | Изучено" or done and " | Готово" or "")
             if src and src.chance~=nil then progress=progress..(src.chanceScope=="container" and " | Открытий: " or " | Попыток: ")..self:Attempts(it.id,src) end
-        else progress=owned>0 and ("Уже есть: "..owned) or "Отслеживай предмет, чтобы вести прогресс." end
+        else progress=owned>0 and ("Уже есть: "..owned) or "Добавить в список задач" end
     end
     w.progress:SetText(progress)
     show(w.track,it~=nil);w.track.label:SetText(g and "Убрать цель" or "Отслеживать");nativeActive(w.track,g~=nil)
@@ -736,7 +698,8 @@ function SP:Refresh()
     local title=self:BrowseRootLabel(st.category)
     if st.subcategory then title=title.." / "..(self:BrowseNodeLabel(st.subcategory) or "")end
     if st.leaf then title=title.." / "..(self:BrowseNodeLabel(st.leaf) or "")end
-    w.categoryTitle:SetText(title)
+    w.categoryTitle:SetText(title);w.categoryButton.label:SetText(title.."  >")
+    nativeActive(w.goalsButton,st.category=="goals")
     local items=self:FilteredItems();local n=#items;local size=#w.rows
     if st.selected then
         local found=false;for _,it in ipairs(items)do if it.id==st.selected then found=true;break end end
@@ -744,22 +707,22 @@ function SP:Refresh()
     end
     st.offset=math.max(0,math.min(st.offset or 0,math.max(0,n-size)))
     w.resultLabel:SetText("Найдено: "..n)
-    w.quality.label:SetText(st.quality==nil and "Все качества" or qualLabels[st.quality]);tint(w.quality.label,self.quality[st.quality] or C.text)
-    w.sourceFilter.label:SetText((not st.sourceKind or st.sourceKind=="all") and "Все источники" or self.sourceName[st.sourceKind] or "Все источники")
+    w.quality.label:SetText(st.quality==nil and "Качество" or qualLabels[st.quality]);tint(w.quality.label,self.quality[st.quality] or C.text)
+    w.sourceFilter.label:SetText((not st.sourceKind or st.sourceKind=="all") and "Источник" or self.sourceName[st.sourceKind] or "Источник")
     w.sort.label:SetText(sortLabels[st.sort] or "По имени")
     for field,b in pairs(w.columns)do
         local desc=st.descending==true or (st.descending==nil and field=="quality")
         b.label:SetText(b.baseTitle..(st.sort==field and (desc and " v" or " ^") or ""))
         rowActive(b,st.sort==field,false)
     end
-    w.usable.label:SetText(st.usable and "Мой уровень +" or "Мой уровень");nativeActive(w.usable,st.usable)
+    w.usable.label:SetText(st.usable and "Мой ур. +" or "Мой ур.");nativeActive(w.usable,st.usable)
     local focused=w.search.HasFocus and w.search:HasFocus()
     show(w.hint,w.search:GetText()=="" and not focused)
     for i,row in ipairs(w.rows)do
         local it=items[st.offset+i];row.item=it
         if it then
             row.label:SetText(it.name);tint(row.label,self.quality[it.quality] or C.text);row.icon:SetTexture(icon(it.id))
-            row.level:SetText(it.level and tostring(it.level) or "—");row.ilvl:SetText(it.ilvl and tostring(it.ilvl) or "—")
+            row.level:SetText(it.level and ("Ур."..it.level) or "—");row.ilvl:SetText(it.ilvl and tostring(it.ilvl) or "—")
             local groups=self:AcquisitionGroups(it)
             local methods={}
             if #groups.craft>0 then methods[#methods+1]="Крафт" end
@@ -773,7 +736,7 @@ function SP:Refresh()
         else row:Hide()end
     end
     show(w.empty,n==0);w.page:SetText(n>0 and (st.offset+1).."–"..math.min(st.offset+size,n).." / "..n or "0 / 0")
-    enable(w.prev,st.offset>0);enable(w.nextb,st.offset+size<n);enable(w.backButton,#st.history>0)
+    enable(w.prev,st.offset>0);enable(w.nextb,st.offset+size<n);enable(w.backButton,true)
     local it=self:GetSelectedSource()
     if it then
         w.itemName:SetText(it.name);tint(w.itemName,self.quality[it.quality] or C.text);w.itemIcon:SetTexture(icon(it.id))
@@ -782,11 +745,16 @@ function SP:Refresh()
         w.itemName:SetText("Выбери предмет");tint(w.itemName,C.text);w.itemMeta:SetText("Внешний вид и способы получения появятся здесь.")
         w.itemIcon:SetTexture("Interface\\Icons\\INV_Misc_QuestionMark")
     end
-    self:RefreshPreview(false);self:RefreshSources(false)
+    local itemView=it~=nil and st.view=="item" and not w.navOpen
+    show(w.navPane,w.navOpen);show(w.listPane,not w.navOpen and not itemView)
+    show(w.detailPane,itemView and not w.previewOpenState);show(w.previewPane,itemView and w.previewOpenState)
+    if not itemView then w.previewOpenState=false end
+    self:RefreshPreview(false);self:RefreshSources()
+    enable(w.previewOpen,it~=nil and (it.category=="armor" or it.category=="weapons" or it.category=="mounts" or it.category=="pets"))
     local actual=self:GetPlayerRealm()
-    w.worldLabel:SetText("База "..(self.dataRealm or "?").." | "..(self.dataVersion or "?")..(actual==self.dataRealm and "" or " | Только данные x3"))
+    w.worldLabel:SetText("База "..(self.dataRealm or "?")..(actual==self.dataRealm and "" or " | другой сервер"))
     tint(w.worldLabel,actual==self.dataRealm and C.muted or C.warning)
-    w.footer:SetText("v"..self.version.." | "..#self.items.." предметов")
+    w.footer:SetText("v"..self.version.." | "..#self.items)
     self:RefreshHUD()
 end
 
@@ -795,76 +763,96 @@ function SP:ToggleWindow()
 end
 
 function SP:PositionHUD()
-    if self.hud then place(self.hud,self.db.hudPoint,"TOPLEFT",18,-180) end
+    if not self.hud then return end
+    local h=self.hud
+    if self.db.hudPoint then place(h,self.db.hudPoint,"TOPRIGHT",-32,-225);return end
+    local anchor=_G.WatchFrame or _G.QuestWatchFrame
+    if anchor and type(anchor.IsShown)=="function" and anchor:IsShown() then
+        h:ClearAllPoints();h:SetPoint("TOPRIGHT",anchor,"BOTTOMRIGHT",0,-9)
+    else place(h,nil,"TOPRIGHT",-32,-225)end
 end
 
 function SP:CreateHUD()
     if self.hud then return end
     local h=CreateFrame("Frame","SirusSpotlightTracker",UIParent);self.hud=h
-    h:SetWidth(232);h:SetHeight(30);h:SetFrameStrata("MEDIUM");h:EnableMouse(true);h:SetClampedToScreen(true)
-    h:SetBackdrop({bgFile="Interface\\Tooltips\\UI-Tooltip-Background",edgeFile="Interface\\Tooltips\\UI-Tooltip-Border",tile=true,tileSize=16,edgeSize=12,insets={left=3,right=3,top=3,bottom=3}})
-    h:SetBackdropColor(.02,.02,.02,.88);h:SetBackdropBorderColor(.45,.45,.45,.9)
-    local header=CreateFrame("Frame",nil,h);header:SetPoint("TOPLEFT",4,-3);header:SetWidth(224);header:SetHeight(24);drag(h,header,"hudPoint");h.header=header
-    h.itemIcon=header:CreateTexture(nil,"ARTWORK");h.itemIcon:SetWidth(20);h.itemIcon:SetHeight(20);h.itemIcon:SetPoint("LEFT",1,0)
-    h.name=txt(header,"Нет цели","GameFontNormalSmall",C.text);h.name:SetPoint("LEFT",26,0);h.name:SetWidth(78);h.name:SetJustifyH("LEFT")
-    h.count=txt(header,"","GameFontNormalSmall",C.muted);h.count:SetPoint("LEFT",105,0);h.count:SetWidth(30);h.count:SetJustifyH("CENTER")
-    h.open=CreateFrame("Button",nil,header);h.open:SetWidth(80);h.open:SetHeight(22);h.open:SetPoint("LEFT",25,0)
-    h.open:SetScript("OnClick",function()
-        local id=h.activeID
-        if id then SP.window:Show();SP:NavigateTo(id,true) else SP.state.view="home";SP.window:Show();SP:Refresh() end
-    end)
-    h.map=nativeBtn(header,"M",21,21,function()
-        local id=h.activeID;if not id then return end
-        local it=SP.itemsByID[id];local src=SP:GetGoalSource(id);local zones=SP:GetSourceZones(src)
-        if #zones==1 then SP:OpenSourceMap(it,src,zones[1]) elseif #zones>1 then SP.window:Show();SP:NavigateTo(id,true);SP:ShowMapMenu(SP.window.mapButton) end
-    end);h.map:SetPoint("RIGHT",-67,0)
-    h.attempt=nativeBtn(header,"+",21,21,function()
-        local id=h.activeID;if not id then return end;local src=SP:GetGoalSource(id);SP:ChangeAttempts(id,src,1)
-        if SP.window:IsShown()then SP:Refresh()else SP:RefreshHUD()end
-    end);h.attempt:SetPoint("RIGHT",-44,0)
-    h.expand=nativeBtn(header,"v",20,21,function()SP.db.hudExpanded=not SP.db.hudExpanded;SP:RefreshHUD()end);h.expand:SetPoint("RIGHT",-22,0)
-    h.close=nativeBtn(header,"X",20,21,function()SP.db.hudVisible=false;SP:RefreshHUD()end);h.close:SetPoint("RIGHT",0,0)
-    h.detail=txt(h,"","GameFontNormalSmall",C.muted);h.detail:SetPoint("TOPLEFT",8,-34);h.detail:SetWidth(216);h.detail:SetJustifyH("LEFT")
-    h.detail:Hide();self:PositionHUD();h:Hide()
+    h:SetWidth(248);h:SetHeight(26);h:SetFrameStrata("MEDIUM");h:EnableMouse(true);h:SetClampedToScreen(true)
+    local header=panel(h,248,23,{.09,.075,.05,.55});header:SetPoint("TOPLEFT");drag(h,header,"hudPoint");h.header=header
+    h.title=label(header,"Цели Spotlight",6,-4,190,17,"GameFontNormal",LED.gold)
+    h.expand=nativeBtn(header,"-",20,19,function()SP.db.hudExpanded=not (SP.db.hudExpanded~=false);SP:RefreshHUD()end);h.expand:SetPoint("RIGHT",-22,0)
+    h.close=nativeBtn(header,"X",20,19,function()SP.db.hudVisible=false;SP:RefreshHUD()end);h.close:SetPoint("RIGHT",0,0)
+    h.rows={}
+    for i=1,5 do
+        local row=CreateFrame("Button",nil,h);row:SetWidth(248);row:SetHeight(42);row:SetPoint("TOPLEFT",0,-25-(i-1)*43)
+        row.bg=fill(row,{.035,.035,.035,.38})
+        row.icon=row:CreateTexture(nil,"ARTWORK");row.icon:SetWidth(20);row.icon:SetHeight(20);row.icon:SetPoint("TOPLEFT",4,-3)
+        row.name=label(row,"",29,-3,179,15,"GameFontNormalSmall",LED.gold)
+        row.detail=label(row,"",29,-19,185,21,"GameFontNormalSmall",C.text)
+        row:SetScript("OnClick",function(self)
+            if not self.goalID then return end
+            SP.window:Show();SP:NavigateTo(self.goalID,true)
+        end)
+        row:SetScript("OnEnter",function(self)if self.goalID then hoverItem(self,self.goalID)end end)
+        row:SetScript("OnLeave",function()GameTooltip:Hide()end)
+        row.map=nativeBtn(row,"M",19,18,function()
+            local id=row.goalID;if not id then return end
+            local it=SP.itemsByID[id];local src=SP:GetGoalSource(id);local zones=SP:GetSourceZones(src)
+            if #zones==1 then SP:OpenSourceMap(it,src,zones[1])
+            elseif #zones>1 then SP.window:Show();SP:NavigateTo(id,true);SP:ShowMapMenu(SP.window.mapButton) end
+        end);row.map:SetPoint("TOPRIGHT",-2,-2)
+        row.attempt=nativeBtn(row,"+",19,18,function()
+            local id=row.goalID;if not id then return end
+            SP:ChangeAttempts(id,SP:GetGoalSource(id),1)
+            if SP.window:IsShown()then SP:Refresh()else SP:RefreshHUD()end
+        end);row.attempt:SetPoint("BOTTOMRIGHT",-2,2)
+        row:Hide();h.rows[i]=row
+    end
+    h.page=nativeBtn(h,"Ещё цели >",248,20,function()h.offset=(h.offset or 0)+5;SP:RefreshHUD()end)
+    h.page:SetPoint("TOPLEFT",0,-242);h.page:Hide()
+    h.empty=label(h,"Нет активных целей",8,-29,235,18,"GameFontNormalSmall",C.muted)
+    self:PositionHUD();h:Hide()
 end
 
 function SP:RefreshHUD()
     local h=self.hud;if not h then return end
     if not self.db.hudVisible then h:Hide();return end
-    local id=self:ActiveGoalID()
-    local function isDone(goalID)
-        if not goalID or not self:GetGoal(goalID) or not self.itemsByID[goalID] then return true end
-        local _,_,done=self:GoalProgress(goalID);return done
+    local ids={}
+    for id in pairs(self.goals or {})do
+        if self.itemsByID[id] then
+            local _,_,done=self:GoalProgress(id)
+            if not done or self.db.hudHideCompleted==false then ids[#ids+1]=id end
+        end
     end
-    if isDone(id) and self.db.hudHideCompleted~=false then id=nil end
-    if not id then
-        local ids={};for k in pairs(self.goals or {})do if self.itemsByID[k] then ids[#ids+1]=k end end
-        table.sort(ids,function(a,b)return tonumber(a)<tonumber(b)end)
-        for _,candidate in ipairs(ids)do if not isDone(candidate) or self.db.hudHideCompleted==false then id=candidate;break end end
-        if id then self:SetActiveGoal(id) end
+    table.sort(ids,function(a,b)return tonumber(a)<tonumber(b)end)
+    local activeID=self:ActiveGoalID();local found=false
+    for _,id in ipairs(ids)do if id==activeID then found=true;break end end
+    if not found then activeID=ids[1];self:SetActiveGoal(activeID) end
+    h.activeID=activeID
+    local expanded=self.db.hudExpanded~=false
+    local offset=h.offset or 0;if offset>=#ids then offset=0 end;h.offset=offset
+    h.title:SetText("Цели Spotlight ("..#ids..")");h.expand.label:SetText(expanded and "-" or "+")
+    for i,row in ipairs(h.rows)do
+        local id=expanded and ids[offset+i] or nil;row.goalID=id
+        if id then
+            local it=self.itemsByID[id];local have,want,done,learned=self:GoalProgress(id);local src=self:GetGoalSource(id)
+            row.icon:SetTexture(icon(id));row.name:SetText(it.name);tint(row.name,LED.gold)
+            local target=src and (src.location or src.name or "Источник не указан") or "Источник неизвестен"
+            row.detail:SetText((done and "Готово: " or "")..have.."/"..want.."  "..target)
+            tint(row.detail,done and C.green or C.text)
+            show(row.map,#self:GetSourceZones(src)>0);show(row.attempt,src and src.chance~=nil)
+            row:Show()
+        else row:Hide()end
     end
-    h.activeID=id
-    local expanded=not not self.db.hudExpanded;h:SetHeight(expanded and 52 or 30)
-    if id then
-        local it=self.itemsByID[id];local have,want,done,learned=self:GoalProgress(id);local src=self:GetGoalSource(id)
-        h.itemIcon:SetTexture(icon(id));h.name:SetText(it.name);tint(h.name,self.quality[it.quality] or C.text)
-        h.count:SetText(have.."/"..want);tint(h.count,done and C.green or C.text)
-        local detail=src and (src.location or src.name or "Источник не указан") or "Источник не подтверждён"
-        if src then detail=self:SourceStatusPrefix(src)..detail end
-        if src and src.chance~=nil then detail=detail.." | "..self:ChanceText(src)..(src.chanceScope=="container" and " | Открытий: " or " | Попыток: ")..self:Attempts(id,src)end
-        h.detail:SetText(detail);show(h.map,#self:GetSourceZones(src)>0);show(h.attempt,src and src.chance~=nil)
-        enable(h.map,#self:GetSourceZones(src)>0);enable(h.attempt,src and src.chance~=nil)
-    else
-        h.itemIcon:SetTexture("Interface\\Icons\\INV_Misc_QuestionMark")
-        h.name:SetText(self:GoalCount()>0 and "Все цели готовы" or "Нет активных целей");tint(h.name,C.muted)
-        h.count:SetText("");h.detail:SetText("Добавь предмет в цели из каталога.");show(h.map,false);show(h.attempt,false)
-    end
-    show(h.detail,expanded);h.expand.label:SetText(expanded and "^" or "v");h:Show()
+    show(h.empty,expanded and #ids==0);show(h.page,expanded and #ids>5)
+    if #ids>5 then h.page.label:SetText((offset+1).."–"..math.min(offset+5,#ids).." / "..#ids.."  >") end
+    h:SetHeight(not expanded and 24 or #ids==0 and 50 or (25+math.min(5,#ids-offset)*43+(#ids>5 and 22 or 0)))
+    if expanded and #ids==0 then h.empty:SetText(self:GoalCount()>0 and "Все цели выполнены" or "Нет активных целей") end
+    if not self.db.hudPoint then self:PositionHUD()end
+    h:Show()
 end
 
 function SP:ToggleHUD()
     self.db.hudVisible=not self.db.hudVisible
-    if self.db.hudVisible and self.db.hudExpanded==nil then self.db.hudExpanded=false end
+    if self.db.hudVisible then self.db.hudExpanded=true end
     if self.window and self.window:IsShown()then self:Refresh()else self:RefreshHUD()end
 end
 
@@ -956,16 +944,16 @@ end
 -- One paginated picker for all sources or all distinct locations of one item.
 function SP:CreatePicker()
     if self.picker then return end
-    local f=CreateFrame("Frame",nil,self.window,"UIPanelDialogTemplate");self.picker=f
-    f:SetWidth(390);f:SetHeight(300);f:SetFrameStrata("DIALOG");f:SetFrameLevel(self.window:GetFrameLevel()+50)
+    local f=CreateFrame("Frame","SirusSpotlightFarmPicker",self.window,"UIPanelDialogTemplate");self.picker=f
+    f:SetWidth(304);f:SetHeight(300);f:SetFrameStrata("DIALOG");f:SetFrameLevel(self.window:GetFrameLevel()+50)
     f:SetPoint("CENTER",self.window,"CENTER",0,0);f:EnableMouse(true)
-    local header=CreateFrame("Frame",nil,f);header:SetPoint("TOPLEFT",8,-2);header:SetWidth(340);header:SetHeight(26)
-    f.title=txt(header,"","GameFontNormal",C.text);f.title:SetPoint("LEFT",6,0);f.title:SetWidth(300);f.title:SetJustifyH("LEFT")
+    local header=CreateFrame("Frame",nil,f);header:SetPoint("TOPLEFT",8,-2);header:SetWidth(260);header:SetHeight(26)
+    f.title=txt(header,"","GameFontNormal",C.text);f.title:SetPoint("LEFT",6,0);f.title:SetWidth(244);f.title:SetJustifyH("LEFT")
     local close=nativeBtn(f,"X",24,22,function()f:Hide()end);close:SetPoint("TOPRIGHT",-10,-5)
-    f.subtitle=txt(f,"","GameFontNormalSmall",C.muted);f.subtitle:SetPoint("TOPLEFT",14,-40);f.subtitle:SetWidth(360);f.subtitle:SetJustifyH("LEFT")
+    f.subtitle=txt(f,"","GameFontNormalSmall",C.muted);f.subtitle:SetPoint("TOPLEFT",14,-40);f.subtitle:SetWidth(276);f.subtitle:SetJustifyH("LEFT")
     f.rows={}
     for i=1,5 do
-        local row=nativeBtn(f,"",360,35,function(b)
+        local row=nativeBtn(f,"",276,35,function(b)
             local e=b.entry;if not e then return end
             if f.kind=="zones" then
                 SP:OpenFarmLocation(f.item,e)
@@ -975,8 +963,8 @@ function SP:CreatePicker()
             end
         end)
         row:SetPoint("TOPLEFT",14,-67-(i-1)*37)
-        row.label:ClearAllPoints();row.label:SetPoint("TOPLEFT",8,-3);row.label:SetWidth(340);row.label:SetHeight(15);row.label:SetJustifyH("LEFT")
-        row.meta=txt(row,"","GameFontNormalSmall",C.muted);row.meta:SetPoint("BOTTOMLEFT",8,3);row.meta:SetWidth(340);row.meta:SetHeight(13);row.meta:SetJustifyH("LEFT")
+        row.label:ClearAllPoints();row.label:SetPoint("TOPLEFT",8,-3);row.label:SetWidth(260);row.label:SetHeight(15);row.label:SetJustifyH("LEFT")
+        row.meta=txt(row,"","GameFontNormalSmall",C.muted);row.meta:SetPoint("BOTTOMLEFT",8,3);row.meta:SetWidth(260);row.meta:SetHeight(13);row.meta:SetJustifyH("LEFT")
         row:SetScript("OnEnter",function(b)
             local e=b.entry;if not e then return end
             GameTooltip:SetOwner(b,"ANCHOR_RIGHT")
@@ -1002,7 +990,7 @@ function SP:RefreshPicker()
     local f=self.picker;if not f then return end
     local n=#f.entries;local pageSize=5;f.offset=math.max(0,math.min(f.offset or 0,math.max(0,math.floor((n-1)/pageSize)*pageSize)))
     f.title:SetText((f.kind=="zones" and "Все места | " or "Источники | ")..f.item.name)
-    f.subtitle:SetText(f.kind=="zones" and ("Зон: "..n.." | совпадающие точки объединены | данные "..(self.dataRealm or "?")) or ("Способов получения: "..n.." | выбери один способ"))
+    f.subtitle:SetText(f.kind=="zones" and ("Зон: "..n.." | совпадающие точки объединены | данные "..(self.dataRealm or "?")) or ("Способов: "..n.." • выбери источник"))
     for i,b in ipairs(f.rows)do
         local e=f.entries[f.offset+i];b.entry=e
         if e then
