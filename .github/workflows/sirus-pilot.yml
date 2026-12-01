@@ -15,12 +15,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s Development -p test_sirus_sync.py -v
-      - name: Fetch ten public item records (operator-requested pilot)
-        run: python Development/sirus_sync.py --authorized --limit 10 --delay 10
+      - name: Fetch four known public item records
+        run: python Development/sirus_sync.py --authorized --limit 4 --delay 10 --ids 2770 2840 13505 155919
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: sirus-pilot
+          name: sirus-player-pilot
           path: |
             sirus-cache.sqlite
             sirus-sample.json
