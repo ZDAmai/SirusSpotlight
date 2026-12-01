@@ -1,0 +1,67 @@
+{
+  "creature": {
+    "entry": 10440,
+    "name": "Барон Ривендер",
+    "mapType": 1,
+    "instance": {
+      "name": "Стратхольм",
+      "encounters": [
+        {
+          "coord": [
+            0.386612,
+            0.20082
+          ],
+          "floor": 2,
+          "npc": {
+            "entry": 10440,
+            "name": "Барон Ривендер",
+            "subname": null,
+            "minlevel": 62,
+            "maxlevel": 62,
+            "zones": [
+              {
+                "id": 2017,
+                "name": "Стратхольм"
+              }
+            ],
+            "rank": "Элитный",
+            "reaction": {
+              "alliance": -1,
+              "horde": -1,
+              "renegade": -1
+            },
+            "realm_id": 22
+          }
+        }
+      ]
+    },
+    "locations": [
+      {
+        "entry": 2017,
+        "zone_id": 2017,
+        "name": "Стратхольм",
+        "floors": [
+          {
+            "level": 1,
+            "name": "Level 1"
+          },
+          {
+            "level": 2,
+            "name": "Level 2"
+          }
+        ]
+      }
+    ],
+    "spawns": [
+      {
+        "respawn": "7 д.",
+        "phaseMask": 1,
+        "pathId": "0",
+        "areaId": 2017,
+        "floor": 2,
+        "posX": 38.7,
+        "posY": 20.1
+      }
+    ]
+  }
+}

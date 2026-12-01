@@ -1,0 +1,45 @@
+{
+  "object": {
+    "entry": 103713,
+    "name": "Медная жила",
+    "requires": "Горное дело",
+    "requiredSkill": 1,
+    "locations": [
+      {
+        "entry": 17,
+        "zone_id": 17,
+        "map": 1,
+        "name": "Степи"
+      }
+    ],
+    "spawns": [
+      {
+        "respawn": 3600,
+        "phaseMask": 1,
+        "pathId": 0,
+        "areaId": 17,
+        "floor": 0,
+        "posX": 48.6,
+        "posY": 85.2
+      },
+      {
+        "respawn": 900,
+        "phaseMask": 1,
+        "pathId": 0,
+        "areaId": 17,
+        "floor": 0,
+        "posX": 46.8,
+        "posY": 84.5
+      },
+      {
+        "respawn": 900,
+        "phaseMask": 1,
+        "pathId": 0,
+        "areaId": 17,
+        "floor": 0,
+        "posX": 47.9,
+        "posY": 86.1
+      }
+    ]
+  }
+}

@@ -40,7 +40,7 @@ def validate(doc):
             require('availabilityProvenance' not in src or text_value(src['availabilityProvenance']) and src['availabilityProvenance'].startswith('https://forum.sirus.org/'),prefix+'invalid availability provenance')
             require('chanceScope' not in src or src['chanceScope']=='container' and src['kind'] in {'container','chest'} and 'chance' in src,prefix+'invalid chance scope')
             require('recipeIncomplete' not in src or type(src['recipeIncomplete']) is bool and src['kind']=='craft',prefix+'invalid recipe incomplete flag')
-            for field in ('npcID','objectID','recipeID','displayID','questID','vendorID','eventID','currencyID'):
+            for field in ('npcID','objectID','recipeID','displayID','questID','vendorID','eventID','currencyID','containerItemID'):
                 require(field not in src or positive_int(src[field]),prefix+'invalid '+field)
             for field in ('recipeName','recipeSource','profession','currency','questChain','requirement'):
                 require(field not in src or text_value(src[field]),prefix+'invalid '+field)
