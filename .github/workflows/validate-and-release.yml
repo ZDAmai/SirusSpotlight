@@ -42,7 +42,7 @@ jobs:
           path: dist/*.zip
           if-no-files-found: error
   release:
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish))
     needs: validate
     runs-on: ubuntu-latest
     permissions:
@@ -53,10 +53,14 @@ jobs:
         with:
           name: SirusSpotlight
           path: dist
-      - name: Publish new immutable alpha release
+      - name: Publish new alpha release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           version=$(sed -n 's/^## Version: //p' SirusSpotlight.toc)
           test -f "dist/SirusSpotlight_${version}.zip"
+          if gh release view "v${version}" >/dev/null 2>&1; then
+            echo "Version v${version} already published; increment TOC and Core.lua to release an update."
+            exit 0
+          fi
           gh release create "v${version}" "dist/SirusSpotlight_${version}.zip" --target "$GITHUB_SHA" --title "SirusSpotlight ${version} Alpha" --notes "Passed automated offline checks; live Sirus client compatibility remains to be verified."
