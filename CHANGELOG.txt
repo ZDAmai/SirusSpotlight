@@ -1,3 +1,9 @@
+0.9.2-pilot4 (UI test)
+- Expand/collapse category folders without changing the search; explicit all-section rows.
+- Separate acquisition method, chance, target and location fields; one zone per line.
+- Single close control; clear search and source picker buttons have descriptive labels.
+- Compact window, existing goals, and pilot catalog preserved.
+
 0.9.2-pilot3 (UI test)
 - Compact catalog and item card, single source route with picker.
 - Native equipment dressing room; optional embedded preview.

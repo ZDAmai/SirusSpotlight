@@ -173,19 +173,47 @@ function SP:SelectBrowseNode(e)
     self:HideMenu();if self.picker then self.picker:Hide()end
     self:Refresh()
 end
+-- Browsing a folder must not change the active search until a leaf or
+-- the explicit "all items in this section" row is selected.
+function SP:OpenBrowse()
+    local w,st=self.window,self.state
+    w.navRoot=st.category;w.navBranch=st.subcategory;w.navOpen=true
+    st.navOffset=0;w.navReveal={root=st.category,branch=st.subcategory}
+    w.search:ClearFocus();self:HideMenu();self:Refresh()
+end
+function SP:ClickBrowseNode(e)
+    local w=self.window
+    if not e.hasChildren or e.allInNode then self:SelectBrowseNode(e);return end
+    if e.branch then
+        if e.expanded then w.navBranch=nil else w.navBranch=e.branch end
+    else
+        if e.expanded then w.navRoot=nil else w.navRoot=e.root end
+        w.navBranch=nil
+    end
+    w.navReveal={root=e.root,branch=e.branch}
+    self:RefreshTree()
+end
 function SP:BrowseTree()
-    local st=self.state;local nodes={}
+    local w=self.window;local nodes={}
     for _,root in ipairs(self.categories)do
-        local entry={root=root.id,label=root.label,depth=0,count=root.id=="goals" and self:GoalCount() or (self.categoryCounts[root.id] or 0)}
+        local count=root.id=="goals" and self:GoalCount() or (self.categoryCounts[root.id] or 0)
+        local entry={root=root.id,label=root.label,depth=0,count=count}
         nodes[#nodes+1]=entry
-        if st.category==root.id and root.id~="all" and root.id~="goals" then
-            local branches=self:GetBrowseChildren(root.id,nil);entry.expanded=#branches>0
-            for _,branch in ipairs(branches)do
-                local b={root=root.id,branch=branch.id,label=branch.label,depth=1,count=branch.count}
-                nodes[#nodes+1]=b
-                if st.subcategory==branch.id then
-                    local leaves=self:GetBrowseChildren(root.id,branch.id);b.expanded=#leaves>0
-                    for _,leaf in ipairs(leaves)do nodes[#nodes+1]={root=root.id,branch=branch.id,leaf=leaf.id,label=leaf.label,depth=2,count=leaf.count}end
+        if root.id~="all" and root.id~="goals" and count>0 then
+            entry.hasChildren=true -- every nonempty browse root has a branch in BrowsePath
+            entry.expanded=w.navRoot==root.id
+            if entry.expanded then
+                local branches=self:GetBrowseChildren(root.id,nil)
+                nodes[#nodes+1]={root=root.id,label="Все предметы раздела",depth=1,count=count,allInNode=true}
+                for _,branch in ipairs(branches)do
+                    local leaves=self:GetBrowseChildren(root.id,branch.id)
+                    local b={root=root.id,branch=branch.id,label=branch.label,depth=1,count=branch.count,hasChildren=#leaves>0}
+                    b.expanded=b.hasChildren and w.navBranch==branch.id
+                    nodes[#nodes+1]=b
+                    if b.expanded then
+                        nodes[#nodes+1]={root=root.id,branch=branch.id,label="Все предметы подраздела",depth=2,count=branch.count,allInNode=true}
+                        for _,leaf in ipairs(leaves)do nodes[#nodes+1]={root=root.id,branch=branch.id,leaf=leaf.id,label=leaf.label,depth=2,count=leaf.count}end
+                    end
                 end
             end
         end
@@ -195,24 +223,26 @@ end
 function SP:RefreshTree()
     local w,st=self.window,self.state
     local tree=self:BrowseTree();local count=#tree;local size=#w.navRows
-    local key=st.category..(st.subcategory or "")..(st.leaf or "")
-    local selectedIndex=1
-    for i,e in ipairs(tree)do if e.root==st.category and e.branch==st.subcategory and e.leaf==st.leaf then selectedIndex=i end end
     local offset=math.max(0,math.min(st.navOffset or 0,math.max(0,count-size)))
-    if w.treeKey~=key then
-        if selectedIndex<=offset then offset=selectedIndex-1 elseif selectedIndex>offset+size then offset=selectedIndex-size end
-        w.treeKey=key
+    if w.navReveal then
+        for i,e in ipairs(tree)do
+            if not e.allInNode and e.root==w.navReveal.root and e.branch==w.navReveal.branch and not e.leaf then
+                local last=math.min(count,i+(e.expanded and 4 or 0))
+                if i<=offset then offset=i-1 elseif last>offset+size then offset=math.min(i-1,last-size) end
+                break
+            end
+        end
+        w.navReveal=nil
     end
-    st.navOffset=offset
+    offset=math.max(0,math.min(offset,math.max(0,count-size)));st.navOffset=offset
     w.homeButtons={}
     for i,b in ipairs(w.navRows)do
         local e=tree[offset+i];b.entry=e
         if e then
-            local activeNode=e.root==st.category and e.branch==st.subcategory and e.leaf==st.leaf
-            local prefix=e.depth==0 and (e.expanded and "- " or e.count>0 and "+ " or "  ") or e.depth==1 and (e.expanded and "- " or "  ") or "  "
-            if e.root=="all" or e.root=="goals" then prefix="" end
+            local activeNode=e.root==st.category and e.branch==st.subcategory and e.leaf==st.leaf and (not e.hasChildren or e.allInNode)
+            local prefix=e.hasChildren and (e.expanded and "− " or "+ ") or ""
             b.label:ClearAllPoints();b.label:SetPoint("LEFT",8+e.depth*12,0);b.label:SetWidth(238-e.depth*12)
-            b.label:SetText(prefix..e.label);tint(b.label,activeNode and LED.gold or C.text)
+            b.label:SetText(prefix..e.label);tint(b.label,activeNode and LED.gold or e.hasChildren and LED.gold or C.text)
             b.meta:SetText(tostring(e.count));rowActive(b,activeNode,i%2==0);b:Show()
             if e.depth==0 then w.homeButtons[e.root]=b end
         else b:Hide()end
@@ -340,7 +370,7 @@ function SP:CreateWindow()
     local acquire=inset(w,304,390,6,-36);w.acquire=acquire;w.detailPane=acquire
     -- List page: search, category picker and compact filters.
     local search=CreateFrame("EditBox","SirusSpotlightSearch",list,"InputBoxTemplate");w.search=search
-    search:SetWidth(251);search:SetHeight(25);search:SetPoint("TOPLEFT",11,-7);search:SetAutoFocus(false);search:SetMaxLetters(80)
+    search:SetWidth(218);search:SetHeight(25);search:SetPoint("TOPLEFT",11,-7);search:SetAutoFocus(false);search:SetMaxLetters(80)
     w.hint=txt(list,"Поиск предметов, ID, места","GameFontDisableSmall",C.muted);w.hint:SetPoint("LEFT",search,"LEFT",5,0)
     search:SetScript("OnEditFocusGained",function()w.hint:Hide()end)
     search:SetScript("OnEditFocusLost",function(self)show(w.hint,self:GetText()=="")end)
@@ -350,11 +380,11 @@ function SP:CreateWindow()
         if SP.updatingSearch then return end
         SP.state.query=self:GetText() or "";SP.state.history={};SP.state.view="list";changed(true)
     end)
-    w.clearSearch=nativeBtn(list,"X",26,23,function()
+    w.clearSearch=nativeBtn(list,"Сброс",60,23,function()
         local st=SP.state;st.query="";st.quality=nil;st.sourceKind="all";st.usable=false;st.view="list"
         SP.updatingSearch=true;search:SetText("");SP.updatingSearch=false;changed(true)
     end);w.clearSearch:SetPoint("TOPRIGHT",-8,-8)
-    w.categoryButton=nativeBtn(list,"Категории",208,23,function()w.navOpen=true;SP:HideMenu();SP:Refresh()end);w.categoryButton:SetPoint("TOPLEFT",7,-36)
+    w.categoryButton=nativeBtn(list,"Категории",208,23,function()SP:OpenBrowse()end);w.categoryButton:SetPoint("TOPLEFT",7,-36)
     w.goalsButton=nativeBtn(list,"Мои цели",80,23,function()SP:SelectBrowseNode({root="goals"})end);w.goalsButton:SetPoint("TOPRIGHT",-7,-36)
     w.categoryTitle=label(list,"",0,0,1,1);w.categoryTitle:Hide()
     w.quality=nativeBtn(list,"Качество",73,21,function()
@@ -400,7 +430,7 @@ function SP:CreateWindow()
     nativeBtn(nav,"Назад",70,22,function()w.navOpen=false;SP:Refresh()end):SetPoint("TOPRIGHT",-7,-5)
     w.navRows={}
     for i=1,14 do
-        local b=quietRow(nav,290,23,function(self)if self.entry then SP:SelectBrowseNode(self.entry)end end)
+        local b=quietRow(nav,290,23,function(self)if self.entry then SP:ClickBrowseNode(self.entry)end end)
         b:SetPoint("TOPLEFT",7,-33-(i-1)*23)
         b.meta=txt(b,"","GameFontNormalSmall",C.muted);b.meta:SetPoint("RIGHT",-6,0);b.meta:SetWidth(40);b.meta:SetJustifyH("RIGHT")
         b:EnableMouseWheel(true);b:SetScript("OnMouseWheel",function(_,d)SP.state.navOffset=(SP.state.navOffset or 0)-d;SP:RefreshTree()end)
@@ -420,26 +450,33 @@ function SP:CreateWindow()
     w.itemIcon=acquire:CreateTexture(nil,"ARTWORK");w.itemIcon:SetWidth(36);w.itemIcon:SetHeight(36);w.itemIcon:SetPoint("TOPLEFT",10,-35)
     w.itemName=label(acquire,"",51,-35,243,29,"GameFontNormal")
     w.itemMeta=label(acquire,"",10,-76,285,26,nil,C.muted)
-    label(acquire,"КАК ПОЛУЧИТЬ",10,-107,175,18,"GameFontNormal",LED.gold)
+    label(acquire,"Получение",10,-107,115,18,"GameFontNormal",LED.gold)
     w.srcPicker=nativeBtn(acquire,"Источники",110,22,function()SP:OpenSourcePicker()end);w.srcPicker:SetPoint("TOPRIGHT",-7,-103)
-    w.acquireEmpty=label(acquire,"",10,-133,282,133,"GameFontNormal",C.muted)
-    w.sourceSummary=label(acquire,"",10,-132,284,34,"GameFontNormal",LED.gold)
-    w.srcPrev=nativeBtn(acquire,"<",25,21,function()SP:CycleSource(-1)end);w.srcPrev:SetPoint("TOPLEFT",7,-168)
-    w.srcNext=nativeBtn(acquire,">",25,21,function()SP:CycleSource(1)end);w.srcNext:SetPoint("LEFT",w.srcPrev,"RIGHT",32,0)
-    w.sourceLabel=txt(acquire,"","GameFontNormalSmall",C.muted);w.sourceLabel:SetPoint("TOPLEFT",34,-174)
-    w.mapButton=nativeBtn(acquire,"Карта",81,21,function()SP:ShowMapMenu(w.mapButton)end);w.mapButton:SetPoint("TOPRIGHT",-7,-168)
-    w.farmButton=nativeBtn(acquire,"Все места",112,21,function()SP:OpenFarmPicker()end);w.farmButton:SetPoint("RIGHT",w.mapButton,"LEFT",-3,0)
-    w.detailsToggle=nativeBtn(acquire,"Подробнее",105,21,function()SP.state.detailsExpanded=not SP.state.detailsExpanded;SP.state.materialsExpanded=false;SP:Refresh()end);w.detailsToggle:SetPoint("TOPLEFT",7,-193)
-    w.materialToggle=nativeBtn(acquire,"Материалы",105,21,function()SP.state.materialsExpanded=true;SP.state.detailsExpanded=false;SP:Refresh()end);w.materialToggle:SetPoint("LEFT",w.detailsToggle,"RIGHT",3,0)
-    w.reagentPage=nativeBtn(acquire,">",60,21,function()SP.state.reagentPage=(SP.state.reagentPage or 1)+1;SP:Refresh()end);w.reagentPage:SetPoint("TOPRIGHT",-7,-193)
+    w.srcPrev=nativeBtn(acquire,"<",25,21,function()SP:CycleSource(-1)end);w.srcPrev:SetPoint("TOPLEFT",125,-103)
+    w.srcNext=nativeBtn(acquire,">",25,21,function()SP:CycleSource(1)end);w.srcNext:SetPoint("LEFT",w.srcPrev,"RIGHT",2,0)
+    
+    w.acquireEmpty=label(acquire,"",10,-133,282,150,"GameFontNormal",C.muted)
+    local routeHeader=inset(acquire,288,29,8,-130);w.routeHeader=routeHeader
+    w.sourceMethod=label(routeHeader,"",6,-4,150,22,"GameFontNormal",LED.gold)
+    w.sourceChance=label(routeHeader,"",152,-4,130,22,"GameFontNormalSmall",C.green);w.sourceChance:SetJustifyH("RIGHT")
+    
     local scroll=CreateFrame("ScrollFrame","SirusSpotlightDetailsScroll",acquire,"UIPanelScrollFrameTemplate")
-    scroll:SetPoint("TOPLEFT",10,-218);scroll:SetWidth(265);scroll:SetHeight(99)
-    local child=CreateFrame("Frame",nil,scroll);child:SetWidth(258);child:SetHeight(99);scroll:SetScrollChild(child)
-    w.detailBody=label(child,"",0,0,258,nil,"GameFontNormalSmall",C.text);w.detailChild=child;w.detailScroll=scroll
+    scroll:SetPoint("TOPLEFT",10,-164);scroll:SetWidth(265);scroll:SetHeight(128)
+    local child=CreateFrame("Frame",nil,scroll);child:SetWidth(265);child:SetHeight(128);scroll:SetScrollChild(child)
+    w.detailChild=child;w.detailScroll=scroll;w.routeRows={}
+    scroll:EnableMouseWheel(true);scroll:SetScript("OnMouseWheel",function(self,d)
+        if self.GetVerticalScroll then self:SetVerticalScroll(math.max(0,math.min(child:GetHeight()-128,self:GetVerticalScroll()-d*28))) end
+    end)
+    w.detailsToggle=nativeBtn(acquire,"Подробнее",90,21,function()SP.state.detailsExpanded=not SP.state.detailsExpanded;SP.state.materialsExpanded=false;SP:Refresh()end)
+    w.materialToggle=nativeBtn(acquire,"Материалы",90,21,function()SP.state.materialsExpanded=true;SP.state.detailsExpanded=false;SP:Refresh()end)
+    w.mapButton=nativeBtn(acquire,"Карта",81,21,function()SP:ShowMapMenu(w.mapButton)end)
+    w.farmButton=nativeBtn(acquire,"Все места",112,21,function()SP:OpenFarmPicker()end)
+    w.reagentPage=nativeBtn(acquire,">",60,21,function()SP.state.reagentPage=(SP.state.reagentPage or 1)+1;SP:Refresh()end);w.reagentPage:SetPoint("TOPRIGHT",-7,-164)
+    w.recipeHeading=label(acquire,"",10,-165,215,26,"GameFontNormalSmall",C.text)
     w.reagents={}
     for i=1,4 do
         local b=quietRow(acquire,288,23,function(self)if self.reagent then SP:NavigateTo(self.reagent.id,true)end end)
-        b:SetPoint("TOPLEFT",8,-218-(i-1)*24);attachIcon(b,18)
+        b:SetPoint("TOPLEFT",8,-190-(i-1)*24);attachIcon(b,18)
         b.label:ClearAllPoints();b.label:SetPoint("LEFT",28,0);b.label:SetWidth(172);b.label:SetHeight(20)
         b.number=txt(b,"","GameFontNormalSmall",C.muted);b.number:SetPoint("RIGHT",-5,0)
         b:SetScript("OnEnter",function(self)color(self.bg,LED.hover);if self.reagent then hoverItem(self,self.reagent.id)end end)
@@ -592,65 +629,135 @@ function SP:FormatDetails(it,src)
     return table.concat(lines,"\n")
 end
 
-function SP:QuickSourceDetails(it,src)
-    if not src then return "Способ получения пока неизвестен." end
-    local lines={}
-    local kind=src.kind
-    local route=self.sourceName[kind] or "Другой способ"
-    lines[#lines+1]="Способ: "..route
-    if src.location then lines[#lines+1]="Где: "..src.location
-    elseif src.profession then lines[#lines+1]="Профессия: "..src.profession
-    else
-        local zones=self:GetSourceZones(src)
-        if #zones>0 then lines[#lines+1]="Где: "..zones[1].name..(#zones>1 and (" и ещё "..(#zones-1)) or "") else lines[#lines+1]="Где: место не подтверждено" end
+local routeTarget={drop="Кого победить",dungeon="Кого победить",raid="Кого победить",
+    fishing="Что ловить",gather="Что собрать",container="Что открыть",chest="Что открыть",
+    craft="Что изготовить",vendor="У кого купить",quest="Какое задание",event="Какое событие",
+    achievement="Какое достижение",reputation="Репутация"}
+function SP:SourceFields(it,src,expanded)
+    local fields={}
+    if not src then return fields end
+    local function add(title,value,warning)
+        if value~=nil and tostring(value)~="" then fields[#fields+1]={title=title,value=tostring(value),warning=warning} end
     end
-    if src.difficulty then lines[#lines+1]="Режим: "..src.difficulty end
-    if src.chance~=nil then lines[#lines+1]="Шанс: "..self:ChanceText(src)
-    elseif lootKinds[kind] then lines[#lines+1]="Шанс: не указан" end
-    if src.cost then lines[#lines+1]="Цена: "..tostring(src.cost) end
-    if src.skill then lines[#lines+1]="Навык: "..src.skill end
-    if src.recipeIncomplete then lines[#lines+1]="Рецепт неполный" end
     local availability=self:SourceAvailability(src)
-    if availability then lines[#lines+1]=availability end
-    return table.concat(lines,"\n")
+    if availability and src.availability~="confirmed" then add("Доступность",availability,true) end
+    add(routeTarget[src.kind] or "Источник",src.recipeName or src.name or "Не указано")
+    local zones=self:GetSourceZones(src)
+    if src.kind=="craft" then
+        add("Профессия",src.profession or "Не указана")
+    else
+        local names={}
+        for _,zone in ipairs(zones)do names[#names+1]=zone.name end
+        local where=src.location
+        if #names>1 then where=table.concat(names,"\n")
+        elseif not where and #names==1 then where=names[1] end
+        add("Где искать",where or "Место не подтверждено")
+        for _,zone in ipairs(zones)do
+            if zone.outside and zone.outside.name then add("Вход в подземелье",zone.outside.name);break end
+        end
+    end
+    add("Режим",src.difficulty)
+    if src.cost then add("Цена",tostring(src.cost)..(src.currency and " "..src.currency or ""))end
+    add("Требуемый навык",src.skill)
+    add("Где взять рецепт",src.recipeSource)
+    add("Цепочка заданий",src.questChain)
+    add("Штук за изготовление",src.yield)
+    add("Условие",src.requirement)
+    if src.recipeIncomplete then add("Важно","Рецепт неполный: расчёт общего количества материалов отключён.",true)end
+    if src.chanceScope=="container" then add("Шанс в сундуке","Не вероятность за убийство босса.",true)end
+    if expanded then
+        if src.vendorID then add("ID торговца",src.vendorID) end
+        if src.npcID then add("ID существа",src.npcID) end
+        if src.displayID or src.modelID then add("ID модели",src.displayID or src.modelID) end
+        if src.objectID then add("ID объекта",src.objectID) end
+        if src.recipeID then add("ID рецепта",src.recipeID) end
+        if src.questID then add("ID задания",src.questID) end
+        if src.interior then add("Положение внутри",string.format("Этаж %d | %.1f, %.1f",src.interior.floor,src.interior.x,src.interior.y)) end
+        local points=0
+        for _,zone in ipairs(zones)do points=points+#(zone.points or {}) end
+        if #zones>0 then add("Точки на карте",points>0 and tostring(points) or "Точных координат нет") end
+        add("Примечание",src.notes)
+        if it then
+            add("Данные",it.status=="partial" and "Запись частичная; часть сведений может отсутствовать." or nil,true)
+            add("Примечание к предмету",it.notes)
+            add("Дата проверки",src.observedAt or it.observedAt)
+            if src.provenance or it.provenance then add("Источник данных","База Sirus x3") end
+            add("ID предмета",it.id)
+        end
+    end
+    return fields
+end
+function SP:RenderSourceFields(fields)
+    local w=self.window
+    local signature={}
+    for _,field in ipairs(fields)do signature[#signature+1]=field.title..": "..field.value end
+    local body=table.concat(signature,"\n")
+    if w.lastDetails==body then return end
+    -- Text in separate, individually sized blocks, not one long FontString.
+    local y=0
+    for i,field in ipairs(fields)do
+        local row=w.routeRows[i]
+        if not row then
+            row=panel(w.detailChild,265,30,i%2==0 and LED.alt or LED.row)
+            row.heading=label(row,"",5,-3,255,nil,"GameFontNormalSmall",LED.gold)
+            row.value=label(row,"",5,-16,255,nil,"GameFontNormalSmall",C.text)
+            w.routeRows[i]=row
+        end
+        row.heading:SetText(field.title);row.value:SetText(field.value)
+        tint(row.heading,field.warning and C.warning or LED.gold)
+        tint(row.value,field.warning and C.warning or C.text)
+        local h=math.max(12,(row.value:GetStringHeight() or 12))+20
+        row:ClearAllPoints();row:SetPoint("TOPLEFT",0,-y);row:SetHeight(h);row:Show();y=y+h+3
+    end
+    for i=#fields+1,#w.routeRows do w.routeRows[i]:Hide() end
+    w.detailChild:SetHeight(math.max(128,y));w.lastDetails=body
+    if w.detailScroll.UpdateScrollChildRect then w.detailScroll:UpdateScrollChildRect()end
+    w.detailScroll:SetVerticalScroll(0)
+    local scrollbar=_G["SirusSpotlightDetailsScrollScrollBar"]
+    if scrollbar then show(scrollbar,y>128) end
 end
 
 function SP:RefreshSources()
     local w,st=self.window,self.state
     local it,src=self:GetSelectedSource()
     local total=it and #it.sources or 0
-    show(w.srcPicker,total>1);w.srcPicker.label:SetText("Источники ("..total..")");enable(w.srcPicker,total>1)
-    show(w.srcPrev,total>1);show(w.srcNext,total>1);show(w.sourceLabel,total>1)
-    w.sourceLabel:SetText(tostring(st.sourceIndex or 1).."/"..total)
+    show(w.srcPicker,total>1);w.srcPicker.label:SetText("Источники "..(st.sourceIndex or 1).."/"..total);enable(w.srcPicker,total>1)
+    show(w.srcPrev,total>1);show(w.srcNext,total>1)
     enable(w.srcPrev,total>1);enable(w.srcNext,total>1)
     local count=self:CountFarmZones(it)
-    show(w.farmButton,count>1);w.farmButton.label:SetText("Места ("..count..")")
+    w.farmButton.label:SetText("Места ("..count..")")
     local zones=self:GetSourceZones(src)
-    show(w.mapButton,#zones>0);enable(w.mapButton,#zones>0)
-    w.mapButton.label:SetText(#zones>1 and ("Карта "..#zones) or "Карта")
+    enable(w.mapButton,#zones>0)
+    w.mapButton.label:SetText(#zones>1 and ("Карта ("..#zones..")") or "Карта")
     show(w.acquireEmpty,not src)
     local emptyText=it and "Способ получения пока неизвестен.\n\nМы не добавляем неподтверждённые места и шансы." or "Выбери предмет."
     if it and it.indexHint then emptyText=emptyText.."\n"..it.indexHint end
     if it and it.notes then emptyText=emptyText.."\n"..it.notes end
     w.acquireEmpty:SetText(emptyText)
-    show(w.sourceSummary,src~=nil);show(w.detailsToggle,src~=nil)
+    show(w.routeHeader,src~=nil)
     local regs=src and src.reagents or {}
     local hasRegs=#regs>0
-    show(w.materialToggle,hasRegs)
     local materials=hasRegs and (st.materialsExpanded or not st.detailsExpanded)
     nativeActive(w.materialToggle,materials);nativeActive(w.detailsToggle,src~=nil and not materials and st.detailsExpanded)
     w.detailsToggle.label:SetText(st.detailsExpanded and not materials and "Кратко" or "Подробнее")
     show(w.detailScroll,src~=nil and not materials)
+    show(w.recipeHeading,materials)
+    local buttons={}
+    local function action(button,visible)
+        show(button,visible);if visible then buttons[#buttons+1]=button end
+    end
+    action(w.detailsToggle,src~=nil);action(w.materialToggle,hasRegs)
+    action(w.farmButton,count>1);action(w.mapButton,#zones>0)
+    local buttonWidth=math.floor((290-(#buttons-1)*3)/math.max(1,#buttons))
+    for i,button in ipairs(buttons)do
+        button:ClearAllPoints();button:SetWidth(buttonWidth);button:SetPoint("TOPLEFT",7+(i-1)*(buttonWidth+3),-296)
+    end
     if src then
-        local title=self:SourceSummary(src)
-        w.sourceSummary:SetText(title)
-        tint(w.sourceSummary,self:SourceStatusPrefix(src)~="" and C.warning or LED.gold)
-        local body=st.detailsExpanded and self:FormatDetails(it,src) or self:QuickSourceDetails(it,src)
-        if w.lastDetails~=body then
-            w.detailBody:SetText(body);w.detailChild:SetHeight(math.max(99,w.detailBody:GetStringHeight()+4))
-            if w.detailScroll.UpdateScrollChildRect then w.detailScroll:UpdateScrollChildRect()end
-            w.detailScroll:SetVerticalScroll(0);w.lastDetails=body
-        end
+        w.sourceMethod:SetText(self:SourceStatusPrefix(src)..(self.sourceName[src.kind] or "Другой способ"))
+        tint(w.sourceMethod,self:SourceStatusPrefix(src)~="" and C.warning or LED.gold)
+        w.sourceChance:SetText(src.chance~=nil and ("Шанс: "..self:ChanceText(src)) or lootKinds[src.kind] and "Шанс: нет данных" or "")
+        w.recipeHeading:SetText((src.profession or "Профессия не указана").."\n"..(src.recipeName or src.name or ""))
+        self:RenderSourceFields(self:SourceFields(it,src,st.detailsExpanded))
     end
     local g=it and self:GetGoal(it.id)
     local qty=g and g.quantity or 1;local owned=it and self:Owned(it.id) or 0
@@ -944,13 +1051,17 @@ end
 -- One paginated picker for all sources or all distinct locations of one item.
 function SP:CreatePicker()
     if self.picker then return end
-    local f=CreateFrame("Frame","SirusSpotlightFarmPicker",self.window,"UIPanelDialogTemplate");self.picker=f
+    -- UIPanelDialogTemplate creates its own close button on 3.3.5.
+    -- Use a plain frame so the picker owns exactly one close control.
+    local f=CreateFrame("Frame","SirusSpotlightFarmPicker",self.window);self.picker=f
+    f:SetBackdrop({bgFile="Interface\\Tooltips\\UI-Tooltip-Background",edgeFile="Interface\\Tooltips\\UI-Tooltip-Border",tile=true,tileSize=16,edgeSize=14,insets={left=4,right=4,top=4,bottom=4}})
+    f:SetBackdropColor(.045,.037,.028,1);f:SetBackdropBorderColor(unpack(LED.border))
     f:SetWidth(304);f:SetHeight(300);f:SetFrameStrata("DIALOG");f:SetFrameLevel(self.window:GetFrameLevel()+50)
     f:SetPoint("CENTER",self.window,"CENTER",0,0);f:EnableMouse(true)
     local header=CreateFrame("Frame",nil,f);header:SetPoint("TOPLEFT",8,-2);header:SetWidth(260);header:SetHeight(26)
-    f.title=txt(header,"","GameFontNormal",C.text);f.title:SetPoint("LEFT",6,0);f.title:SetWidth(244);f.title:SetJustifyH("LEFT")
-    local close=nativeBtn(f,"X",24,22,function()f:Hide()end);close:SetPoint("TOPRIGHT",-10,-5)
-    f.subtitle=txt(f,"","GameFontNormalSmall",C.muted);f.subtitle:SetPoint("TOPLEFT",14,-40);f.subtitle:SetWidth(276);f.subtitle:SetJustifyH("LEFT")
+    f.title=txt(header,"","GameFontNormal",C.text);f.title:SetPoint("LEFT",6,0);f.title:SetWidth(205);f.title:SetJustifyH("LEFT")
+    f.close=nativeBtn(f,"Назад",58,22,function()f:Hide()end);f.close:SetPoint("TOPRIGHT",-10,-5)
+    f.subtitle=txt(f,"","GameFontNormalSmall",C.muted);f.subtitle:SetPoint("TOPLEFT",14,-35);f.subtitle:SetWidth(276);f.subtitle:SetJustifyH("LEFT")
     f.rows={}
     for i=1,5 do
         local row=nativeBtn(f,"",276,35,function(b)
@@ -989,8 +1100,8 @@ end
 function SP:RefreshPicker()
     local f=self.picker;if not f then return end
     local n=#f.entries;local pageSize=5;f.offset=math.max(0,math.min(f.offset or 0,math.max(0,math.floor((n-1)/pageSize)*pageSize)))
-    f.title:SetText((f.kind=="zones" and "Все места | " or "Источники | ")..f.item.name)
-    f.subtitle:SetText(f.kind=="zones" and ("Зон: "..n.." | совпадающие точки объединены | данные "..(self.dataRealm or "?")) or ("Способов: "..n.." • выбери источник"))
+    f.title:SetText(f.kind=="zones" and "Все места" or "Источники")
+    f.subtitle:SetText(f.item.name.."\n"..(f.kind=="zones" and ("Зон: "..n.." | совпадающие точки объединены") or ("Способов: "..n.." • выбери источник")))
     for i,b in ipairs(f.rows)do
         local e=f.entries[f.offset+i];b.entry=e
         if e then
