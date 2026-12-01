@@ -1,5 +1,6 @@
 """Installable test tree. Never writes the release catalog or updater metadata."""
 import argparse
+import json
 from pathlib import Path
 import re
 import shutil
@@ -14,7 +15,8 @@ def prepare(catalog, output):
     if not version:
         raise ValueError("Missing version")
     version=version.group(1)
-    pilot=version+"-pilot"
+    pilot=version+"-pilot2"
+    coverage=json.loads((catalog.parent/"coverage.json").read_text(encoding="utf-8"))
     # This is explicitly a manually installed test build. Do not have the
     # launcher silently replace it with main while the user is testing.
     toc=re.sub(r"^## X-Sirus-Update:.*\n","",toc,flags=re.M)
@@ -43,9 +45,10 @@ def prepare(catalog, output):
         "Положите папку SirusSpotlight в Interface/AddOns. Если уже установлена\n"
         "обычная версия, сохраните копию старой папки за пределами AddOns.\n"
         "Не удаляйте WTF: там сохраняются настройки и цели.\n"
-        "Откройте /spotlight. Внизу должна быть версия -pilot.\n"
-        "База неполная: 153 предмета, 168 источников в данном снимке.\n"
-        "Проверьте ID 2770, 2840, 13505, 155919: источники, рецепт, карту, шанс.\n"
+        f"Откройте /spotlight. Внизу должна быть версия {pilot}.\n"
+        f"База неполная: {coverage['items']} предметов, {coverage['withSources']} со способами получения, {coverage['sourceRecords']} записей источников.\n"
+        f"Только карточки: {coverage['indexedOnly']}; отдельно на проверке: {coverage['technicalReview']}.\n"
+        "Проверьте ID 2770, 2840, 13505, 155919, 13335, 774, 157648: источники, рецепт, карту, шанс, поиск.\n"
         "Лаунчер не должен автоматически обновлять эту сборку из main: ссылка\n"
         "обновления удалена. Если он всё же обновляет установку, временно\n"
         "отключите автообновление этого аддона. Для возврата замените папку\n"

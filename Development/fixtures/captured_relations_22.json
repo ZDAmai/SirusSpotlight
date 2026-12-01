@@ -1,0 +1,695 @@
+{
+  "realm": 22,
+  "date": "2026-12-01",
+  "relations": [
+    {
+      "target": 21436,
+      "relation": "quest_reward",
+      "quest": {
+        "entry": 8492,
+        "name": "Альянсу не хватает медных слитков!"
+      },
+      "choice": false
+    },
+    {
+      "target": 21509,
+      "relation": "quest_reward",
+      "quest": {
+        "entry": 8492,
+        "name": "Альянсу не хватает медных слитков!"
+      },
+      "choice": false
+    },
+    {
+      "target": 21436,
+      "relation": "quest_reward",
+      "quest": {
+        "entry": 8493,
+        "name": "Альянсу все еще не хватает медных слитков!"
+      },
+      "choice": false
+    },
+    {
+      "target": 21509,
+      "relation": "quest_reward",
+      "quest": {
+        "entry": 8493,
+        "name": "Альянсу все еще не хватает медных слитков!"
+      },
+      "choice": false
+    },
+    {
+      "target": 21438,
+      "relation": "quest_reward",
+      "quest": {
+        "entry": 8532,
+        "name": "Орде не хватает медных слитков!"
+      },
+      "choice": false
+    },
+    {
+      "target": 21509,
+      "relation": "quest_reward",
+      "quest": {
+        "entry": 8532,
+        "name": "Орде не хватает медных слитков!"
+      },
+      "choice": false
+    },
+    {
+      "target": 21438,
+      "relation": "quest_reward",
+      "quest": {
+        "entry": 8533,
+        "name": "Орде по-прежнему не хватает медных слитков!"
+      },
+      "choice": false
+    },
+    {
+      "target": 21509,
+      "relation": "quest_reward",
+      "quest": {
+        "entry": 8533,
+        "name": "Орде по-прежнему не хватает медных слитков!"
+      },
+      "choice": false
+    },
+    {
+      "target": 774,
+      "relation": "prospecting",
+      "input": {
+        "entry": 2770,
+        "name": "Медная руда"
+      },
+      "percent": 50,
+      "stack": [
+        1,
+        1
+      ],
+      "conditional": false
+    },
+    {
+      "target": 818,
+      "relation": "prospecting",
+      "input": {
+        "entry": 2770,
+        "name": "Медная руда"
+      },
+      "percent": 50,
+      "stack": [
+        1,
+        1
+      ],
+      "conditional": false
+    },
+    {
+      "target": 1210,
+      "relation": "prospecting",
+      "input": {
+        "entry": 2770,
+        "name": "Медная руда"
+      },
+      "percent": 10,
+      "stack": [
+        1,
+        1
+      ],
+      "conditional": false
+    },
+    {
+      "target": 20725,
+      "relation": "disenchanting",
+      "input": {
+        "entry": 13505,
+        "name": "Рунический клинок барона Ривендера"
+      },
+      "percent": 100,
+      "stack": [
+        1,
+        2
+      ],
+      "conditional": false
+    },
+    {
+      "target": 12843,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 100,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": true,
+      "mode": "1"
+    },
+    {
+      "target": 13174,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 80,
+      "stack": [
+        4,
+        6
+      ],
+      "quest": true,
+      "conditional": true,
+      "mode": "1"
+    },
+    {
+      "target": 13251,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 100,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": true,
+      "conditional": true,
+      "mode": "1"
+    },
+    {
+      "target": 13335,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 1,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 14047,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 16,
+      "stack": [
+        2,
+        5
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 16668,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 11.111,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 16678,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 11.111,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 16687,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 11.111,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 16694,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 11.111,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 16699,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 11.111,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 16709,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 11.111,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 16719,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 11.111,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 16728,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 11.111,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 16732,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 11.111,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 13340,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 8.7,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 13344,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 8.7,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 13345,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 8.7,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 13346,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 8.7,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 13349,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 8.7,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 13361,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 6,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 13368,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 6,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 13505,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 1,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 22408,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 8.7,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 22409,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 8.7,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 22410,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 8.7,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 22411,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 8.7,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 22412,
+      "relation": "drops",
+      "entity": {
+        "kind": "creature",
+        "entry": 10440,
+        "name": "Барон Ривендер"
+      },
+      "percent": 8.7,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 774,
+      "relation": "contains",
+      "entity": {
+        "kind": "object",
+        "entry": 103713,
+        "name": "Медная жила"
+      },
+      "percent": 5,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 818,
+      "relation": "contains",
+      "entity": {
+        "kind": "object",
+        "entry": 103713,
+        "name": "Медная жила"
+      },
+      "percent": 5,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 1210,
+      "relation": "contains",
+      "entity": {
+        "kind": "object",
+        "entry": 103713,
+        "name": "Медная жила"
+      },
+      "percent": 5,
+      "stack": [
+        1,
+        1
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 2770,
+      "relation": "contains",
+      "entity": {
+        "kind": "object",
+        "entry": 103713,
+        "name": "Медная жила"
+      },
+      "percent": 100,
+      "stack": [
+        1,
+        4
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 2835,
+      "relation": "contains",
+      "entity": {
+        "kind": "object",
+        "entry": 103713,
+        "name": "Медная жила"
+      },
+      "percent": 50,
+      "stack": [
+        1,
+        6
+      ],
+      "quest": false,
+      "conditional": false,
+      "mode": "1"
+    },
+    {
+      "target": 22634,
+      "relation": "contains",
+      "entity": {
+        "kind": "object",
+        "entry": 103713,
+        "name": "Медная жила"
+      },
+      "percent": 100,
+      "stack": [
+        1,
+        2
+      ],
+      "quest": true,
+      "conditional": true,
+      "mode": "1"
+    }
+  ]
+}

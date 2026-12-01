@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 import sqlite3
 from build_catalog import build
-from entity_cache import store_entity
+from entity_cache import store_entity,read_entities
+from expand_capture import load_capture,expand
 from export_index import export
 from source_queue import store_source
 from sirus_index import init,store_page
@@ -29,9 +30,14 @@ def main():
         for f in ("creature_10440.json","object_103713.json"):
             store_entity(db,read(fixtures/f))
         doc=export(db,read(ROOT/"catalog_x3.json"),"2026-12-01")
+        rows,relations=load_capture(fixtures)
+        doc,review,summary=expand(doc,rows,relations,read_entities(db))
     a.output_dir.mkdir(parents=True,exist_ok=True)
     (a.output_dir/"catalog_x3.json").write_text(json.dumps(doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     build(doc,a.output_dir/"Catalog_x3.lua")
+    for name,value in (("coverage.json",summary),("technical_review.json",review)):
+        (a.output_dir/name).write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps(summary,ensure_ascii=False))
     print("Review-only preview; no game release or live API calls.")
 
 if __name__=="__main__":

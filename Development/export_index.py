@@ -24,8 +24,8 @@ def convert(row, detail=None, tooltip=None, entities=None, date=None):
         return None
     item = detail["item"] if detail else {}
     tooltip = detail["tooltip"] if detail else (tooltip or {})
-    cls = item.get("class", tooltip.get("class"))
-    sub = item.get("subclass", tooltip.get("subclass"))
+    cls = item.get("class", tooltip.get("class",row.get("class")))
+    sub = item.get("subclass", tooltip.get("subclass",row.get("subclass")))
     category = CATEGORIES.get(cls, "other")
     if cls == 15:
         category = {2:"pets",5:"mounts"}.get(sub,"other")

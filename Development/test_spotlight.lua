@@ -105,7 +105,7 @@ check(SP.window.width==1160 and SP.window.height==740 and #SP.window.rows==9,"pe
 check(SP.window.hudButton.template=="UIPanelButtonTemplate" and SP.hud.width==232,"native controls and compact tracker")
 if arg and arg[1]=="pilot" then
     check(SP.version:find("-pilot",1,true)~=nil,"test version label")
-    check(#SP.items==153 and SP.knownCount==92,"pilot catalog counts")
+    check(#SP.items==863 and SP.knownCount==127,"pilot catalog counts")
     local ore=SP.itemsByID[2770]
     check(ore and #ore.sources==38,"ore has 38 mapped sources")
     local vein
@@ -127,6 +127,15 @@ if arg and arg[1]=="pilot" then
     local mount,school=SP:GetSelectedSource()
     check(mount and mount.spellID==307396 and school.chance==.2 and school.kind=="fishing","fishing mount")
     check(#school.zones[1].points>0,"curated fishing points preserved")
+    local horse=SP.itemsByID[13335]
+    check(horse and horse.sources[1].npcID==10440 and horse.sources[1].chance==1,"deathcharger loot data")
+    local gem=SP.itemsByID[774]
+    check(gem and #gem.sources==2,"gem prospecting and mining")
+    local pet=SP.itemsByID[157648]
+    check(pet and pet.category=="pets" and #pet.sources==0,"indexed pet with no invented sources")
+    local hinted=SP.itemsByID[155522]
+    check(hinted and SP:FormatDetails(hinted,nil):find("не подтверждает",1,true),"unconfirmed listing hint")
+    check(not SP.itemsByID[1895],"technical item withheld from browse")
     print("PILOT: "..n.." runtime checks passed")
     return
 end

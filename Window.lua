@@ -508,6 +508,7 @@ function SP:FormatDetails(it,src)
     local lines={}
     if not src then
         lines[#lines+1]="Способ получения пока не подтверждён."
+        if it.indexHint then lines[#lines+1]=it.indexHint;lines[#lines+1]="Связь не подтверждает способ получения." end
     else
         local kind=src.kind
         local isDrop=kind=="drop" or kind=="dungeon" or kind=="raid"

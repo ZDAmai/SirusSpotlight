@@ -29,6 +29,7 @@ def validate(doc):
         require('quality' not in it or type(it['quality']) is int and 0<=it['quality']<=7,prefix+'invalid quality')
         for key in ('level','ilvl','spellID'):
             require(key not in it or positive_int(it[key]),prefix+'invalid '+key)
+        require('indexHint' not in it or text_value(it['indexHint']),prefix+'invalid index hint')
         require(it.get('status') in {'indexed','partial','verified'},prefix+'status required')
         require(text_value(it.get('provenance')) and it['provenance'].startswith('https://sirus.org/base/'),prefix+'Sirus provenance required')
         source_keys=set()
@@ -40,7 +41,7 @@ def validate(doc):
             require('availabilityProvenance' not in src or text_value(src['availabilityProvenance']) and src['availabilityProvenance'].startswith('https://forum.sirus.org/'),prefix+'invalid availability provenance')
             require('chanceScope' not in src or src['chanceScope']=='container' and src['kind'] in {'container','chest'} and 'chance' in src,prefix+'invalid chance scope')
             require('recipeIncomplete' not in src or type(src['recipeIncomplete']) is bool and src['kind']=='craft',prefix+'invalid recipe incomplete flag')
-            for field in ('npcID','objectID','recipeID','displayID','questID','vendorID','eventID','currencyID','containerItemID'):
+            for field in ('npcID','objectID','recipeID','displayID','questID','vendorID','eventID','currencyID','containerItemID','inputItemID'):
                 require(field not in src or positive_int(src[field]),prefix+'invalid '+field)
             for field in ('recipeName','recipeSource','profession','currency','questChain','requirement'):
                 require(field not in src or text_value(src[field]),prefix+'invalid '+field)
