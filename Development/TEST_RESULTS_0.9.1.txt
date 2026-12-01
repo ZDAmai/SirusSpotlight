@@ -1,0 +1,13 @@
+SIRUS SPOTLIGHT 0.9.1 — TEST REPORT
+==================================
+Lua syntax: all 8 addon files passed texluac syntax verification.
+Mocked WoW API runtime: 194 assertions passed, including 25 new checks for
+large source lists, multi-source grouping, conditional availability, scoped
+chest chance, chest opening counters, partial crafting recipe safety and
+navigation among newly added materials.
+Import: 29 invalid cases rejected, deterministic catalog generation verified.
+Data: all 131 old item records unchanged; 152 total, 91 with source records.
+Source links: 88 -> 133. Only observed x3 research added; incomplete links
+and unknown availability are explicitly marked.
+No live Sirus client was available; local tests do not certify UI rendering,
+client API compatibility or actual current loot availability.

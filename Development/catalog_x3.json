@@ -1,0 +1,6232 @@
+{
+  "realm": "x3",
+  "date": "2026-12-01",
+  "coverage": "seed-partial-plus-2026-12-01-observations",
+  "items": [
+    {
+      "id": 67151,
+      "name": "Reins of Poseidus",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 78,
+      "ilvl": 184
+    },
+    {
+      "id": 38265,
+      "name": "Reins of the Black Warp Stalker",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 60,
+      "ilvl": 60
+    },
+    {
+      "id": 87791,
+      "name": "Reins of the Crimson Water Strider",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 80,
+      "ilvl": 173
+    },
+    {
+      "id": 87794,
+      "name": "Reins of the Golden Water Strider",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 80,
+      "ilvl": 173
+    },
+    {
+      "id": 87776,
+      "name": "Reins of the Heavenly Azure Cloud Serpent",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 80,
+      "ilvl": 173
+    },
+    {
+      "id": 87774,
+      "name": "Reins of the Heavenly Golden Cloud Serpent",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 80,
+      "ilvl": 173
+    },
+    {
+      "id": 87775,
+      "name": "Reins of the Heavenly Jade Cloud Serpent",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 80,
+      "ilvl": 173
+    },
+    {
+      "id": 87793,
+      "name": "Reins of the Jade Water Strider",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 80,
+      "ilvl": 173
+    },
+    {
+      "id": 87792,
+      "name": "Reins of the Orange Water Strider",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 80,
+      "ilvl": 173
+    },
+    {
+      "id": 85666,
+      "name": "Reins of the Thundering Jade Cloud Serpent",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 80,
+      "ilvl": 159
+    },
+    {
+      "id": 50420,
+      "name": "Secret Goblin Raptor",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 3,
+      "level": 20,
+      "ilvl": 88
+    },
+    {
+      "id": 54465,
+      "name": "Subdued Abyssal Seahorse",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 3,
+      "level": 80,
+      "ilvl": 135
+    },
+    {
+      "id": 159307,
+      "name": "Аквамариновый бронированный зубоскал",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 155958,
+      "name": "Аквамариновый лис-призрак",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 155963,
+      "name": "Акварельный лис",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 159331,
+      "name": "Алая рысь",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 159269,
+      "name": "Албинос шипастый бакар",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 159352,
+      "name": "Алый Ползун",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 159297,
+      "name": "Алый грязенос",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 157249,
+      "name": "Алый хелицид",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 69747,
+      "name": "Аманийский боевой медведь",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 80,
+      "ilvl": 68
+    },
+    {
+      "id": 159309,
+      "name": "Аметистовый бронированный зубоскал",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 155508,
+      "name": "Арденвельдская Лань",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 155973,
+      "name": "Арденвельдский речной зверь",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 155495,
+      "name": "Багровый Вестник войны",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 155492,
+      "name": "Багровый Крушитель надежд",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 159305,
+      "name": "Багровый бронированный зубоскал",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 157024,
+      "name": "Багровый кристаллошкур",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 153383,
+      "name": "Багровый рабоглот",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 155815,
+      "name": "Байк Адского Пламени",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 155788,
+      "name": "Байк Холодного Томми",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 157227,
+      "name": "Бегущий со смертью",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 159328,
+      "name": "Безшумная рысь следопыта",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 155522,
+      "name": "Белая Гончая Тюремщика",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 155480,
+      "name": "Белый Арденвельдский Хранитель Снов",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 155496,
+      "name": "Белый Вестник войны",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 155490,
+      "name": "Белый Крушитель надежд",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 155501,
+      "name": "Белый Фельярдский Трупоед",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 157758,
+      "name": "Белый боевой механоног",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 157336,
+      "name": "Белый громоспин Геша",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 2415,
+      "name": "Белый жеребец",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 1,
+      "level": 40,
+      "ilvl": 40
+    },
+    {
+      "id": 157021,
+      "name": "Берилловый кристаллошкур",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 159351,
+      "name": "Берюзовый Ползун",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 157341,
+      "name": "Беспокойный длиннорог",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 157013,
+      "name": "Бессмертная гончая тьмы",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20
+    },
+    {
+      "id": 81559,
+      "name": "Бечевка от пандаренского змея",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 70,
+      "ilvl": 51
+    },
+    {
+      "id": 89785,
+      "name": "Бечевка от пандаренского змея",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 70,
+      "ilvl": 51
+    },
+    {
+      "id": 91802,
+      "name": "Бечевка от пандаренского нефритового воздушного змея",
+      "category": "mounts",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/items/miscellaneous-mounts",
+      "quality": 4,
+      "level": 70,
+      "ilvl": 51
+    },
+    {
+      "id": 155917,
+      "name": "Синий болотный прыгун",
+      "category": "mounts",
+      "status": "verified",
+      "provenance": "https://sirus.org/base/item/155917/x3/%D1%81%D0%B8%D0%BD%D0%B8%D0%B9-%D0%B1%D0%BE%D0%BB%D0%BE%D1%82%D0%BD%D1%8B%D0%B9-%D0%BF%D1%80%D1%8B%D0%B3%D1%83%D0%BD",
+      "quality": 4,
+      "level": 20,
+      "ilvl": 20,
+      "sources": [
+        {
+          "kind": "fishing",
+          "name": "Косяк огнеперого луциана",
+          "objectID": 180657,
+          "location": "Болотина, Предгорья Хилсбрада, Когтистые горы",
+          "chance": 0.2,
+          "zones": [
+            {
+              "name": "Болотина",
+              "areaID": 11,
+              "aliases": [
+                "Wetlands"
+              ],
+              "points": [
+                {
+                  "x": 18.7,
+                  "y": 20.8
+                },
+                {
+                  "x": 12.1,
+                  "y": 40.5
+                },
+                {
+                  "x": 21.5,
+                  "y": 19.4
+                },
+                {
+                  "x": 28.9,
+                  "y": 15.5
+                },
+                {
+                  "x": 27.7,
+                  "y": 17.3
+                },
+                {
+                  "x": 7.8,
+                  "y": 63
+                },
+                {
+                  "x": 33.1,
+                  "y": 11.3
+                },
+                {
+                  "x": 25.7,
+                  "y": 19
+                },
+                {
+                  "x": 13.3,
+                  "y": 31.6
+                },
+                {
+                  "x": 15.7,
+                  "y": 26.2
+                },
+                {
+                  "x": 6.9,
+                  "y": 56.7
+                },
+                {
+                  "x": 6.7,
+                  "y": 54.5
+                },
+                {
+                  "x": 10.8,
+                  "y": 63.1
+                },
+                {
+                  "x": 5.9,
+                  "y": 56.6
+                },
+                {
+                  "x": 14.2,
+                  "y": 43.8
+                },
+                {
+                  "x": 12.8,
+                  "y": 61.5
+                },
+                {
+                  "x": 19.9,
+                  "y": 20.2
+                },
+                {
+                  "x": 5.9,
+                  "y": 62.6
+                },
+                {
+                  "x": 14.9,
+                  "y": 27.5
+                },
+                {
+                  "x": 5.3,
+                  "y": 58.4
+                },
+                {
+                  "x": 17.9,
+                  "y": 22
+                },
+                {
+                  "x": 12.7,
+                  "y": 33.5
+                },
+                {
+                  "x": 12.4,
+                  "y": 36.1
+                },
+                {
+                  "x": 32,
+                  "y": 12.4
+                }
+              ],
+              "pointProvenance": "https://sirus.org/base/object/180657/x3/косяк-огнеперого-луциана",
+              "pointDate": "2026-11-30"
+            },
+            {
+              "name": "Предгорья Хилсбрада",
+              "areaID": 267,
+              "aliases": [
+                "Hillsbrad Foothills"
+              ],
+              "points": [
+                {
+                  "x": 56.3,
+                  "y": 67.4
+                },
+                {
+                  "x": 55.1,
+                  "y": 60.8
+                },
+                {
+                  "x": 43.9,
+                  "y": 68.8
+                },
+                {
+                  "x": 46,
+                  "y": 67.2
+                },
+                {
+                  "x": 34.4,
+                  "y": 70
+                },
+                {
+                  "x": 65.7,
+                  "y": 85.7
+                },
+                {
+                  "x": 67.7,
+                  "y": 87.9
+                },
+                {
+                  "x": 64.3,
+                  "y": 79.9
+                },
+                {
+                  "x": 61.7,
+                  "y": 78
+                },
+                {
+                  "x": 59.4,
+                  "y": 75
+                },
+                {
+                  "x": 24.3,
+                  "y": 68.3
+                },
+                {
+                  "x": 65,
+                  "y": 83.3
+                },
+                {
+                  "x": 42.3,
+                  "y": 70.4
+                },
+                {
+                  "x": 22.8,
+                  "y": 64.9
+                },
+                {
+                  "x": 38,
+                  "y": 70.7
+                },
+                {
+                  "x": 35.9,
+                  "y": 70.4
+                },
+                {
+                  "x": 28.3,
+                  "y": 73.9
+                },
+                {
+                  "x": 57.5,
+                  "y": 69.8
+                },
+                {
+                  "x": 55.5,
+                  "y": 65.2
+                },
+                {
+                  "x": 51.1,
+                  "y": 62.5
+                },
+                {
+                  "x": 50.7,
+                  "y": 62.4
+                },
+                {
+                  "x": 40.1,
+                  "y": 70.7
+                },
+                {
+                  "x": 58.2,
+                  "y": 73.6
+                },
+                {
+                  "x": 49.7,
+                  "y": 63.2
+                }
+              ],
+              "pointProvenance": "https://sirus.org/base/object/180657/x3/косяк-огнеперого-луциана",
+              "pointDate": "2026-11-30"
+            },
+            {
+              "name": "Когтистые горы",
+              "areaID": 406,
+              "aliases": [
+                "Stonetalon Mountains"
+              ],
+              "points": [
+                {
+                  "x": 49.4,
+                  "y": 37.8
+                }
+              ],
+              "pointProvenance": "https://sirus.org/base/object/180657/x3/косяк-огнеперого-луциана",
+              "pointDate": "2026-11-30"
+            }
+          ]
+        },
+        {
+          "kind": "fishing",
+          "name": "Нефтяное пятно",
+          "objectID": 180661,
+          "location": "Когтистые горы",
+          "chance": 0.2,
+          "zones": [
+            {
+              "name": "Когтистые горы",
+              "areaID": 406,
+              "aliases": [
+                "Stonetalon Mountains"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "fishing",
+          "name": "Небольшой косяк масляного черноротика",
+          "objectID": 180664,
+          "location": "Болотина, Предгорья Хилсбрада, Когтистые горы",
+          "chance": 0.2,
+          "zones": [
+            {
+              "name": "Болотина",
+              "areaID": 11,
+              "aliases": [
+                "Wetlands"
+              ]
+            },
+            {
+              "name": "Предгорья Хилсбрада",
+              "areaID": 267,
+              "aliases": [
+                "Hillsbrad Foothills"
+              ]
+            },
+            {
+              "name": "Когтистые горы",
+              "areaID": 406,
+              "aliases": [
+                "Stonetalon Mountains"
+              ]
+            }
+          ]
+        }
+      ],
+      "spellID": 307390
+    },
+    {
+      "id": 155918,
+      "name": "Зеленый болотный прыгун",
+      "category": "mounts",
+      "status": "verified",
+      "provenance": "https://sirus.org/base/item/155918/x3/%D0%B7%D0%B5%D0%BB%D0%B5%D0%BD%D1%8B%D0%B9-%D0%B1%D0%BE%D0%BB%D0%BE%D1%82%D0%BD%D1%8B%D0%B9-%D0%BF%D1%80%D1%8B%D0%B3%D1%83%D0%BD",
+      "level": 20,
+      "ilvl": 20,
+      "sources": [
+        {
+          "kind": "fishing",
+          "name": "Косяк спороуса",
+          "objectID": 182953,
+          "location": "Лес Тероккар, Зангартопь, Кривой Клык: Паровое подземелье",
+          "chance": 0.2,
+          "zones": [
+            {
+              "name": "Лес Тероккар",
+              "areaID": 3519,
+              "aliases": [
+                "Terokkar Forest"
+              ],
+              "points": [
+                {
+                  "x": 66.2,
+                  "y": 46.2
+                },
+                {
+                  "x": 61.6,
+                  "y": 40.6
+                },
+                {
+                  "x": 60.7,
+                  "y": 50.6
+                },
+                {
+                  "x": 71,
+                  "y": 43.4
+                },
+                {
+                  "x": 53.3,
+                  "y": 38
+                },
+                {
+                  "x": 58.1,
+                  "y": 51.6
+                },
+                {
+                  "x": 60,
+                  "y": 53.9
+                },
+                {
+                  "x": 55.8,
+                  "y": 49.3
+                },
+                {
+                  "x": 63.1,
+                  "y": 48.8
+                },
+                {
+                  "x": 68.6,
+                  "y": 45.6
+                },
+                {
+                  "x": 59.9,
+                  "y": 38.4
+                },
+                {
+                  "x": 55.1,
+                  "y": 44.1
+                },
+                {
+                  "x": 62.8,
+                  "y": 46.4
+                },
+                {
+                  "x": 60.1,
+                  "y": 36.7
+                }
+              ],
+              "pointProvenance": "https://sirus.org/base/object/182953/x3/косяк-спороуса",
+              "pointDate": "2026-11-30"
+            },
+            {
+              "name": "Зангартопь",
+              "areaID": 3521,
+              "aliases": [
+                "Zangarmarsh"
+              ],
+              "points": [
+                {
+                  "x": 25.1,
+                  "y": 33.7
+                },
+                {
+                  "x": 25.1,
+                  "y": 44.5
+                },
+                {
+                  "x": 20,
+                  "y": 35.9
+                },
+                {
+                  "x": 18.5,
+                  "y": 45.7
+                },
+                {
+                  "x": 14.9,
+                  "y": 52.1
+                },
+                {
+                  "x": 75.5,
+                  "y": 62.4
+                },
+                {
+                  "x": 73.8,
+                  "y": 60
+                },
+                {
+                  "x": 57.3,
+                  "y": 35.4
+                },
+                {
+                  "x": 40.9,
+                  "y": 41.3
+                },
+                {
+                  "x": 45.6,
+                  "y": 48.2
+                },
+                {
+                  "x": 50,
+                  "y": 33.6
+                },
+                {
+                  "x": 44.1,
+                  "y": 46.4
+                },
+                {
+                  "x": 47.4,
+                  "y": 48
+                },
+                {
+                  "x": 24.9,
+                  "y": 49.9
+                },
+                {
+                  "x": 16.9,
+                  "y": 53
+                },
+                {
+                  "x": 20.4,
+                  "y": 50.2
+                },
+                {
+                  "x": 50.8,
+                  "y": 47.4
+                },
+                {
+                  "x": 55.4,
+                  "y": 35.6
+                },
+                {
+                  "x": 51.7,
+                  "y": 34.5
+                },
+                {
+                  "x": 46.5,
+                  "y": 46.2
+                },
+                {
+                  "x": 46.9,
+                  "y": 44.1
+                },
+                {
+                  "x": 59.4,
+                  "y": 38.3
+                },
+                {
+                  "x": 60.7,
+                  "y": 65.9
+                },
+                {
+                  "x": 62,
+                  "y": 64
+                },
+                {
+                  "x": 61.4,
+                  "y": 41.8
+                },
+                {
+                  "x": 61,
+                  "y": 40.2
+                },
+                {
+                  "x": 50.5,
+                  "y": 47.7
+                },
+                {
+                  "x": 58.1,
+                  "y": 46.6
+                },
+                {
+                  "x": 54.2,
+                  "y": 47.3
+                },
+                {
+                  "x": 55.8,
+                  "y": 47.2
+                },
+                {
+                  "x": 56.6,
+                  "y": 43.6
+                },
+                {
+                  "x": 70.9,
+                  "y": 62.3
+                },
+                {
+                  "x": 47.5,
+                  "y": 35.3
+                },
+                {
+                  "x": 72.9,
+                  "y": 82.8
+                },
+                {
+                  "x": 77.6,
+                  "y": 66
+                },
+                {
+                  "x": 60.1,
+                  "y": 44.2
+                },
+                {
+                  "x": 73.8,
+                  "y": 64.8
+                },
+                {
+                  "x": 72,
+                  "y": 76.9
+                },
+                {
+                  "x": 72.7,
+                  "y": 75.8
+                },
+                {
+                  "x": 70.9,
+                  "y": 77.6
+                },
+                {
+                  "x": 72.2,
+                  "y": 60.2
+                },
+                {
+                  "x": 43.3,
+                  "y": 36.5
+                },
+                {
+                  "x": 71.1,
+                  "y": 80.9
+                },
+                {
+                  "x": 78.1,
+                  "y": 67.2
+                },
+                {
+                  "x": 41,
+                  "y": 44.3
+                },
+                {
+                  "x": 45.3,
+                  "y": 36.3
+                },
+                {
+                  "x": 13.3,
+                  "y": 51.2
+                },
+                {
+                  "x": 11.8,
+                  "y": 48.2
+                },
+                {
+                  "x": 53.1,
+                  "y": 35.3
+                },
+                {
+                  "x": 21.5,
+                  "y": 43.2
+                },
+                {
+                  "x": 72.3,
+                  "y": 63.7
+                },
+                {
+                  "x": 24.4,
+                  "y": 43.4
+                },
+                {
+                  "x": 22.7,
+                  "y": 44.4
+                },
+                {
+                  "x": 71.1,
+                  "y": 79.2
+                },
+                {
+                  "x": 78,
+                  "y": 74.5
+                },
+                {
+                  "x": 59.1,
+                  "y": 60
+                },
+                {
+                  "x": 58.6,
+                  "y": 69
+                },
+                {
+                  "x": 60.1,
+                  "y": 56.2
+                },
+                {
+                  "x": 60.5,
+                  "y": 61.8
+                },
+                {
+                  "x": 78,
+                  "y": 79.1
+                },
+                {
+                  "x": 74.4,
+                  "y": 83
+                },
+                {
+                  "x": 22,
+                  "y": 46.8
+                },
+                {
+                  "x": 15.9,
+                  "y": 55.3
+                },
+                {
+                  "x": 57.1,
+                  "y": 56.1
+                },
+                {
+                  "x": 56.3,
+                  "y": 57.5
+                },
+                {
+                  "x": 73.1,
+                  "y": 74.3
+                },
+                {
+                  "x": 25.4,
+                  "y": 39.4
+                },
+                {
+                  "x": 20.6,
+                  "y": 42.1
+                },
+                {
+                  "x": 53,
+                  "y": 63.6
+                }
+              ],
+              "pointProvenance": "https://sirus.org/base/object/182953/x3/косяк-спороуса",
+              "pointDate": "2026-11-30"
+            },
+            {
+              "name": "Кривой Клык: Паровое подземелье",
+              "areaID": 3715,
+              "aliases": [
+                "Паровое подземелье",
+                "The Steamvault",
+                "Coilfang: The Steamvault"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "kind": "fishing",
+          "name": "Косяк морской рыбы",
+          "objectID": 182954,
+          "location": "Лес Тероккар, Зангартопь, Кривой Клык: Паровое подземелье",
+          "chance": 0.2,
+          "zones": [
+            {
+              "name": "Лес Тероккар",
+              "areaID": 3519,
+              "aliases": [
+                "Terokkar Forest"
+              ],
+              "points": [
+                {
+                  "x": 66.2,
+                  "y": 46.2
+                },
+                {
+                  "x": 61.6,
+                  "y": 40.6
+                },
+                {
+                  "x": 60.7,
+                  "y": 50.6
+                },
+                {
+                  "x": 71,
+                  "y": 43.4
+                },
+                {
+                  "x": 53.3,
+                  "y": 38
+                },
+                {
+                  "x": 58.1,
+                  "y": 51.6
+                },
+                {
+                  "x": 60,
+                  "y": 53.9
+                },
+                {
+                  "x": 55.8,
+                  "y": 49.3
+                },
+                {
+                  "x": 63.1,
+                  "y": 48.8
+                },
+                {
+                  "x": 68.6,
+                  "y": 45.6
+                },
+                {
+                  "x": 59.9,
+                  "y": 38.4
+                },
+                {
+                  "x": 55.1,
+                  "y": 44.1
+                },
+                {
+                  "x": 62.8,
+                  "y": 46.4
+                },
+                {
+                  "x": 60.1,
+                  "y": 36.7
+                }
+              ],
+              "pointProvenance": "https://sirus.org/base/object/182954/x3/косяк-морской-рыбы",
+              "pointDate": "2026-11-30"
+            },
+            {
+              "name": "Зангартопь",
+              "areaID": 3521,
+              "aliases": [
+                "Zangarmarsh"
+              ],
+              "points": [
+                {
+                  "x": 25.1,
+                  "y": 33.7
+                },
+                {
+                  "x": 25.1,
+                  "y": 44.5
+                },
+                {
+                  "x": 20,
+                  "y": 35.9
+                },
+                {
+                  "x": 18.5,
+                  "y": 45.7
+                },
+                {
+                  "x": 14.9,
+                  "y": 52.1
+                },
+                {
+                  "x": 75.5,
+                  "y": 62.4
+                },
+                {
+                  "x": 73.8,
+                  "y": 60
+                },
+                {
+                  "x": 57.3,
+                  "y": 35.4
+                },
+                {
+                  "x": 40.9,
+                  "y": 41.3
+                },
+                {
+                  "x": 45.6,
+                  "y": 48.2
+                },
+                {
+                  "x": 50,
+                  "y": 33.6
+                },
+                {
+                  "x": 44.1,
+                  "y": 46.4
+                },
+                {
+                  "x": 47.4,
+                  "y": 48
+                },
+                {
+                  "x": 24.9,
+                  "y": 49.9
+                },
+                {
+                  "x": 16.9,
+                  "y": 53
+                },
+                {
+                  "x": 20.4,
+                  "y": 50.2
+                },
+                {
+                  "x": 50.8,
+                  "y": 47.4
+                },
+                {
+                  "x": 55.4,
+                  "y": 35.6
+                },
+                {
+                  "x": 51.7,
+                  "y": 34.5
+                },
+                {
+                  "x": 46.5,
+                  "y": 46.2
+                },
+                {
+                  "x": 46.9,
+                  "y": 44.1
+                },
+                {
+                  "x": 59.4,
+                  "y": 38.3
+                },
+                {
+                  "x": 60.7,
+                  "y": 65.9
+                },
+                {
+                  "x": 62,
+                  "y": 64
+                },
+                {
+                  "x": 61.4,
+                  "y": 41.8
+                },
+                {
+                  "x": 61,
+                  "y": 40.2
+                },
+                {
+                  "x": 50.5,
+                  "y": 47.7
+                },
+                {
+                  "x": 58.1,
+                  "y": 46.6
+                },
+                {
+                  "x": 54.2,
+                  "y": 47.3
+                },
+                {
+                  "x": 55.8,
+                  "y": 47.2
+                },
+                {
+                  "x": 56.6,
+                  "y": 43.6
+                },
+                {
+                  "x": 70.9,
+                  "y": 62.3
+                },
+                {
+                  "x": 47.5,
+                  "y": 35.3
+                },
+                {
+                  "x": 72.9,
+                  "y": 82.8
+                },
+                {
+                  "x": 77.6,
+                  "y": 66
+                },
+                {
+                  "x": 60.1,
+                  "y": 44.2
+                },
+                {
+                  "x": 73.8,
+                  "y": 64.8
+                },
+                {
+                  "x": 72,
+                  "y": 76.9
+                },
+                {
+                  "x": 72.7,
+                  "y": 75.8
+                },
+                {
+                  "x": 70.9,
+                  "y": 77.6
+                },
+                {
+                  "x": 72.2,
+                  "y": 60.2
+                },
+                {
+                  "x": 43.3,
+                  "y": 36.5
+                },
+                {
+                  "x": 71.1,
+                  "y": 80.9
+                },
+                {
+                  "x": 78.1,
+                  "y": 67.2
+                },
+                {
+                  "x": 41,
+                  "y": 44.3
+                },
+                {
+                  "x": 45.3,
+                  "y": 36.3
+                },
+                {
+                  "x": 13.3,
+                  "y": 51.2
+                },
+                {
+                  "x": 11.8,
+                  "y": 48.2
+                },
+                {
+                  "x": 53.1,
+                  "y": 35.3
+                },
+                {
+                  "x": 21.5,
+                  "y": 43.2
+                },
+                {
+                  "x": 72.3,
+                  "y": 63.7
+                },
+                {
+                  "x": 24.4,
+                  "y": 43.4
+                },
+                {
+                  "x": 22.7,
+                  "y": 44.4
+                },
+                {
+                  "x": 71.1,
+                  "y": 79.2
+                },
+                {
+                  "x": 78,
+                  "y": 74.5
+                },
+                {
+                  "x": 59.1,
+                  "y": 60
+                },
+                {
+                  "x": 58.6,
+                  "y": 69
+                },
+                {
+                  "x": 60.1,
+                  "y": 56.2
+                },
+                {
+                  "x": 60.5,
+                  "y": 61.8
+                },
+                {
+                  "x": 78,
+                  "y": 79.1
+                },
+                {
+                  "x": 74.4,
+                  "y": 83
+                },
+                {
+                  "x": 22,
+                  "y": 46.8
+                },
+                {
+                  "x": 15.9,
+                  "y": 55.3
+                },
+                {
+                  "x": 57.1,
+                  "y": 56.1
+                },
+                {
+                  "x": 56.3,
+                  "y": 57.5
+                },
+                {
+                  "x": 73.1,
+                  "y": 74.3
+                },
+                {
+                  "x": 25.4,
+                  "y": 39.4
+                },
+                {
+                  "x": 20.6,
+                  "y": 42.1
+                },
+                {
+                  "x": 53,
+                  "y": 63.6
+                }
+              ],
+              "pointProvenance": "https://sirus.org/base/object/182954/x3/косяк-морской-рыбы",
+              "pointDate": "2026-11-30"
+            },
+            {
+              "name": "Кривой Клык: Паровое подземелье",
+              "areaID": 3715,
+              "aliases": [
+                "Паровое подземелье",
+                "The Steamvault",
+                "Coilfang: The Steamvault"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "kind": "fishing",
+          "name": "Косяк ершей",
+          "objectID": 182956,
+          "location": "Лес Тероккар, Зангартопь",
+          "chance": 0.2,
+          "zones": [
+            {
+              "name": "Лес Тероккар",
+              "areaID": 3519,
+              "aliases": [
+                "Terokkar Forest"
+              ],
+              "points": [
+                {
+                  "x": 71,
+                  "y": 43.4
+                },
+                {
+                  "x": 55.1,
+                  "y": 44.1
+                },
+                {
+                  "x": 60,
+                  "y": 53.9
+                },
+                {
+                  "x": 55.8,
+                  "y": 49.3
+                },
+                {
+                  "x": 53.3,
+                  "y": 38
+                },
+                {
+                  "x": 62.8,
+                  "y": 46.4
+                },
+                {
+                  "x": 60.7,
+                  "y": 50.6
+                },
+                {
+                  "x": 60.1,
+                  "y": 36.7
+                },
+                {
+                  "x": 61.6,
+                  "y": 40.6
+                },
+                {
+                  "x": 58.1,
+                  "y": 51.6
+                },
+                {
+                  "x": 59.9,
+                  "y": 38.4
+                }
+              ],
+              "pointProvenance": "https://sirus.org/base/object/182956/x3/косяк-ершей",
+              "pointDate": "2026-11-30"
+            },
+            {
+              "name": "Зангартопь",
+              "areaID": 3521,
+              "aliases": [
+                "Zangarmarsh"
+              ],
+              "points": [
+                {
+                  "x": 25.4,
+                  "y": 39.4
+                },
+                {
+                  "x": 20.6,
+                  "y": 42.1
+                },
+                {
+                  "x": 56.3,
+                  "y": 57.5
+                },
+                {
+                  "x": 22,
+                  "y": 46.8
+                },
+                {
+                  "x": 15.9,
+                  "y": 55.3
+                },
+                {
+                  "x": 57.1,
+                  "y": 56.1
+                },
+                {
+                  "x": 73.1,
+                  "y": 74.3
+                },
+                {
+                  "x": 53,
+                  "y": 63.6
+                }
+              ],
+              "pointProvenance": "https://sirus.org/base/object/182956/x3/косяк-ершей",
+              "pointDate": "2026-11-30"
+            }
+          ]
+        }
+      ],
+      "spellID": 307393
+    },
+    {
+      "id": 155919,
+      "name": "Желтый болотный прыгун",
+      "category": "mounts",
+      "status": "verified",
+      "provenance": "https://sirus.org/base/item/155919/x3/%D0%B6%D0%B5%D0%BB%D1%82%D1%8B%D0%B9-%D0%B1%D0%BE%D0%BB%D0%BE%D1%82%D0%BD%D1%8B%D0%B9-%D0%BF%D1%80%D1%8B%D0%B3%D1%83%D0%BD",
+      "level": 20,
+      "ilvl": 20,
+      "sources": [
+        {
+          "kind": "fishing",
+          "name": "Стайка медуз",
+          "objectID": 192057,
+          "location": "Низина Шолазар, Тол'Гарод",
+          "chance": 0.2,
+          "zones": [
+            {
+              "name": "Низина Шолазар",
+              "areaID": 3711,
+              "aliases": [
+                "Низина Шалозар",
+                "Sholazar Basin"
+              ],
+              "points": [
+                {
+                  "x": 40.1,
+                  "y": 38
+                },
+                {
+                  "x": 24.6,
+                  "y": 60
+                },
+                {
+                  "x": 56.9,
+                  "y": 58.2
+                },
+                {
+                  "x": 46.8,
+                  "y": 81.6
+                },
+                {
+                  "x": 69,
+                  "y": 42.3
+                },
+                {
+                  "x": 66.9,
+                  "y": 47
+                },
+                {
+                  "x": 29.4,
+                  "y": 62.5
+                },
+                {
+                  "x": 38,
+                  "y": 40.9
+                },
+                {
+                  "x": 22,
+                  "y": 60.9
+                },
+                {
+                  "x": 45.9,
+                  "y": 45.1
+                },
+                {
+                  "x": 49,
+                  "y": 51
+                },
+                {
+                  "x": 50.4,
+                  "y": 85.9
+                },
+                {
+                  "x": 42.6,
+                  "y": 41.3
+                },
+                {
+                  "x": 72.9,
+                  "y": 63.8
+                },
+                {
+                  "x": 42.4,
+                  "y": 60.9
+                },
+                {
+                  "x": 39.2,
+                  "y": 34.6
+                },
+                {
+                  "x": 58,
+                  "y": 57.3
+                },
+                {
+                  "x": 47.8,
+                  "y": 72.7
+                },
+                {
+                  "x": 49.5,
+                  "y": 64.7
+                },
+                {
+                  "x": 49,
+                  "y": 61.4
+                },
+                {
+                  "x": 46.9,
+                  "y": 62.9
+                },
+                {
+                  "x": 37.6,
+                  "y": 40
+                },
+                {
+                  "x": 37.7,
+                  "y": 61.8
+                },
+                {
+                  "x": 43.6,
+                  "y": 61.8
+                },
+                {
+                  "x": 25.4,
+                  "y": 59.7
+                },
+                {
+                  "x": 51.7,
+                  "y": 85.4
+                },
+                {
+                  "x": 48.8,
+                  "y": 71.2
+                },
+                {
+                  "x": 31.5,
+                  "y": 64.1
+                },
+                {
+                  "x": 45.4,
+                  "y": 49.5
+                },
+                {
+                  "x": 47.7,
+                  "y": 50.4
+                },
+                {
+                  "x": 60.2,
+                  "y": 52.2
+                },
+                {
+                  "x": 73.4,
+                  "y": 63.3
+                },
+                {
+                  "x": 48.1,
+                  "y": 65
+                },
+                {
+                  "x": 47.4,
+                  "y": 62.1
+                },
+                {
+                  "x": 48.2,
+                  "y": 65.3
+                },
+                {
+                  "x": 57.9,
+                  "y": 55.4
+                },
+                {
+                  "x": 40.6,
+                  "y": 39.4
+                },
+                {
+                  "x": 72.5,
+                  "y": 64.6
+                },
+                {
+                  "x": 22.9,
+                  "y": 60.7
+                },
+                {
+                  "x": 35.2,
+                  "y": 40.3
+                },
+                {
+                  "x": 44.7,
+                  "y": 80.6
+                },
+                {
+                  "x": 46.4,
+                  "y": 74.2
+                },
+                {
+                  "x": 38.4,
+                  "y": 63.5
+                },
+                {
+                  "x": 48.5,
+                  "y": 60.9
+                },
+                {
+                  "x": 47.7,
+                  "y": 65
+                },
+                {
+                  "x": 48.8,
+                  "y": 69.8
+                },
+                {
+                  "x": 67.5,
+                  "y": 46
+                },
+                {
+                  "x": 45.3,
+                  "y": 74.9
+                }
+              ],
+              "pointProvenance": "https://sirus.org/base/object/192057/x3/стайка-медуз",
+              "pointDate": "2026-11-30"
+            },
+            {
+              "name": "Тол'Гарод",
+              "areaID": 10262,
+              "aliases": [
+                "Тол’Гарод",
+                "Tol'Garod"
+              ],
+              "points": [
+                {
+                  "x": 71.5,
+                  "y": 54.8
+                },
+                {
+                  "x": 69,
+                  "y": 53.9
+                },
+                {
+                  "x": 66.9,
+                  "y": 56.5
+                },
+                {
+                  "x": 64.8,
+                  "y": 54
+                },
+                {
+                  "x": 64.9,
+                  "y": 56.2
+                },
+                {
+                  "x": 63.3,
+                  "y": 53.4
+                },
+                {
+                  "x": 62.7,
+                  "y": 46.5
+                },
+                {
+                  "x": 61,
+                  "y": 45
+                },
+                {
+                  "x": 64.1,
+                  "y": 43.1
+                },
+                {
+                  "x": 62.3,
+                  "y": 38.8
+                },
+                {
+                  "x": 58.6,
+                  "y": 40.5
+                },
+                {
+                  "x": 59.5,
+                  "y": 45.7
+                },
+                {
+                  "x": 47.1,
+                  "y": 74.5
+                },
+                {
+                  "x": 45.9,
+                  "y": 73.8
+                },
+                {
+                  "x": 45.9,
+                  "y": 72.1
+                },
+                {
+                  "x": 43.9,
+                  "y": 73.2
+                },
+                {
+                  "x": 43.6,
+                  "y": 71
+                },
+                {
+                  "x": 45.5,
+                  "y": 68.6
+                },
+                {
+                  "x": 42.3,
+                  "y": 62.7
+                },
+                {
+                  "x": 40.8,
+                  "y": 61.2
+                },
+                {
+                  "x": 39.4,
+                  "y": 60.3
+                },
+                {
+                  "x": 39.2,
+                  "y": 56.9
+                },
+                {
+                  "x": 41.1,
+                  "y": 56.4
+                },
+                {
+                  "x": 38.9,
+                  "y": 47.1
+                },
+                {
+                  "x": 39.5,
+                  "y": 46.4
+                },
+                {
+                  "x": 37.7,
+                  "y": 44.4
+                },
+                {
+                  "x": 35.5,
+                  "y": 43.1
+                },
+                {
+                  "x": 35.2,
+                  "y": 44.8
+                },
+                {
+                  "x": 34.1,
+                  "y": 43.9
+                },
+                {
+                  "x": 33,
+                  "y": 45.4
+                },
+                {
+                  "x": 25.1,
+                  "y": 71.6
+                },
+                {
+                  "x": 24.5,
+                  "y": 71.9
+                },
+                {
+                  "x": 21.3,
+                  "y": 70.4
+                },
+                {
+                  "x": 19.6,
+                  "y": 68.5
+                },
+                {
+                  "x": 18.7,
+                  "y": 66.7
+                },
+                {
+                  "x": 19.5,
+                  "y": 70.5
+                },
+                {
+                  "x": 27.6,
+                  "y": 74.4
+                },
+                {
+                  "x": 73.5,
+                  "y": 27.3
+                },
+                {
+                  "x": 75.7,
+                  "y": 26.9
+                },
+                {
+                  "x": 77.8,
+                  "y": 27.9
+                },
+                {
+                  "x": 78.2,
+                  "y": 25.9
+                },
+                {
+                  "x": 81.4,
+                  "y": 31.2
+                },
+                {
+                  "x": 82.9,
+                  "y": 32.7
+                },
+                {
+                  "x": 83.5,
+                  "y": 34.7
+                }
+              ],
+              "pointProvenance": "https://sirus.org/base/object/192057/x3/стайка-медуз",
+              "pointDate": "2026-11-30"
+            }
+          ]
+        }
+      ],
+      "spellID": 307396
+    },
+    {
+      "id": 31249,
+      "name": "Болотный наплеч",
+      "category": "armor",
+      "status": "verified",
+      "provenance": "https://sirus.org/base/item/31249/x3/%D0%B1%D0%BE%D0%BB%D0%BE%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%BF%D0%BB%D0%B5%D1%87",
+      "quality": 3,
+      "level": 61,
+      "ilvl": 88,
+      "sources": [
+        {
+          "kind": "drop",
+          "name": "Трясинный скрытень",
+          "npcID": 18682,
+          "location": "Зангартопь",
+          "chance": 25,
+          "notes": "Редкое существо, уровень 63.",
+          "zones": [
+            {
+              "name": "Зангартопь",
+              "areaID": 3521,
+              "aliases": [
+                "Zangarmarsh"
+              ],
+              "points": [
+                {
+                  "x": 60.3,
+                  "y": 73.5
+                },
+                {
+                  "x": 87.1,
+                  "y": 88.3
+                },
+                {
+                  "x": 33.2,
+                  "y": 24.6
+                }
+              ],
+              "pointProvenance": "https://sirus.org/base/npc/18682/x3/трясинный-скрытень",
+              "pointDate": "2026-11-30"
+            }
+          ]
+        }
+      ],
+      "subtype": "Кожа",
+      "slot": "Плечи"
+    },
+    {
+      "id": 27767,
+      "name": "Болотный разбойник",
+      "category": "weapons",
+      "status": "verified",
+      "provenance": "https://sirus.org/base/item/27767/x3/%D0%B1%D0%BE%D0%BB%D0%BE%D1%82%D0%BD%D1%8B%D0%B9-%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D0%B9%D0%BD%D0%B8%D0%BA",
+      "quality": 4,
+      "level": 80,
+      "ilvl": 226,
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 16.667,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826.",
+          "key": "drop|20183||"
+        }
+      ],
+      "subtype": "Топор",
+      "slot": "Одноручное"
+    },
+    {
+      "id": 7955,
+      "name": "Медный клеймор",
+      "category": "weapons",
+      "status": "verified",
+      "provenance": "https://sirus.org/base/item/7955/x3/%D0%BC%D0%B5%D0%B4%D0%BD%D1%8B%D0%B9-%D0%BA%D0%BB%D0%B5%D0%B9%D0%BC%D0%BE%D1%80",
+      "quality": 1,
+      "level": 6,
+      "ilvl": 11,
+      "sources": [
+        {
+          "kind": "craft",
+          "name": "Медный клеймор",
+          "profession": "Кузнечное дело",
+          "reagents": [
+            {
+              "id": 2840,
+              "name": "Медный слиток",
+              "count": 10
+            },
+            {
+              "id": 2880,
+              "name": "Слабый плавень",
+              "count": 2
+            },
+            {
+              "id": 3470,
+              "name": "Грубый шлифовальный камень",
+              "count": 1
+            },
+            {
+              "id": 2318,
+              "name": "Тонкая кожа",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "subtype": "Меч",
+      "slot": "Двуручное"
+    },
+    {
+      "id": 2840,
+      "name": "Медный слиток",
+      "category": "materials",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/item/2840/x3/%D0%BC%D0%B5%D0%B4%D0%BD%D1%8B%D0%B9-%D1%81%D0%BB%D0%B8%D1%82%D0%BE%D0%BA",
+      "sources": [
+        {
+          "kind": "craft",
+          "name": "Выплавка медного слитка",
+          "profession": "Горное дело",
+          "reagents": [
+            {
+              "id": 2770,
+              "name": "Медная руда",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2770,
+      "name": "Медная руда",
+      "category": "materials",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/item/2770/x3/%D0%BC%D0%B5%D0%B4%D0%BD%D0%B0%D1%8F-%D1%80%D1%83%D0%B4%D0%B0",
+      "sources": [
+        {
+          "kind": "gather",
+          "name": "Медная жила",
+          "objectID": 2055,
+          "location": "Красногорье, Тирисфальские леса",
+          "chance": 100,
+          "zones": [
+            {
+              "name": "Красногорье",
+              "areaID": 44,
+              "aliases": [
+                "Redridge Mountains"
+              ]
+            },
+            {
+              "name": "Тирисфальские леса",
+              "areaID": 85,
+              "aliases": [
+                "Tirisfal Glades"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "gather",
+          "name": "Медная жила",
+          "objectID": 3763,
+          "location": "Степи",
+          "chance": 100,
+          "zones": [
+            {
+              "name": "Степи",
+              "areaID": 17,
+              "aliases": [
+                "The Barrens",
+                "Barrens"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "gather",
+          "name": "Медная жила",
+          "objectID": 103713,
+          "location": "Степи",
+          "chance": 100,
+          "zones": [
+            {
+              "name": "Степи",
+              "areaID": 17,
+              "aliases": [
+                "The Barrens",
+                "Barrens"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "gather",
+          "name": "Медная жила",
+          "objectID": 1731,
+          "location": "Дун Морог, Сумеречный лес, Болотина",
+          "chance": 100,
+          "zones": [
+            {
+              "name": "Дун Морог",
+              "areaID": 1,
+              "aliases": [
+                "Дун-Морог",
+                "Dun Morogh"
+              ]
+            },
+            {
+              "name": "Сумеречный лес",
+              "areaID": 10,
+              "aliases": [
+                "Duskwood"
+              ]
+            },
+            {
+              "name": "Болотина",
+              "areaID": 11,
+              "aliases": [
+                "Wetlands"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "gather",
+          "name": "Медная жила",
+          "objectID": 181248,
+          "location": "Призрачные земли",
+          "chance": 100,
+          "zones": [
+            {
+              "name": "Призрачные земли",
+              "areaID": 3433,
+              "aliases": [
+                "Ghostlands"
+              ],
+              "points": [
+                {
+                  "x": 27.3,
+                  "y": 54.3
+                },
+                {
+                  "x": 28.8,
+                  "y": 52.3
+                },
+                {
+                  "x": 31.3,
+                  "y": 46.9
+                },
+                {
+                  "x": 29.7,
+                  "y": 53.9
+                },
+                {
+                  "x": 28.1,
+                  "y": 51.1
+                },
+                {
+                  "x": 29.1,
+                  "y": 54.6
+                }
+              ],
+              "pointProvenance": "https://sirus.org/base/object/181248/x3/медная-жила",
+              "pointDate": "2026-11-30"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2880,
+      "name": "Слабый плавень",
+      "category": "materials",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/item/7955/x3/медный-клеймор"
+    },
+    {
+      "id": 3470,
+      "name": "Грубый шлифовальный камень",
+      "category": "materials",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/item/7955/x3/медный-клеймор"
+    },
+    {
+      "id": 2318,
+      "name": "Тонкая кожа",
+      "category": "materials",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/item/7955/x3/медный-клеймор"
+    },
+    {
+      "id": 97398,
+      "name": "Синий болотный прыгун",
+      "category": "pets",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/item/97398/x3/%D1%81%D0%B8%D0%BD%D0%B8%D0%B9-%D0%B1%D0%BE%D0%BB%D0%BE%D1%82%D0%BD%D1%8B%D0%B9-%D0%BF%D1%80%D1%8B%D0%B3%D1%83%D0%BD"
+    },
+    {
+      "id": 97400,
+      "name": "Желтый болотный прыгун",
+      "category": "pets",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/item/97400/x3/%D0%B6%D0%B5%D0%BB%D1%82%D1%8B%D0%B9-%D0%B1%D0%BE%D0%BB%D0%BE%D1%82%D0%BD%D1%8B%D0%B9-%D0%BF%D1%80%D1%8B%D0%B3%D1%83%D0%BD"
+    },
+    {
+      "id": 153322,
+      "name": "Руносветный прыгун",
+      "category": "pets",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/item/153322/x3/%D1%80%D1%83%D0%BD%D0%BE%D1%81%D0%B2%D0%B5%D1%82%D0%BD%D1%8B%D0%B9-%D0%BF%D1%80%D1%8B%D0%B3%D1%83%D0%BD"
+    },
+    {
+      "id": 153329,
+      "name": "Болотный ползун",
+      "category": "pets",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/item/153329/x3/%D0%B1%D0%BE%D0%BB%D0%BE%D1%82%D0%BD%D1%8B%D0%B9-%D0%BF%D0%BE%D0%BB%D0%B7%D1%83%D0%BD"
+    },
+    {
+      "id": 153321,
+      "name": "Прыгун дремучего леса",
+      "category": "pets",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/item/153321/x3/%D0%BF%D1%80%D1%8B%D0%B3%D1%83%D0%BD-%D0%B4%D1%80%D0%B5%D0%BC%D1%83%D1%87%D0%B5%D0%B3%D0%BE-%D0%BB%D0%B5%D1%81%D0%B0"
+    },
+    {
+      "id": 25454,
+      "name": "Светящийся шар",
+      "quality": 0,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/18682/x3/трясинный-скрытень",
+      "sources": [
+        {
+          "kind": "drop",
+          "name": "Трясинный скрытень",
+          "npcID": 18682,
+          "chance": 20,
+          "location": "Зангартопь",
+          "zones": [
+            {
+              "name": "Зангартопь",
+              "areaID": 3521,
+              "aliases": [
+                "Zangarmarsh"
+              ],
+              "points": [
+                {
+                  "x": 60.3,
+                  "y": 73.5
+                },
+                {
+                  "x": 87.1,
+                  "y": 88.3
+                },
+                {
+                  "x": 33.2,
+                  "y": 24.6
+                }
+              ],
+              "pointProvenance": "https://sirus.org/base/npc/18682/x3/трясинный-скрытень",
+              "pointDate": "2026-11-30"
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/18682/x3/трясинный-скрытень",
+          "notes": "Редкое существо, уровень 63."
+        }
+      ],
+      "subtype": "Хлам"
+    },
+    {
+      "id": 25456,
+      "name": "Светящиеся споры",
+      "quality": 0,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/18682/x3/трясинный-скрытень",
+      "sources": [
+        {
+          "kind": "drop",
+          "name": "Трясинный скрытень",
+          "npcID": 18682,
+          "chance": 80,
+          "location": "Зангартопь",
+          "zones": [
+            {
+              "name": "Зангартопь",
+              "areaID": 3521,
+              "aliases": [
+                "Zangarmarsh"
+              ],
+              "points": [
+                {
+                  "x": 60.3,
+                  "y": 73.5
+                },
+                {
+                  "x": 87.1,
+                  "y": 88.3
+                },
+                {
+                  "x": 33.2,
+                  "y": 24.6
+                }
+              ],
+              "pointProvenance": "https://sirus.org/base/npc/18682/x3/трясинный-скрытень",
+              "pointDate": "2026-11-30"
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/18682/x3/трясинный-скрытень",
+          "notes": "Редкое существо, уровень 63."
+        }
+      ],
+      "subtype": "Хлам"
+    },
+    {
+      "id": 31247,
+      "name": "Болотное наплечье",
+      "quality": 3,
+      "ilvl": 88,
+      "category": "armor",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/18682/x3/трясинный-скрытень",
+      "sources": [
+        {
+          "kind": "drop",
+          "name": "Трясинный скрытень",
+          "npcID": 18682,
+          "chance": 25,
+          "location": "Зангартопь",
+          "zones": [
+            {
+              "name": "Зангартопь",
+              "areaID": 3521,
+              "aliases": [
+                "Zangarmarsh"
+              ],
+              "points": [
+                {
+                  "x": 60.3,
+                  "y": 73.5
+                },
+                {
+                  "x": 87.1,
+                  "y": 88.3
+                },
+                {
+                  "x": 33.2,
+                  "y": 24.6
+                }
+              ],
+              "pointProvenance": "https://sirus.org/base/npc/18682/x3/трясинный-скрытень",
+              "pointDate": "2026-11-30"
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/18682/x3/трясинный-скрытень",
+          "notes": "Редкое существо, уровень 63."
+        }
+      ],
+      "subtype": "Латы",
+      "level": 61,
+      "slot": "Плечи"
+    },
+    {
+      "id": 31248,
+      "name": "Болотные эполеты",
+      "quality": 3,
+      "ilvl": 88,
+      "category": "armor",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/18682/x3/трясинный-скрытень",
+      "sources": [
+        {
+          "kind": "drop",
+          "name": "Трясинный скрытень",
+          "npcID": 18682,
+          "chance": 25,
+          "location": "Зангартопь",
+          "zones": [
+            {
+              "name": "Зангартопь",
+              "areaID": 3521,
+              "aliases": [
+                "Zangarmarsh"
+              ],
+              "points": [
+                {
+                  "x": 60.3,
+                  "y": 73.5
+                },
+                {
+                  "x": 87.1,
+                  "y": 88.3
+                },
+                {
+                  "x": 33.2,
+                  "y": 24.6
+                }
+              ],
+              "pointProvenance": "https://sirus.org/base/npc/18682/x3/трясинный-скрытень",
+              "pointDate": "2026-11-30"
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/18682/x3/трясинный-скрытень",
+          "notes": "Редкое существо, уровень 63."
+        }
+      ],
+      "subtype": "Кольчуга",
+      "level": 61,
+      "slot": "Плечи"
+    },
+    {
+      "id": 31250,
+      "name": "Болотный плащ",
+      "quality": 3,
+      "ilvl": 88,
+      "category": "armor",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/18682/x3/трясинный-скрытень",
+      "sources": [
+        {
+          "kind": "drop",
+          "name": "Трясинный скрытень",
+          "npcID": 18682,
+          "chance": 25,
+          "location": "Зангартопь",
+          "zones": [
+            {
+              "name": "Зангартопь",
+              "areaID": 3521,
+              "aliases": [
+                "Zangarmarsh"
+              ],
+              "points": [
+                {
+                  "x": 60.3,
+                  "y": 73.5
+                },
+                {
+                  "x": 87.1,
+                  "y": 88.3
+                },
+                {
+                  "x": 33.2,
+                  "y": 24.6
+                }
+              ],
+              "pointProvenance": "https://sirus.org/base/npc/18682/x3/трясинный-скрытень",
+              "pointDate": "2026-11-30"
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/18682/x3/трясинный-скрытень",
+          "notes": "Редкое существо, уровень 63."
+        }
+      ],
+      "subtype": "Ткань",
+      "level": 61,
+      "slot": "Плечи"
+    },
+    {
+      "id": 110006,
+      "name": "Иллюзия: Зверобой I",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110010,
+      "name": "Иллюзия: Зверобой II",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110011,
+      "name": "Иллюзия: Малое убийство элементалей",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110012,
+      "name": "Иллюзия: Истребитель демонов",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110014,
+      "name": "Иллюзия: Удар VI",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110015,
+      "name": "Иллюзия: Ловкость III",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110022,
+      "name": "Иллюзия: Могущество зимы",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110025,
+      "name": "Иллюзия: Сила",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110026,
+      "name": "Иллюзия: Ловкость I (оружие)",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110027,
+      "name": "Иллюзия: Могучий дух",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110028,
+      "name": "Иллюзия: Могучий интеллект",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110030,
+      "name": "Иллюзия: Могущество I",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110035,
+      "name": "Иллюзия: Всплеск чар",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110036,
+      "name": "Иллюзия: Военачальник",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110037,
+      "name": "Иллюзия: Ловкость II (оружие)",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110039,
+      "name": "Иллюзия: Ледорез",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110040,
+      "name": "Иллюзия: Оберег",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110041,
+      "name": "Иллюзия: Истребитель великанов",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110043,
+      "name": "Иллюзия: Меткость",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110044,
+      "name": "Иллюзия: Берсерк",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110045,
+      "name": "Иллюзия: Черная магия",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110047,
+      "name": "Иллюзия: Могущество III",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110048,
+      "name": "Иллюзия: Сила заклинаний III (оружие)",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110050,
+      "name": "Иллюзия: Лечение I",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110055,
+      "name": "Иллюзия: Ловкость IV",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110056,
+      "name": "Иллюзия: Дух III",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110057,
+      "name": "Иллюзия: Могущество IV",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110058,
+      "name": "Иллюзия: Сила заклинаний IV",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110060,
+      "name": "Иллюзия: Меткость II",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110061,
+      "name": "Иллюзия: Черная магия II",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110235,
+      "name": "Иллюзия: Дух I",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110236,
+      "name": "Иллюзия: Интеллект I (двуручное оружие)",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110240,
+      "name": "Иллюзия: Ловкость I (двуручное оружие)",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110243,
+      "name": "Иллюзия: Проклятие Плети",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110244,
+      "name": "Иллюзия: Резня",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110246,
+      "name": "Иллюзия: Резня II",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110251,
+      "name": "Иллюзия: Сила заклинаний II (посох)",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 110253,
+      "name": "Иллюзия: Сила заклинаний III (посох)",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.526,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Другое"
+    },
+    {
+      "id": 19233,
+      "name": "Пятерка из колоды Зверей",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.01,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        },
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 17826,
+          "chance": 0.01,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/17826/x3/владыка-болота-мусел-ек",
+          "difficulty": "Обычный",
+          "notes": "Уровень НИП 65."
+        }
+      ],
+      "subtype": "Задания"
+    },
+    {
+      "id": 31882,
+      "name": "Туз из колоды Благословений",
+      "quality": 3,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 0.01,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        },
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 17826,
+          "chance": 0.01,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/17826/x3/владыка-болота-мусел-ек",
+          "difficulty": "Обычный",
+          "notes": "Уровень НИП 65."
+        }
+      ],
+      "subtype": "Задания"
+    },
+    {
+      "id": 27762,
+      "name": "Видавшее виды кольцо Болотного Лорда",
+      "quality": 4,
+      "ilvl": 226,
+      "category": "armor",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 16.667,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Разное",
+      "level": 80,
+      "slot": "Палец"
+    },
+    {
+      "id": 27763,
+      "name": "Корона Лесного Властелина",
+      "quality": 4,
+      "ilvl": 226,
+      "category": "armor",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 16.667,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Кожа",
+      "level": 80,
+      "slot": "Голова"
+    },
+    {
+      "id": 27764,
+      "name": "Краги Солнца",
+      "quality": 4,
+      "ilvl": 226,
+      "category": "armor",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 16.667,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Ткань",
+      "level": 80,
+      "slot": "Кисти рук"
+    },
+    {
+      "id": 27765,
+      "name": "Наручные обмотки Презрения",
+      "quality": 4,
+      "ilvl": 226,
+      "category": "armor",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 16.667,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Кожа",
+      "level": 80,
+      "slot": "Запястья"
+    },
+    {
+      "id": 27766,
+      "name": "Ожерелье Болотного камня",
+      "quality": 4,
+      "ilvl": 226,
+      "category": "armor",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 16.667,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Разное",
+      "level": 80,
+      "slot": "Шея"
+    },
+    {
+      "id": 170617,
+      "name": "Очки справедливости",
+      "quality": 3,
+      "ilvl": 80,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 20183,
+          "chance": 100,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/20183/x3/swamplord-musel-ek-1",
+          "difficulty": "Героический",
+          "notes": "Героическая версия НИП 20183, уровень 83. Связь режимов подтверждена на странице НИП 17826."
+        }
+      ],
+      "subtype": "Деньги",
+      "level": 80
+    },
+    {
+      "id": 24453,
+      "name": "Короткий клинок Зангарзуба",
+      "quality": 3,
+      "ilvl": 94,
+      "category": "weapons",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/17826/x3/владыка-болота-мусел-ек",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 17826,
+          "chance": 20,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/17826/x3/владыка-болота-мусел-ек",
+          "difficulty": "Обычный",
+          "notes": "Уровень НИП 65."
+        }
+      ],
+      "subtype": "Кинжал",
+      "level": 63,
+      "slot": "Правая рука"
+    },
+    {
+      "id": 24454,
+      "name": "Плащ долгой быстроты",
+      "quality": 3,
+      "ilvl": 94,
+      "category": "armor",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/17826/x3/владыка-болота-мусел-ек",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 17826,
+          "chance": 20,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/17826/x3/владыка-болота-мусел-ек",
+          "difficulty": "Обычный",
+          "notes": "Уровень НИП 65."
+        }
+      ],
+      "subtype": "Ткань",
+      "level": 63,
+      "slot": "Спина"
+    },
+    {
+      "id": 24455,
+      "name": "Мундир Ночного стража",
+      "quality": 3,
+      "ilvl": 94,
+      "category": "armor",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/17826/x3/владыка-болота-мусел-ек",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 17826,
+          "chance": 20,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/17826/x3/владыка-болота-мусел-ек",
+          "difficulty": "Обычный",
+          "notes": "Уровень НИП 65."
+        }
+      ],
+      "subtype": "Кожа",
+      "level": 63,
+      "slot": "Грудь"
+    },
+    {
+      "id": 24456,
+      "name": "Наголенники Железного стража",
+      "quality": 3,
+      "ilvl": 94,
+      "category": "armor",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/17826/x3/владыка-болота-мусел-ек",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 17826,
+          "chance": 20,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/17826/x3/владыка-болота-мусел-ек",
+          "difficulty": "Обычный",
+          "notes": "Уровень НИП 65."
+        }
+      ],
+      "subtype": "Латы",
+      "level": 63,
+      "slot": "Ноги"
+    },
+    {
+      "id": 24457,
+      "name": "Наплечные щитки Носителя Истины",
+      "quality": 3,
+      "ilvl": 94,
+      "category": "armor",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/17826/x3/владыка-болота-мусел-ек",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Владыка болота Мусел'ек",
+          "npcID": 17826,
+          "chance": 20,
+          "location": "Кривой Клык: Нижетопь",
+          "zones": [
+            {
+              "name": "Кривой Клык: Нижетопь",
+              "areaID": 3716,
+              "aliases": [
+                "Нижетопь",
+                "The Underbog",
+                "Coilfang: The Underbog"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Зангартопь",
+                "areaID": 3521,
+                "aliases": [
+                  "Zangarmarsh"
+                ]
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/17826/x3/владыка-болота-мусел-ек",
+          "difficulty": "Обычный",
+          "notes": "Уровень НИП 65."
+        }
+      ],
+      "subtype": "Латы",
+      "level": 63,
+      "slot": "Плечи"
+    },
+    {
+      "id": 1205,
+      "name": "Дынный сок",
+      "quality": 1,
+      "ilvl": 25,
+      "category": "consumables",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/4278/x3/командир-спрингвейл",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Командир Спрингвейл",
+          "npcID": 4278,
+          "chance": 4,
+          "location": "Крепость Темного Клыка",
+          "zones": [
+            {
+              "name": "Крепость Темного Клыка",
+              "areaID": 209,
+              "aliases": [
+                "Крепость Тёмного Клыка",
+                "Shadowfang Keep"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Серебряный бор",
+                "areaID": 130,
+                "aliases": [
+                  "Silverpine Forest"
+                ],
+                "provenance": "https://worldofwarcraft.blizzard.com/en-gb/news/24095666"
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/4278/x3/командир-спрингвейл",
+          "notes": "Босс, уровень 20. Крепость: уровень 18–21 по базе; макс. 5 игроков.",
+          "interior": {
+            "floor": 1,
+            "x": 28,
+            "y": 59.7
+          }
+        },
+        {
+          "kind": "dungeon",
+          "name": "Верховный маг Аругал",
+          "npcID": 4275,
+          "chance": 4,
+          "location": "Крепость Темного Клыка",
+          "zones": [
+            {
+              "name": "Крепость Темного Клыка",
+              "areaID": 209,
+              "aliases": [
+                "Крепость Тёмного Клыка",
+                "Shadowfang Keep"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Серебряный бор",
+                "areaID": 130,
+                "aliases": [
+                  "Silverpine Forest"
+                ],
+                "provenance": "https://worldofwarcraft.blizzard.com/en-gb/news/24095666"
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/4275/x3/верховный-маг-аругал",
+          "notes": "Крепость: уровень 18–21 по базе; макс. 5 игроков.",
+          "interior": {
+            "floor": 6,
+            "x": 68.5,
+            "y": 33.5
+          }
+        }
+      ],
+      "subtype": "Еда и напитки",
+      "level": 15
+    },
+    {
+      "id": 2589,
+      "name": "Льняной материал",
+      "quality": 1,
+      "ilvl": 5,
+      "category": "materials",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/4278/x3/командир-спрингвейл",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Командир Спрингвейл",
+          "npcID": 4278,
+          "chance": 6,
+          "location": "Крепость Темного Клыка",
+          "zones": [
+            {
+              "name": "Крепость Темного Клыка",
+              "areaID": 209,
+              "aliases": [
+                "Крепость Тёмного Клыка",
+                "Shadowfang Keep"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Серебряный бор",
+                "areaID": 130,
+                "aliases": [
+                  "Silverpine Forest"
+                ],
+                "provenance": "https://worldofwarcraft.blizzard.com/en-gb/news/24095666"
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/4278/x3/командир-спрингвейл",
+          "notes": "Босс, уровень 20. Крепость: уровень 18–21 по базе; макс. 5 игроков.",
+          "interior": {
+            "floor": 1,
+            "x": 28,
+            "y": 59.7
+          }
+        },
+        {
+          "kind": "dungeon",
+          "name": "Верховный маг Аругал",
+          "npcID": 4275,
+          "chance": 6,
+          "location": "Крепость Темного Клыка",
+          "zones": [
+            {
+              "name": "Крепость Темного Клыка",
+              "areaID": 209,
+              "aliases": [
+                "Крепость Тёмного Клыка",
+                "Shadowfang Keep"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Серебряный бор",
+                "areaID": 130,
+                "aliases": [
+                  "Silverpine Forest"
+                ],
+                "provenance": "https://worldofwarcraft.blizzard.com/en-gb/news/24095666"
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/4275/x3/верховный-маг-аругал",
+          "notes": "Крепость: уровень 18–21 по базе; макс. 5 игроков.",
+          "interior": {
+            "floor": 6,
+            "x": 68.5,
+            "y": 33.5
+          }
+        }
+      ],
+      "subtype": "Ткань"
+    },
+    {
+      "id": 2592,
+      "name": "Шерсть",
+      "quality": 1,
+      "ilvl": 15,
+      "category": "materials",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/4278/x3/командир-спрингвейл",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Командир Спрингвейл",
+          "npcID": 4278,
+          "chance": 18,
+          "location": "Крепость Темного Клыка",
+          "zones": [
+            {
+              "name": "Крепость Темного Клыка",
+              "areaID": 209,
+              "aliases": [
+                "Крепость Тёмного Клыка",
+                "Shadowfang Keep"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Серебряный бор",
+                "areaID": 130,
+                "aliases": [
+                  "Silverpine Forest"
+                ],
+                "provenance": "https://worldofwarcraft.blizzard.com/en-gb/news/24095666"
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/4278/x3/командир-спрингвейл",
+          "notes": "Босс, уровень 20. Крепость: уровень 18–21 по базе; макс. 5 игроков.",
+          "interior": {
+            "floor": 1,
+            "x": 28,
+            "y": 59.7
+          }
+        },
+        {
+          "kind": "dungeon",
+          "name": "Верховный маг Аругал",
+          "npcID": 4275,
+          "chance": 18,
+          "location": "Крепость Темного Клыка",
+          "zones": [
+            {
+              "name": "Крепость Темного Клыка",
+              "areaID": 209,
+              "aliases": [
+                "Крепость Тёмного Клыка",
+                "Shadowfang Keep"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Серебряный бор",
+                "areaID": 130,
+                "aliases": [
+                  "Silverpine Forest"
+                ],
+                "provenance": "https://worldofwarcraft.blizzard.com/en-gb/news/24095666"
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/4275/x3/верховный-маг-аругал",
+          "notes": "Крепость: уровень 18–21 по базе; макс. 5 игроков.",
+          "interior": {
+            "floor": 6,
+            "x": 68.5,
+            "y": 33.5
+          }
+        }
+      ],
+      "subtype": "Ткань"
+    },
+    {
+      "id": 3191,
+      "name": "Изогнутая секира",
+      "quality": 3,
+      "ilvl": 26,
+      "category": "weapons",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/4278/x3/командир-спрингвейл",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Командир Спрингвейл",
+          "npcID": 4278,
+          "chance": 50,
+          "location": "Крепость Темного Клыка",
+          "zones": [
+            {
+              "name": "Крепость Темного Клыка",
+              "areaID": 209,
+              "aliases": [
+                "Крепость Тёмного Клыка",
+                "Shadowfang Keep"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Серебряный бор",
+                "areaID": 130,
+                "aliases": [
+                  "Silverpine Forest"
+                ],
+                "provenance": "https://worldofwarcraft.blizzard.com/en-gb/news/24095666"
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/4278/x3/командир-спрингвейл",
+          "notes": "Босс, уровень 20. Крепость: уровень 18–21 по базе; макс. 5 игроков.",
+          "interior": {
+            "floor": 1,
+            "x": 28,
+            "y": 59.7
+          }
+        }
+      ],
+      "subtype": "Топор",
+      "level": 20,
+      "slot": "Двуручное"
+    },
+    {
+      "id": 4606,
+      "name": "Губчатые сморчки",
+      "quality": 1,
+      "ilvl": 25,
+      "category": "consumables",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/4278/x3/командир-спрингвейл",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Командир Спрингвейл",
+          "npcID": 4278,
+          "chance": 4,
+          "location": "Крепость Темного Клыка",
+          "zones": [
+            {
+              "name": "Крепость Темного Клыка",
+              "areaID": 209,
+              "aliases": [
+                "Крепость Тёмного Клыка",
+                "Shadowfang Keep"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Серебряный бор",
+                "areaID": 130,
+                "aliases": [
+                  "Silverpine Forest"
+                ],
+                "provenance": "https://worldofwarcraft.blizzard.com/en-gb/news/24095666"
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/4278/x3/командир-спрингвейл",
+          "notes": "Босс, уровень 20. Крепость: уровень 18–21 по базе; макс. 5 игроков.",
+          "interior": {
+            "floor": 1,
+            "x": 28,
+            "y": 59.7
+          }
+        }
+      ],
+      "subtype": "Еда и напитки",
+      "level": 15
+    },
+    {
+      "id": 6320,
+      "name": "Рыцарский щит командора",
+      "quality": 3,
+      "ilvl": 28,
+      "category": "armor",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/4278/x3/командир-спрингвейл",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Командир Спрингвейл",
+          "npcID": 4278,
+          "chance": 50,
+          "location": "Крепость Темного Клыка",
+          "zones": [
+            {
+              "name": "Крепость Темного Клыка",
+              "areaID": 209,
+              "aliases": [
+                "Крепость Тёмного Клыка",
+                "Shadowfang Keep"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Серебряный бор",
+                "areaID": 130,
+                "aliases": [
+                  "Silverpine Forest"
+                ],
+                "provenance": "https://worldofwarcraft.blizzard.com/en-gb/news/24095666"
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/4278/x3/командир-спрингвейл",
+          "notes": "Босс, уровень 20. Крепость: уровень 18–21 по базе; макс. 5 игроков.",
+          "interior": {
+            "floor": 1,
+            "x": 28,
+            "y": 59.7
+          }
+        }
+      ],
+      "subtype": "Щит",
+      "level": 20,
+      "slot": "Левая рука"
+    },
+    {
+      "id": 422,
+      "name": "Дворфийский мягкий сыр",
+      "quality": 1,
+      "ilvl": 25,
+      "category": "consumables",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/4275/x3/верховный-маг-аругал",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Верховный маг Аругал",
+          "npcID": 4275,
+          "chance": 4,
+          "location": "Крепость Темного Клыка",
+          "zones": [
+            {
+              "name": "Крепость Темного Клыка",
+              "areaID": 209,
+              "aliases": [
+                "Крепость Тёмного Клыка",
+                "Shadowfang Keep"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Серебряный бор",
+                "areaID": 130,
+                "aliases": [
+                  "Silverpine Forest"
+                ],
+                "provenance": "https://worldofwarcraft.blizzard.com/en-gb/news/24095666"
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/4275/x3/верховный-маг-аругал",
+          "notes": "Крепость: уровень 18–21 по базе; макс. 5 игроков.",
+          "interior": {
+            "floor": 6,
+            "x": 68.5,
+            "y": 33.5
+          }
+        }
+      ],
+      "subtype": "Еда и напитки",
+      "level": 15
+    },
+    {
+      "id": 5442,
+      "name": "Голова Аругала",
+      "quality": 1,
+      "ilvl": 1,
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/4275/x3/верховный-маг-аругал",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Верховный маг Аругал",
+          "npcID": 4275,
+          "chance": 100,
+          "location": "Крепость Темного Клыка",
+          "zones": [
+            {
+              "name": "Крепость Темного Клыка",
+              "areaID": 209,
+              "aliases": [
+                "Крепость Тёмного Клыка",
+                "Shadowfang Keep"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Серебряный бор",
+                "areaID": 130,
+                "aliases": [
+                  "Silverpine Forest"
+                ],
+                "provenance": "https://worldofwarcraft.blizzard.com/en-gb/news/24095666"
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/4275/x3/верховный-маг-аругал",
+          "notes": "Крепость: уровень 18–21 по базе; макс. 5 игроков.",
+          "interior": {
+            "floor": 6,
+            "x": 68.5,
+            "y": 33.5
+          }
+        }
+      ],
+      "subtype": "Задания"
+    },
+    {
+      "id": 6220,
+      "name": "Осколок метеорита",
+      "quality": 3,
+      "ilvl": 29,
+      "category": "weapons",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/4275/x3/верховный-маг-аругал",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Верховный маг Аругал",
+          "npcID": 4275,
+          "chance": 20,
+          "location": "Крепость Темного Клыка",
+          "zones": [
+            {
+              "name": "Крепость Темного Клыка",
+              "areaID": 209,
+              "aliases": [
+                "Крепость Тёмного Клыка",
+                "Shadowfang Keep"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Серебряный бор",
+                "areaID": 130,
+                "aliases": [
+                  "Silverpine Forest"
+                ],
+                "provenance": "https://worldofwarcraft.blizzard.com/en-gb/news/24095666"
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/4275/x3/верховный-маг-аругал",
+          "notes": "Крепость: уровень 18–21 по базе; макс. 5 игроков.",
+          "interior": {
+            "floor": 6,
+            "x": 68.5,
+            "y": 33.5
+          }
+        }
+      ],
+      "subtype": "Кинжал",
+      "level": 20,
+      "slot": "Одноручное"
+    },
+    {
+      "id": 6324,
+      "name": "Одеяния Аругала",
+      "quality": 3,
+      "ilvl": 29,
+      "category": "armor",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/4275/x3/верховный-маг-аругал",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Верховный маг Аругал",
+          "npcID": 4275,
+          "chance": 40,
+          "location": "Крепость Темного Клыка",
+          "zones": [
+            {
+              "name": "Крепость Темного Клыка",
+              "areaID": 209,
+              "aliases": [
+                "Крепость Тёмного Клыка",
+                "Shadowfang Keep"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Серебряный бор",
+                "areaID": 130,
+                "aliases": [
+                  "Silverpine Forest"
+                ],
+                "provenance": "https://worldofwarcraft.blizzard.com/en-gb/news/24095666"
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/4275/x3/верховный-маг-аругал",
+          "notes": "Крепость: уровень 18–21 по базе; макс. 5 игроков.",
+          "interior": {
+            "floor": 6,
+            "x": 68.5,
+            "y": 33.5
+          }
+        }
+      ],
+      "subtype": "Ткань",
+      "level": 20,
+      "slot": "Грудь"
+    },
+    {
+      "id": 6392,
+      "name": "Пояс Аругала",
+      "quality": 3,
+      "ilvl": 29,
+      "category": "armor",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/npc/4275/x3/верховный-маг-аругал",
+      "sources": [
+        {
+          "kind": "dungeon",
+          "name": "Верховный маг Аругал",
+          "npcID": 4275,
+          "chance": 40,
+          "location": "Крепость Темного Клыка",
+          "zones": [
+            {
+              "name": "Крепость Темного Клыка",
+              "areaID": 209,
+              "aliases": [
+                "Крепость Тёмного Клыка",
+                "Shadowfang Keep"
+              ],
+              "instance": true,
+              "outside": {
+                "name": "Серебряный бор",
+                "areaID": 130,
+                "aliases": [
+                  "Silverpine Forest"
+                ],
+                "provenance": "https://worldofwarcraft.blizzard.com/en-gb/news/24095666"
+              }
+            }
+          ],
+          "provenance": "https://sirus.org/base/npc/4275/x3/верховный-маг-аругал",
+          "notes": "Крепость: уровень 18–21 по базе; макс. 5 игроков.",
+          "interior": {
+            "floor": 6,
+            "x": 68.5,
+            "y": 33.5
+          }
+        }
+      ],
+      "subtype": "Ткань",
+      "level": 20,
+      "slot": "Пояс"
+    },
+    {
+      "id": 49908,
+      "name": "Древнейший саронит",
+      "category": "materials",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+      "observedTabCounts": {
+        "drop": 25,
+        "container": 17,
+        "vendor": 4,
+        "quest_target": 3,
+        "exchange": 19,
+        "related": 11
+      },
+      "sources": [
+        {
+          "kind": "drop",
+          "name": "Festergut (1)",
+          "npcID": 37504,
+          "chance": 21,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Festergut (2)",
+          "npcID": 37505,
+          "chance": 21,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Festergut (3)",
+          "npcID": 37506,
+          "chance": 19,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Lord Marrowgar (1)",
+          "npcID": 37957,
+          "chance": 19,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Lord Marrowgar (2)",
+          "npcID": 37958,
+          "chance": 21,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Lord Marrowgar (3)",
+          "npcID": 37959,
+          "chance": 18,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Lady Deathwhisper (1)",
+          "npcID": 38106,
+          "chance": 21,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Sindragosa (1)",
+          "npcID": 38265,
+          "chance": 21,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Sindragosa (2)",
+          "npcID": 38266,
+          "chance": 21,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Sindragosa (3)",
+          "npcID": 38267,
+          "chance": 18,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Lady Deathwhisper (2)",
+          "npcID": 38296,
+          "chance": 21,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Lady Deathwhisper (3)",
+          "npcID": 38297,
+          "chance": 17,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Rotface (1)",
+          "npcID": 38390,
+          "chance": 20,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Prince Valanar (1)",
+          "npcID": 38401,
+          "chance": 20,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Professor Putricide (1)",
+          "npcID": 38431,
+          "chance": 20,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Blood-Queen Lana'thel (1)",
+          "npcID": 38434,
+          "chance": 38,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Blood-Queen Lana'thel (2)",
+          "npcID": 38435,
+          "chance": 38,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Blood-Queen Lana'thel (3)",
+          "npcID": 38436,
+          "chance": 38,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Rotface (2)",
+          "npcID": 38549,
+          "chance": 20,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Rotface (3)",
+          "npcID": 38550,
+          "chance": 18,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Professor Putricide (2)",
+          "npcID": 38585,
+          "chance": 21,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Professor Putricide (3)",
+          "npcID": 38586,
+          "chance": 19,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Prince Valanar (2)",
+          "npcID": 38784,
+          "chance": 20,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Prince Valanar (3)",
+          "npcID": 38785,
+          "chance": 17,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "The Lich King (1)",
+          "npcID": 39166,
+          "chance": 38,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "vendor",
+          "name": "Чародей Адурин",
+          "npcID": 31579,
+          "zones": [
+            {
+              "name": "Лес Хрустальной Песни",
+              "areaID": 2817
+            },
+            {
+              "name": "Остров Форбс",
+              "areaID": 5004
+            }
+          ],
+          "cost": 2000,
+          "currencyID": 160000,
+          "currency": "Очки доблести",
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "announced-not-confirmed-live",
+          "availabilityProvenance": "https://forum.sirus.org/threads/neverest-x3-citadel-ledjanoi-korony-geroicheskii-rezhim.676341/",
+          "observedAt": "2026-12-01",
+          "notes": "Цена из строки торговца: 2000 ОД. Продажа анонсирована на четверг после освоения ЦЛК 25 гер., не ранее 10.12.2026. Подтверждения запуска нет.",
+          "location": "Лес Хрустальной Песни, Остров Форбс"
+        },
+        {
+          "kind": "vendor",
+          "name": "Магистр Бразайл",
+          "npcID": 31581,
+          "zones": [
+            {
+              "name": "Лес Хрустальной Песни",
+              "areaID": 2817
+            },
+            {
+              "name": "Остров Форбс",
+              "areaID": 5004
+            }
+          ],
+          "cost": 2000,
+          "currencyID": 160000,
+          "currency": "Очки доблести",
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "announced-not-confirmed-live",
+          "availabilityProvenance": "https://forum.sirus.org/threads/neverest-x3-citadel-ledjanoi-korony-geroicheskii-rezhim.676341/",
+          "observedAt": "2026-12-01",
+          "notes": "Цена из строки торговца: 2000 ОД. Продажа анонсирована на четверг после освоения ЦЛК 25 гер., не ранее 10.12.2026. Подтверждения запуска нет.",
+          "location": "Лес Хрустальной Песни, Остров Форбс"
+        },
+        {
+          "kind": "vendor",
+          "name": "Алхимик Финкльштейн",
+          "npcID": 37687,
+          "zones": [
+            {
+              "name": "Цитадель Ледяной Короны",
+              "areaID": 4812,
+              "instance": true
+            }
+          ],
+          "cost": 1,
+          "currencyID": 52025,
+          "currency": "Знак освящения покорителя",
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Только цена в строке конкретного торговца. Дополнительные ограничения и альтернативные валюты требуют проверки.",
+          "location": "Цитадель Ледяной Короны"
+        },
+        {
+          "kind": "vendor",
+          "name": "Егошный Туташ",
+          "npcID": 78983,
+          "zones": [
+            {
+              "name": "Остров Форбс",
+              "areaID": 5004
+            }
+          ],
+          "cost": 1,
+          "currencyID": 52025,
+          "currency": "Знак освящения покорителя",
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Только цена в строке конкретного торговца. Дополнительные ограничения и альтернативные валюты требуют проверки.",
+          "location": "Остров Форбс"
+        },
+        {
+          "kind": "container",
+          "name": "Сундук Проклятых",
+          "objectID": 400003,
+          "chance": 17,
+          "chanceScope": "container",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+          "notes": "Шанс указан для содержимого контейнера. Местонахождение контейнера, условия получения и доступность на x3 пока не подтверждены."
+        }
+      ],
+      "observedAt": "2026-12-01",
+      "notes": "В базе: 25 записей существ, 17 контейнеров (проверен один), 4 торговца; остальные связи пока не собраны.",
+      "subtype": "Разное (хозяйственные товары)"
+    },
+    {
+      "id": 50818,
+      "name": "Поводья Непобедимого",
+      "category": "mounts",
+      "level": 20,
+      "ilvl": 20,
+      "spellID": 72286,
+      "status": "partial",
+      "provenance": "https://sirus.org/base/item/50818/x3/поводья-непобедимого#contained_in_object",
+      "sources": [
+        {
+          "kind": "container",
+          "name": "Сундук Проклятых",
+          "objectID": 400003,
+          "chance": 100,
+          "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "100% в указанном контейнере; не шанс за убийство Короля-лича. Карточка объекта сообщает неизвестное местоположение.",
+          "chanceScope": "container"
+        }
+      ],
+      "observedAt": "2026-12-01",
+      "notes": "Карточка x3 указывает Сундук Проклятых. Источник из раздела коллекций x5 не перенесён. Рейд и условия доступа к сундуку на x3 не подтверждены."
+    },
+    {
+      "id": 37663,
+      "name": "Слиток титановой стали",
+      "category": "materials",
+      "quality": 2,
+      "status": "partial",
+      "provenance": "https://sirus.org/base/item/37663/x3/слиток-титановой-стали#created_by",
+      "observedTabCounts": {
+        "craft": 1,
+        "related": 11,
+        "quest_target": 5,
+        "fits_in": 4
+      },
+      "sources": [
+        {
+          "kind": "craft",
+          "name": "Слиток титановой стали",
+          "recipeID": 55208,
+          "provenance": "https://sirus.org/base/item/37663/x3/слиток-титановой-стали#created_by",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "notes": "Подтверждена связь с рецептом 55208 и четыре реагента. Количество титанового слитка — 3 за изготовление. Остальные количества, выход и требуемый навык пока не подтверждены.",
+          "recipeIncomplete": true,
+          "reagents": [
+            {
+              "id": 41163,
+              "name": "Титановый слиток",
+              "count": 3
+            },
+            {
+              "id": 36860,
+              "name": "Извечный огонь"
+            },
+            {
+              "id": 35624,
+              "name": "Извечная земля"
+            },
+            {
+              "id": 35627,
+              "name": "Извечная тьма"
+            }
+          ]
+        }
+      ],
+      "observedAt": "2026-12-01",
+      "subtype": "Металл и камни",
+      "notes": "Найден рецепт, но расчёт полного списка материалов заблокирован, пока не известны выход и все количества."
+    },
+    {
+      "id": 41163,
+      "name": "Титановый слиток",
+      "category": "materials",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/item/37663/x3/слиток-титановой-стали#created_by",
+      "observedAt": "2026-12-01",
+      "notes": "Реагент рецепта 55208. Собственная карточка источников ещё не проверена."
+    },
+    {
+      "id": 36860,
+      "name": "Извечный огонь",
+      "category": "materials",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/item/37663/x3/слиток-титановой-стали#created_by",
+      "observedAt": "2026-12-01",
+      "notes": "Реагент рецепта 55208. Собственная карточка источников ещё не проверена."
+    },
+    {
+      "id": 35624,
+      "name": "Извечная земля",
+      "category": "materials",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/item/37663/x3/слиток-титановой-стали#created_by",
+      "observedAt": "2026-12-01",
+      "notes": "Реагент рецепта 55208. Собственная карточка источников ещё не проверена."
+    },
+    {
+      "id": 35627,
+      "name": "Извечная тьма",
+      "category": "materials",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/item/37663/x3/слиток-титановой-стали#created_by",
+      "observedAt": "2026-12-01",
+      "notes": "Реагент рецепта 55208. Собственная карточка источников ещё не проверена."
+    },
+    {
+      "id": 50730,
+      "name": "Глоренцельг, священный клинок Серебряной Длани",
+      "category": "weapons",
+      "subtype": "Меч",
+      "ilvl": 284,
+      "status": "partial",
+      "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+      "observedAt": "2026-12-01",
+      "sources": [
+        {
+          "kind": "container",
+          "name": "Сундук Проклятых",
+          "objectID": 400003,
+          "chance": 11.111,
+          "chanceScope": "container",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+          "notes": "Шанс указан для содержимого контейнера. Местонахождение контейнера, условия получения и доступность на x3 пока не подтверждены. Сам предмет помечен в таблице как героический. Открытие героической ЦЛК анонсировано на 03.12.2026 18:00 МСК; точный режим контейнера пока не проверен.",
+          "availabilityProvenance": "https://forum.sirus.org/threads/neverest-x3-citadel-ledjanoi-korony-geroicheskii-rezhim.676341/"
+        }
+      ]
+    },
+    {
+      "id": 50731,
+      "name": "Аркус, большой посох Антонидаса",
+      "category": "weapons",
+      "subtype": "Посох",
+      "ilvl": 284,
+      "status": "partial",
+      "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+      "observedAt": "2026-12-01",
+      "sources": [
+        {
+          "kind": "container",
+          "name": "Сундук Проклятых",
+          "objectID": 400003,
+          "chance": 11.111,
+          "chanceScope": "container",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+          "notes": "Шанс указан для содержимого контейнера. Местонахождение контейнера, условия получения и доступность на x3 пока не подтверждены. Сам предмет помечен в таблице как героический. Открытие героической ЦЛК анонсировано на 03.12.2026 18:00 МСК; точный режим контейнера пока не проверен.",
+          "availabilityProvenance": "https://forum.sirus.org/threads/neverest-x3-citadel-ledjanoi-korony-geroicheskii-rezhim.676341/"
+        }
+      ]
+    },
+    {
+      "id": 50732,
+      "name": "Прилив Крови, клинок агонии Кел'Тузада",
+      "category": "weapons",
+      "subtype": "Меч",
+      "ilvl": 284,
+      "status": "partial",
+      "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+      "observedAt": "2026-12-01",
+      "sources": [
+        {
+          "kind": "container",
+          "name": "Сундук Проклятых",
+          "objectID": 400003,
+          "chance": 11.111,
+          "chanceScope": "container",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+          "notes": "Шанс указан для содержимого контейнера. Местонахождение контейнера, условия получения и доступность на x3 пока не подтверждены. Сам предмет помечен в таблице как героический. Открытие героической ЦЛК анонсировано на 03.12.2026 18:00 МСК; точный режим контейнера пока не проверен.",
+          "availabilityProvenance": "https://forum.sirus.org/threads/neverest-x3-citadel-ledjanoi-korony-geroicheskii-rezhim.676341/"
+        }
+      ]
+    },
+    {
+      "id": 50733,
+      "name": "Фал'инраш, Защитник Кель'Таласа",
+      "category": "weapons",
+      "subtype": "Арбалет",
+      "ilvl": 284,
+      "status": "partial",
+      "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+      "observedAt": "2026-12-01",
+      "sources": [
+        {
+          "kind": "container",
+          "name": "Сундук Проклятых",
+          "objectID": 400003,
+          "chance": 11.111,
+          "chanceScope": "container",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+          "notes": "Шанс указан для содержимого контейнера. Местонахождение контейнера, условия получения и доступность на x3 пока не подтверждены. Сам предмет помечен в таблице как героический. Открытие героической ЦЛК анонсировано на 03.12.2026 18:00 МСК; точный режим контейнера пока не проверен.",
+          "availabilityProvenance": "https://forum.sirus.org/threads/neverest-x3-citadel-ledjanoi-korony-geroicheskii-rezhim.676341/"
+        }
+      ]
+    },
+    {
+      "id": 50734,
+      "name": "Королевский скипетр Теренаса II",
+      "category": "weapons",
+      "subtype": "Дробящее",
+      "ilvl": 284,
+      "status": "partial",
+      "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+      "observedAt": "2026-12-01",
+      "sources": [
+        {
+          "kind": "container",
+          "name": "Сундук Проклятых",
+          "objectID": 400003,
+          "chance": 11.111,
+          "chanceScope": "container",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+          "notes": "Шанс указан для содержимого контейнера. Местонахождение контейнера, условия получения и доступность на x3 пока не подтверждены. Сам предмет помечен в таблице как героический. Открытие героической ЦЛК анонсировано на 03.12.2026 18:00 МСК; точный режим контейнера пока не проверен.",
+          "availabilityProvenance": "https://forum.sirus.org/threads/neverest-x3-citadel-ledjanoi-korony-geroicheskii-rezhim.676341/"
+        }
+      ]
+    },
+    {
+      "id": 50735,
+      "name": "Клятвохранитель, алебарда предводителя следопытов",
+      "category": "weapons",
+      "subtype": "Древковое",
+      "ilvl": 284,
+      "status": "partial",
+      "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+      "observedAt": "2026-12-01",
+      "sources": [
+        {
+          "kind": "container",
+          "name": "Сундук Проклятых",
+          "objectID": 400003,
+          "chance": 11.111,
+          "chanceScope": "container",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+          "notes": "Шанс указан для содержимого контейнера. Местонахождение контейнера, условия получения и доступность на x3 пока не подтверждены. Сам предмет помечен в таблице как героический. Открытие героической ЦЛК анонсировано на 03.12.2026 18:00 МСК; точный режим контейнера пока не проверен.",
+          "availabilityProvenance": "https://forum.sirus.org/threads/neverest-x3-citadel-ledjanoi-korony-geroicheskii-rezhim.676341/"
+        }
+      ]
+    },
+    {
+      "id": 50736,
+      "name": "Падение Небес, крис вечной лжи",
+      "category": "weapons",
+      "subtype": "Кинжал",
+      "ilvl": 284,
+      "status": "partial",
+      "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+      "observedAt": "2026-12-01",
+      "sources": [
+        {
+          "kind": "container",
+          "name": "Сундук Проклятых",
+          "objectID": 400003,
+          "chance": 11.111,
+          "chanceScope": "container",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+          "notes": "Шанс указан для содержимого контейнера. Местонахождение контейнера, условия получения и доступность на x3 пока не подтверждены. Сам предмет помечен в таблице как героический. Открытие героической ЦЛК анонсировано на 03.12.2026 18:00 МСК; точный режим контейнера пока не проверен.",
+          "availabilityProvenance": "https://forum.sirus.org/threads/neverest-x3-citadel-ledjanoi-korony-geroicheskii-rezhim.676341/"
+        }
+      ]
+    },
+    {
+      "id": 50737,
+      "name": "Зов хаоса, топор королей Лордерона",
+      "category": "weapons",
+      "subtype": "Топор",
+      "ilvl": 284,
+      "status": "partial",
+      "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+      "observedAt": "2026-12-01",
+      "sources": [
+        {
+          "kind": "container",
+          "name": "Сундук Проклятых",
+          "objectID": 400003,
+          "chance": 11.111,
+          "chanceScope": "container",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+          "notes": "Шанс указан для содержимого контейнера. Местонахождение контейнера, условия получения и доступность на x3 пока не подтверждены. Сам предмет помечен в таблице как героический. Открытие героической ЦЛК анонсировано на 03.12.2026 18:00 МСК; точный режим контейнера пока не проверен.",
+          "availabilityProvenance": "https://forum.sirus.org/threads/neverest-x3-citadel-ledjanoi-korony-geroicheskii-rezhim.676341/"
+        }
+      ]
+    },
+    {
+      "id": 50738,
+      "name": "Митриос, наследие Бронзоборода",
+      "category": "weapons",
+      "subtype": "Дробящее",
+      "ilvl": 284,
+      "status": "partial",
+      "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+      "observedAt": "2026-12-01",
+      "sources": [
+        {
+          "kind": "container",
+          "name": "Сундук Проклятых",
+          "objectID": 400003,
+          "chance": 11.111,
+          "chanceScope": "container",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+          "notes": "Шанс указан для содержимого контейнера. Местонахождение контейнера, условия получения и доступность на x3 пока не подтверждены. Сам предмет помечен в таблице как героический. Открытие героической ЦЛК анонсировано на 03.12.2026 18:00 МСК; точный режим контейнера пока не проверен.",
+          "availabilityProvenance": "https://forum.sirus.org/threads/neverest-x3-citadel-ledjanoi-korony-geroicheskii-rezhim.676341/"
+        }
+      ]
+    },
+    {
+      "id": 52025,
+      "name": "Знак освящения покорителя",
+      "category": "other",
+      "subtype": "Жетоны экипировки",
+      "ilvl": 264,
+      "status": "partial",
+      "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+      "observedAt": "2026-12-01",
+      "sources": [
+        {
+          "kind": "container",
+          "name": "Сундук Проклятых",
+          "objectID": 400003,
+          "chance": 33.333,
+          "chanceScope": "container",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+          "notes": "Шанс указан для содержимого контейнера. Местонахождение контейнера, условия получения и доступность на x3 пока не подтверждены."
+        }
+      ]
+    },
+    {
+      "id": 52026,
+      "name": "Знак освящения защитника",
+      "category": "other",
+      "subtype": "Жетоны экипировки",
+      "ilvl": 264,
+      "status": "partial",
+      "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+      "observedAt": "2026-12-01",
+      "sources": [
+        {
+          "kind": "container",
+          "name": "Сундук Проклятых",
+          "objectID": 400003,
+          "chance": 33.333,
+          "chanceScope": "container",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+          "notes": "Шанс указан для содержимого контейнера. Местонахождение контейнера, условия получения и доступность на x3 пока не подтверждены."
+        }
+      ]
+    },
+    {
+      "id": 52027,
+      "name": "Знак освящения завоевателя",
+      "category": "other",
+      "subtype": "Жетоны экипировки",
+      "ilvl": 264,
+      "status": "partial",
+      "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+      "observedAt": "2026-12-01",
+      "sources": [
+        {
+          "kind": "container",
+          "name": "Сундук Проклятых",
+          "objectID": 400003,
+          "chance": 33.333,
+          "chanceScope": "container",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+          "notes": "Шанс указан для содержимого контейнера. Местонахождение контейнера, условия получения и доступность на x3 пока не подтверждены."
+        }
+      ]
+    },
+    {
+      "id": 50274,
+      "name": "Осколок Льда Тьмы",
+      "category": "other",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+      "observedAt": "2026-12-01",
+      "sources": [
+        {
+          "kind": "container",
+          "name": "Сундук Проклятых",
+          "objectID": 400003,
+          "chance": 75,
+          "chanceScope": "container",
+          "availability": "unknown",
+          "observedAt": "2026-12-01",
+          "provenance": "https://sirus.org/base/object/400003/x3/сундук-проклятых",
+          "notes": "Шанс указан для содержимого контейнера. Местонахождение контейнера, условия получения и доступность на x3 пока не подтверждены."
+        }
+      ]
+    },
+    {
+      "id": 160000,
+      "name": "Очки доблести",
+      "category": "other",
+      "subtype": "Валюта",
+      "status": "indexed",
+      "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+      "observedAt": "2026-12-01",
+      "notes": "Указана как валюта в карточке древнейшего саронита. Подробные способы заработка пока не собраны."
+    }
+  ]
+}

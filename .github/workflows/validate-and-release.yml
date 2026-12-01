@@ -1,0 +1,62 @@
+name: Validate and package addon
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish tested alpha release (main only)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: addon-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lua 5.1
+        run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - name: Validate data and deterministic generation
+        run: |
+          python3 Development/test_import.py
+          python3 Development/build_catalog.py
+          git diff --exit-code -- Catalog_x3.lua
+      - name: Check Lua syntax and tests
+        run: |
+          for f in *.lua; do luac5.1 -p "$f"; done
+          lua5.1 Development/test_spotlight.lua
+      - name: Package
+        run: python3 Development/package_release.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SirusSpotlight
+          path: dist/*.zip
+          if-no-files-found: error
+  release:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: SirusSpotlight
+          path: dist
+      - name: Publish new immutable alpha release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^## Version: //p' SirusSpotlight.toc)
+          test -f "dist/SirusSpotlight_${version}.zip"
+          gh release create "v${version}" "dist/SirusSpotlight_${version}.zip" --target "$GITHUB_SHA" --title "SirusSpotlight ${version} Alpha" --notes "Passed automated offline checks; live Sirus client compatibility remains to be verified."

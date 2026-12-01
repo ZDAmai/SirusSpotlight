@@ -1,0 +1,16 @@
+## Interface: 30300
+## Title: |cff63d1ebSirus Spotlight|r
+## Notes: Каталог предметов и путей их получения для Sirus.
+## Author: Damai
+## Version: 0.9.2
+## X-Sirus-Update: https://github.com/ZDAmai/SirusSpotlight/tree/main
+## SavedVariables: SirusSpotlightDB
+
+Core.lua
+Goals.lua
+Catalog_x3.lua
+Map.lua
+Farm.lua
+Arrow.lua
+Window.lua
+Minimap.lua

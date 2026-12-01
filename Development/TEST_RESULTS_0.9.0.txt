@@ -1,0 +1,12 @@
+SIRUS SPOTLIGHT 0.9.0 — TEST REPORT
+==================================
+Lua syntax: all 8 addon files passed texluac syntax verification.
+Mocked WoW API runtime: 169 assertions passed, covering persistent tree,
+category filter, sort columns, item preview, unsupported/missing model fallback,
+craft-only/drop-only/no-source/mixed sources, material navigation, attempt keys,
+goal tracking, map, minimap arrow, source and farm pickers.
+Import: 21 invalid cases rejected, deterministic catalog generation verified.
+The mixed-source test uses an in-memory fixture, not a fictional database entry.
+Catalog unchanged: 131 items, 75 with known source records.
+No live Sirus client was available; real model rendering, font sizes, native
+controls, UI scaling and addon compatibility still require in-game testing.

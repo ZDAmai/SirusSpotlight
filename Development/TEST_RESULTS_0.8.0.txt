@@ -1,0 +1,22 @@
+SIRUS SPOTLIGHT 0.8.0 — TEST REPORT
+====================================
+
+Lua syntax:
+- 8 addon Lua files parsed successfully with Lua 5.4 syntax loader.
+
+Mocked addon test:
+- 155 checks passed.
+- Includes hierarchy navigation, weapons -> two-handed -> axe path,
+  category counts, jewelry separation, recipe browse, search, source details,
+  boss NPC ID/dungeon display, crafting details, goals, attempts, map,
+  minimap arrow, source picker and saved settings.
+
+Import validation:
+- 21 invalid import cases rejected; source IDs and optional recipe/vendor/quest metadata are validated.
+- Catalog generation deterministic.
+- Current seed: 131 items; 75 items with at least one source.
+
+IMPORTANT:
+These are offline/mock checks. No claim is made that the addon has been
+tested in the actual Sirus client. In-game checks remain in BIG_TEST.txt.
+PlayerModel:SetCreature and creature model rendering require client verification.

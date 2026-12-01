@@ -1,0 +1,18 @@
+{
+  "realm": "x3",
+  "observedOn": "2026-12-01",
+  "raid": "Цитадель Ледяной Короны",
+  "zoneID": 4812,
+  "heroicUnlockScheduled": "2026-12-03T18:00:00+03:00",
+  "announcedVendorUnlock": {
+    "itemID": 49908,
+    "currencyID": 160000,
+    "condition": "Первый четверг после полного освоения ЦЛК 25 героического режима, после дневных техработ",
+    "notBefore": "2026-12-10",
+    "status": "announced-not-confirmed-live"
+  },
+  "provenance": [
+    "https://forum.sirus.org/threads/neverest-x3-citadel-ledjanoi-korony-geroicheskii-rezhim.676341/",
+    "https://forum.sirus.org/threads/neverest-x3-citadel-ledjanoi-korony-geroicheskii-rezhim.676341/page-6"
+  ]
+}

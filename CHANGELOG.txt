@@ -1,0 +1,61 @@
+SIRUS SPOTLIGHT — CHANGELOG
+
+0.9.2 Alpha
+-----------
+- Added GitHub update metadata for Sirus launcher.
+- Repository-root and addon-folder test layouts supported.
+- Prepared reproducible ZIP packaging and GitHub Actions validation.
+- Item data unchanged; 152 items, 91 with source records.
+- Launcher compatibility still requires a live test.
+
+0.9.1 Alpha
+-----------
+- Added verified x3 research from 2026-12-01: 152 items, 91 with sources.
+- Preserved all 131 earlier catalog entries; added 21 items and 45 source links.
+- Ancient Saronite sources, chest loot, tokens, mount, Titaniumsteel recipe.
+- Chest-specific chance display and opening counter.
+- Marked unverified availability and announced unlock conditions separately.
+- Unknown reagent quantities remain unknown; incomplete recipes cannot produce
+  a misleading crafting plan.
+- Included observations, source registry and deterministic merge script.
+- 194 offline checks passed; 29 invalid imports rejected; live test pending.
+
+0.9.0 Alpha
+-----------
+- Rebuilt the main interface as a persistent category tree, sortable item list,
+  dedicated equipment preview and lower acquisition pane.
+- Original bronze/dark ledger styling with native game buttons and tooltips.
+- Search within selected category, All Items for global search, clear filters.
+- Required level and item level columns; ascending/descending header sorting.
+- Embedded player dressing preview, rotation, native dressing room and reload.
+- Companion preview only for available creature/display IDs; icon fallback.
+- Acquisition tabs displayed only when corresponding source records exist.
+- Inline craft reagents with inventory counts, source selection, maps and goals.
+- Retained compact HUD, all previous navigation, saved goals and attempt keys.
+- Offline 169 checks passed; in-client review still required.
+
+0.8.0 Alpha
+-----------
+- Added auction-house-like category navigation: category -> subcategory -> leaf -> item list.
+- Weapons are grouped by hand type and then by weapon subtype.
+- Armor is grouped by armor material and then by equipment slot.
+- Jewelry is separated from armor using item slot metadata.
+- Recipe browsing includes items with a recorded craft source.
+- Subcategory counts are generated dynamically from the loaded data.
+- Search now includes source names, locations and professions.
+- Source details distinguish boss drops, crafting, vendors, quests, events and containers.
+- Boss model preview is attempted only when NPC/display ID data and client API exist.
+- Missing recipe IDs, NPC IDs, coordinates, chances and model data are marked unavailable.
+- Replaced unsupported bullet separators in legacy UI text with safe ASCII separators.
+- Preserved goals, attempts, minimap arrow, map navigation, tracker and SavedVariables.
+
+0.7.0 Alpha
+-----------
+- Compact single-window flow using native WoW dialog and button templates.
+- Separate home, item list and item detail pages.
+- Collapsible source details and crafting materials.
+- Compact independent goal tracker.
+
+0.6.0 Alpha
+-----------
+- Compact catalog layout and reduced tracker.

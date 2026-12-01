@@ -1,0 +1,410 @@
+{
+  "date": "2026-12-01",
+  "realm": "x3",
+  "coverage": "sample-observed-not-complete",
+  "notes": [
+    "Статус observed означает запись видна на официальном сайте, а не проверена в игре. Не подтверждает доступность конкретной сложности рейда.",
+    "Коллекционный раздел показал ссылки x5, данные не импортируются как x3.",
+    "Технические варианты NPC не объединены; неизвестные режимы, координаты и требования не заполнены."
+  ],
+  "items": [
+    {
+      "id": 49908,
+      "name": "Древнейший саронит",
+      "category": "materials",
+      "status": "partial",
+      "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+      "observedTabCounts": {
+        "drop": 25,
+        "container": 17,
+        "vendor": 4,
+        "quest_target": 3,
+        "exchange": 19,
+        "related": 11
+      },
+      "sources": [
+        {
+          "kind": "drop",
+          "name": "Festergut (1)",
+          "npcID": 37504,
+          "chance": 21,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Festergut (2)",
+          "npcID": 37505,
+          "chance": 21,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Festergut (3)",
+          "npcID": 37506,
+          "chance": 19,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Lord Marrowgar (1)",
+          "npcID": 37957,
+          "chance": 19,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Lord Marrowgar (2)",
+          "npcID": 37958,
+          "chance": 21,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Lord Marrowgar (3)",
+          "npcID": 37959,
+          "chance": 18,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Lady Deathwhisper (1)",
+          "npcID": 38106,
+          "chance": 21,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Sindragosa (1)",
+          "npcID": 38265,
+          "chance": 21,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Sindragosa (2)",
+          "npcID": 38266,
+          "chance": 21,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Sindragosa (3)",
+          "npcID": 38267,
+          "chance": 18,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Lady Deathwhisper (2)",
+          "npcID": 38296,
+          "chance": 21,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Lady Deathwhisper (3)",
+          "npcID": 38297,
+          "chance": 17,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Rotface (1)",
+          "npcID": 38390,
+          "chance": 20,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Prince Valanar (1)",
+          "npcID": 38401,
+          "chance": 20,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Professor Putricide (1)",
+          "npcID": 38431,
+          "chance": 20,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Blood-Queen Lana'thel (1)",
+          "npcID": 38434,
+          "chance": 38,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Blood-Queen Lana'thel (2)",
+          "npcID": 38435,
+          "chance": 38,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Blood-Queen Lana'thel (3)",
+          "npcID": 38436,
+          "chance": 38,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Rotface (2)",
+          "npcID": 38549,
+          "chance": 20,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Rotface (3)",
+          "npcID": 38550,
+          "chance": 18,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Professor Putricide (2)",
+          "npcID": 38585,
+          "chance": 21,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Professor Putricide (3)",
+          "npcID": 38586,
+          "chance": 19,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Prince Valanar (2)",
+          "npcID": 38784,
+          "chance": 20,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "Prince Valanar (3)",
+          "npcID": 38785,
+          "chance": 17,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "drop",
+          "name": "The Lich King (1)",
+          "npcID": 39166,
+          "chance": 38,
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Имя технического варианта оставлено как в базе; режим и местоположение не указаны."
+        },
+        {
+          "kind": "vendor",
+          "name": "Чародей Адурин",
+          "npcID": 31579,
+          "zones": [
+            {
+              "name": "Лес Хрустальной Песни",
+              "areaID": 2817
+            },
+            {
+              "name": "Остров Форбс",
+              "areaID": 5004
+            }
+          ],
+          "cost": 2000,
+          "currencyID": 160000,
+          "currency": "Очки доблести",
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "announced-not-confirmed-live",
+          "note": "Только цена в строке конкретного торговца. Дополнительные ограничения и альтернативные валюты требуют проверки. Продажа за ОД анонсирована после освоения ЦЛК 25 гер., не ранее 10.12.2026.",
+          "availabilityProvenance": "https://forum.sirus.org/threads/neverest-x3-citadel-ledjanoi-korony-geroicheskii-rezhim.676341/"
+        },
+        {
+          "kind": "vendor",
+          "name": "Магистр Бразайл",
+          "npcID": 31581,
+          "zones": [
+            {
+              "name": "Лес Хрустальной Песни",
+              "areaID": 2817
+            },
+            {
+              "name": "Остров Форбс",
+              "areaID": 5004
+            }
+          ],
+          "cost": 2000,
+          "currencyID": 160000,
+          "currency": "Очки доблести",
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "announced-not-confirmed-live",
+          "note": "Только цена в строке конкретного торговца. Дополнительные ограничения и альтернативные валюты требуют проверки. Продажа за ОД анонсирована после освоения ЦЛК 25 гер., не ранее 10.12.2026.",
+          "availabilityProvenance": "https://forum.sirus.org/threads/neverest-x3-citadel-ledjanoi-korony-geroicheskii-rezhim.676341/"
+        },
+        {
+          "kind": "vendor",
+          "name": "Алхимик Финкльштейн",
+          "npcID": 37687,
+          "zones": [
+            {
+              "name": "Цитадель Ледяной Короны",
+              "areaID": 4812
+            }
+          ],
+          "cost": 1,
+          "currencyID": 52025,
+          "currency": "Знак освящения покорителя",
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Только цена в строке конкретного торговца. Дополнительные ограничения и альтернативные валюты требуют проверки."
+        },
+        {
+          "kind": "vendor",
+          "name": "Егошный Туташ",
+          "npcID": 78983,
+          "zones": [
+            {
+              "name": "Остров Форбс",
+              "areaID": 5004
+            }
+          ],
+          "cost": 1,
+          "currencyID": 52025,
+          "currency": "Знак освящения покорителя",
+          "provenance": "https://sirus.org/base/item/49908/x3/древнейший-саронит",
+          "availability": "unknown",
+          "note": "Только цена в строке конкретного торговца. Дополнительные ограничения и альтернативные валюты требуют проверки."
+        }
+      ]
+    },
+    {
+      "id": 50818,
+      "name": "Поводья Непобедимого",
+      "category": "mounts",
+      "level": 20,
+      "ilvl": 20,
+      "spellID": 72286,
+      "status": "partial",
+      "provenance": "https://sirus.org/base/item/50818/x3/поводья-непобедимого#contained_in_object",
+      "sources": [
+        {
+          "kind": "container",
+          "name": "Сундук Проклятых",
+          "objectID": 400003,
+          "chance": 100,
+          "provenance": "https://sirus.org/base/item/50818/x3/поводья-непобедимого#contained_in_object",
+          "availability": "unknown",
+          "note": "100% в указанном контейнере; не шанс за убийство Короля-лича. Карточка объекта сообщает неизвестное местоположение."
+        }
+      ],
+      "crossRealmWarning": {
+        "collectionID": 271,
+        "collectionRealm": "x5",
+        "notForX3": true,
+        "source": "https://sirus.org/base/collections/271",
+        "npcID": 36597,
+        "zoneIDs": [
+          4812,
+          4859
+        ]
+      }
+    },
+    {
+      "id": 37663,
+      "name": "Слиток титановой стали",
+      "category": "materials",
+      "quality": 2,
+      "status": "partial",
+      "provenance": "https://sirus.org/base/item/37663/x3/слиток-титановой-стали#created_by",
+      "observedTabCounts": {
+        "craft": 1,
+        "related": 11,
+        "quest_target": 5,
+        "fits_in": 4
+      },
+      "sources": [
+        {
+          "kind": "craft",
+          "name": "Слиток титановой стали",
+          "recipeID": 55208,
+          "provenance": "https://sirus.org/base/item/37663/x3/слиток-титановой-стали#created_by",
+          "availability": "unknown",
+          "observedReagentLinks": [
+            {
+              "id": 41163,
+              "name": "Титановый слиток",
+              "count": 3
+            },
+            {
+              "id": 36860,
+              "name": "Извечный огонь",
+              "count": null
+            },
+            {
+              "id": 35624,
+              "name": "Извечная земля",
+              "count": null
+            },
+            {
+              "id": 35627,
+              "name": "Извечная тьма",
+              "count": null
+            }
+          ],
+          "note": "ID рецепта из контекстного меню. Три последних количества, навык профессии и результат не подтверждены явными значениями при проверке, не импортировать как готовый рецепт."
+        }
+      ]
+    }
+  ]
+}
