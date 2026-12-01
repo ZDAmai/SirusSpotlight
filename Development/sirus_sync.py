@@ -6,6 +6,7 @@ import time
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 from pathlib import Path
+from classify_items import classify
 
 BASE = "https://sirus.su/api/base/22/"
 EXCLUDED = {"see_also", "shared_cooldown"}
@@ -34,6 +35,7 @@ def main():
     p.add_argument("--output", default="sirus-sample.json")
     p.add_argument("--limit", type=int, default=10)
     p.add_argument("--delay", type=float, default=5)
+    p.add_argument("--ids", type=int, nargs="+", help="Targeted item IDs instead of catalog scan")
     p.add_argument("--authorized", action="store_true")
     a = p.parse_args()
     if not a.authorized:
@@ -45,6 +47,17 @@ def main():
         done = 0
         page = 1
         while done < a.limit:
+            if a.ids:
+                for entry in dict.fromkeys(a.ids):
+                    if done >= a.limit:
+                        break
+                    if db.execute("SELECT 1 FROM items WHERE entry=?", (entry,)).fetchone():
+                        continue
+                    payload = normalize(fetch(f"details/item/{entry}?lang=ru", a.delay), entry)
+                    db.execute("INSERT INTO items VALUES (?,?)", (entry, json.dumps(payload, ensure_ascii=False)))
+                    db.commit()
+                    done += 1
+                break
             listing = fetch(f"items?lang=ru&page={page}", a.delay)
             for row in listing["data"]:
                 entry = int(row["entry"])
@@ -60,6 +73,10 @@ def main():
                 break
             page += 1
         records = [json.loads(r[0]) for r in db.execute("SELECT payload FROM items ORDER BY entry")]
+        for record in records:
+            status, evidence = classify(record)
+            record['classification'] = status
+            record['classification_evidence'] = evidence
         target = Path(a.output)
         tmp = target.with_suffix(target.suffix + ".tmp")
         tmp.write_text(json.dumps(records, ensure_ascii=False), encoding="utf-8")
