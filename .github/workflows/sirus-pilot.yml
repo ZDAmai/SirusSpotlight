@@ -1,0 +1,27 @@
+name: Sirus API pilot
+on:
+  push:
+    branches: ['feature/sirus-api-sync']
+    paths: ['.github/workflows/sirus-pilot.yml']
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s Development -p test_sirus_sync.py -v
+      - name: Fetch ten public item records (operator-requested pilot)
+        run: python Development/sirus_sync.py --authorized --limit 10 --delay 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sirus-pilot
+          path: |
+            sirus-cache.sqlite
+            sirus-sample.json
+          if-no-files-found: warn
